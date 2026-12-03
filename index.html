@@ -1,0 +1,908 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lunex NFC — Smart NFC Cards &amp; Live Digital Identity</title>
+    <meta
+      name="description"
+      content="Tap-ready NFC business cards, review stands, and live editable personal and business digital profiles with zero monthly subscriptions."
+    />
+    <meta
+      property="og:title"
+      content="Lunex NFC — Smart NFC Cards &amp; Live Digital Identity"
+    />
+    <meta
+      property="og:description"
+      content="Tap-ready NFC business cards, review stands, and live editable personal and business digital profiles with zero monthly subscriptions."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://db.onlinewebfonts.com/c/8cb707a9b8a73f8a7403336b861c3074?family=BubbledotICG-FinePos"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"
+      defer
+    ></script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg" aria-hidden="true">
+      <video class="bg-video" autoplay muted loop playsinline>
+        <source
+          src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260809_012548_ef22562c-c0ae-4816-ad9d-f8922af4e6a7.mp4"
+          type="video/mp4"
+        />
+      </video>
+      <div class="bg-scrim"></div>
+    </div>
+
+    <div id="landing-root">
+      <header class="header">
+        <a href="#home" class="logo" aria-label="Lunex NFC Home" data-scroll="home">
+          <img src="assets/lunex-logo-dark.png" alt="" width="818" height="292" />
+        </a>
+
+        <nav class="nav-pill" aria-label="Primary navigation">
+          <a href="#home" class="nav-link is-active" data-nav="home">Home</a>
+          <a href="#products" class="nav-link" data-nav="products">Products</a>
+          <a href="#solutions" class="nav-link" data-nav="solutions">Solutions</a>
+          <a href="#contact" class="nav-link" data-nav="contact">Contact</a>
+        </nav>
+
+        <button type="button" class="sign-in" data-action="go-auth">Sign in</button>
+
+        <button
+          type="button"
+          class="burger"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu-overlay"
+        >
+          <span class="burger-bar"></span>
+          <span class="burger-bar"></span>
+          <span class="burger-bar"></span>
+        </button>
+      </header>
+
+      <div id="mobile-menu-overlay" class="mobile-overlay" hidden>
+        <nav class="mobile-menu" aria-label="Mobile navigation">
+          <a href="#home" class="mobile-link is-active" data-nav="home" style="--i: 0">Home</a>
+          <a href="#products" class="mobile-link" data-nav="products" style="--i: 1">Products</a>
+          <a href="#solutions" class="mobile-link" data-nav="solutions" style="--i: 2">Solutions</a>
+          <a href="#contact" class="mobile-link" data-nav="contact" style="--i: 3">Contact</a>
+          <button type="button" class="mobile-sign-in" data-action="go-auth" style="--i: 4">
+            Sign in
+          </button>
+        </nav>
+      </div>
+
+      <!-- First Viewport: Full-Bleed Video Hero -->
+      <section id="home" class="hero-viewport">
+        <div class="page">
+          <div class="header-spacer" aria-hidden="true"></div>
+
+          <main class="hero">
+            <div class="hero-brand anim" style="--d: 0.02s">
+              <img
+                src="assets/lunex-logo.png"
+                alt="Lunex NFC"
+                class="hero-brand-logo"
+                width="818"
+                height="292"
+              />
+            </div>
+
+            <div class="trust-row anim" style="--d: 0.08s">
+              <div class="trust-avatars" aria-hidden="true">
+                <span class="trust-avatar">
+                  <span class="trust-avatar-inner">
+                    <i class="fa-solid fa-wifi"></i>
+                  </span>
+                </span>
+                <span class="trust-avatar">
+                  <span class="trust-avatar-inner">
+                    <i class="fa-solid fa-store"></i>
+                  </span>
+                </span>
+                <span class="trust-avatar">
+                  <span class="trust-avatar-inner">
+                    <i class="fa-solid fa-id-card"></i>
+                  </span>
+                </span>
+              </div>
+              <div class="trust-pill">
+                <span class="trust-text">Trusted by 2000+ Professionals &amp; Businesses</span>
+              </div>
+            </div>
+
+            <h1 class="headline anim">
+              <span class="headline-line line-1">One Tap.</span>
+              <span class="headline-line line-2">Identity Live.</span>
+            </h1>
+
+            <p class="subhead anim" style="--d: 0.28s">
+              Build the smart page your NFC card opens to, then edit personal or
+              business details anytime — links, menus, reviews, and zero monthly fees.
+            </p>
+
+            <div class="hero-actions anim" style="--d: 0.4s">
+              <button type="button" class="cta" data-action="go-signup">
+                Create Your Page
+              </button>
+            </div>
+          </main>
+
+          <footer class="stats" aria-label="Platform metrics">
+            <div class="stat anim" style="--d: 0.5s">
+              <div class="stat-icon" aria-hidden="true">&lt;</div>
+              <div
+                class="stat-value"
+                data-target="150"
+                data-suffix="ms"
+                data-decimals="0"
+              >
+                0ms
+              </div>
+              <div class="stat-label">Tap Response</div>
+            </div>
+
+            <div class="stat anim" style="--d: 0.58s">
+              <div class="stat-icon" aria-hidden="true">%</div>
+              <div
+                class="stat-value"
+                data-target="99.99"
+                data-suffix="%"
+                data-decimals="2"
+              >
+                0.00%
+              </div>
+              <div class="stat-label">Profile Uptime</div>
+            </div>
+
+            <div class="stat anim" style="--d: 0.66s">
+              <div class="stat-icon" aria-hidden="true">*</div>
+              <div
+                class="stat-value"
+                data-target="24"
+                data-suffix="/7"
+                data-decimals="0"
+              >
+                0/7
+              </div>
+              <div class="stat-label">Live Card Edits</div>
+            </div>
+
+            <div class="stat anim" style="--d: 0.74s">
+              <div class="stat-icon" aria-hidden="true">#</div>
+              <div
+                class="stat-value"
+                data-target="2.4"
+                data-suffix="M"
+                data-decimals="1"
+              >
+                0.0M
+              </div>
+              <div class="stat-label">Card Taps</div>
+            </div>
+          </footer>
+        </div>
+      </section>
+
+      <!-- Section 2: Products & Pricing -->
+      <section id="products" class="landing-section">
+        <div class="section-wrap">
+          <div class="section-head section-head-center">
+            <div class="trust-pill section-kicker-pill">
+              <span class="trust-text">Hardware &amp; Pricing</span>
+            </div>
+            <h2 class="section-title">
+              <span>NFC Cards</span>
+              <span>&amp; Tap Stands</span>
+            </h2>
+            <p class="section-desc">
+              One-time hardware purchase with lifetime access to your editable Lunex NFC
+              personal or business profile. Zero monthly subscriptions.
+            </p>
+          </div>
+
+          <div class="filter-bar-wrap">
+            <div class="filter-bar" role="tablist" aria-label="Filter NFC products">
+              <button type="button" class="filter-btn is-active" data-filter="all">
+                All Products
+              </button>
+              <button type="button" class="filter-btn" data-filter="cards">
+                Smart Cards
+              </button>
+              <button type="button" class="filter-btn" data-filter="stands">
+                Business Stands
+              </button>
+              <button type="button" class="filter-btn" data-filter="packs">
+                Team Packs
+              </button>
+            </div>
+          </div>
+
+          <div class="products-grid" id="products-grid">
+            <article class="product-card is-featured reveal-on-scroll" data-category="stands">
+              <div class="product-visual pv-board">
+                <div class="nfc-mini-board">
+                  <div class="board-face">
+                    <div class="board-head">
+                      <span class="board-badge"></span>
+                      <span class="board-title">YOUR BRAND<small>CUSTOM NFC BOARD</small></span>
+                    </div>
+                    <div class="board-mid">
+                      <span class="board-qr" aria-hidden="true"></span>
+                      <span class="board-prompts">
+                        <span><i class="fa-solid fa-wifi"></i> TAP</span>
+                        <span><i class="fa-solid fa-qrcode"></i> SCAN</span>
+                      </span>
+                    </div>
+                    <div class="board-foot">powered by LUNEX</div>
+                  </div>
+                  <div class="board-base"></div>
+                </div>
+              </div>
+              <div class="product-meta">Cafés, studios &amp; gaming lounges · Tap + QR</div>
+              <h3 class="product-name">Custom Branded NFC Board</h3>
+              <div class="product-price">
+                <span class="price-amount">LKR 7,499</span>
+                <span class="price-note">one-time · custom full print</span>
+              </div>
+              <p class="product-copy">
+                Freestanding angled L-stand tabletop board with your full logo design,
+                high-contrast QR backup, Tap &amp; Scan guide, and live Business Page link.
+              </p>
+              <div class="product-specs">
+                <span>Full custom print</span>
+                <span aria-hidden="true">·</span>
+                <span>Tap &amp; Scan ready</span>
+                <span aria-hidden="true">·</span>
+                <span>Freestanding L-stand</span>
+              </div>
+              <button
+                type="button"
+                class="product-btn is-primary"
+                data-order-id="custom-nfc-board"
+                data-order-name="Custom Branded NFC Board"
+                data-order-price="7499"
+              >
+                Order NFC Board
+              </button>
+            </article>
+
+            <article class="product-card is-featured reveal-on-scroll" data-category="stands">
+              <div class="product-visual pv-stand">
+                <div class="nfc-mini-stand">
+                  <span class="stand-stars">★★★★★</span>
+                  <span class="stand-text">TAP FOR REVIEW &amp; MENU</span>
+                </div>
+              </div>
+              <div class="product-meta">Cafés, salons &amp; retail counters</div>
+              <h3 class="product-name">Google Review NFC Tap Stand</h3>
+              <div class="product-price">
+                <span class="price-amount">LKR 4,999</span>
+                <span class="price-note">one-time · review booster</span>
+              </div>
+              <p class="product-copy">
+                Countertop plastic board with Google Review print. Opens your Business Page
+                with direct 5-star Google Review link, live menu, and hours.
+              </p>
+              <div class="product-specs">
+                <span>Direct review link</span>
+                <span aria-hidden="true">·</span>
+                <span>Live menu &amp; hours</span>
+                <span aria-hidden="true">·</span>
+                <span>Built-in QR</span>
+              </div>
+              <button
+                type="button"
+                class="product-btn is-primary"
+                data-order-id="review-stand"
+                data-order-name="Google Review NFC Tap Stand"
+                data-order-price="4999"
+              >
+                Order Stand
+              </button>
+            </article>
+
+            <article class="product-card is-soldout reveal-on-scroll" data-category="cards">
+              <div class="product-visual pv-pvc">
+                <span class="soldout-badge">Sold Out</span>
+                <div class="nfc-mini-card card-pvc">
+                  <span class="mini-chip"></span>
+                  <span class="mini-waves"><i class="fa-solid fa-wifi"></i></span>
+                  <div class="mini-label">LUNEX · PVC</div>
+                </div>
+              </div>
+              <div class="product-meta">Individuals &amp; creators · NTAG215</div>
+              <h3 class="product-name">Matte Black PVC Card</h3>
+              <div class="product-price">
+                <span class="price-amount">LKR 5,700</span>
+                <span class="price-note">one-time · free profile</span>
+              </div>
+              <p class="product-copy">
+                Durable matte black PVC smart card with custom UV print, hybrid QR
+                code backup, and instant iOS and Android tap sharing.
+              </p>
+              <div class="product-specs">
+                <span>Custom name &amp; logo</span>
+                <span aria-hidden="true">·</span>
+                <span>Waterproof</span>
+                <span aria-hidden="true">·</span>
+                <span>QR fallback</span>
+              </div>
+              <button type="button" class="product-btn is-soldout-btn" disabled aria-disabled="true">
+                Sold Out
+              </button>
+            </article>
+
+            <article class="product-card is-soldout reveal-on-scroll" data-category="cards">
+              <div class="product-visual pv-wood">
+                <span class="soldout-badge">Sold Out</span>
+                <div class="nfc-mini-card card-wood">
+                  <span class="mini-chip"></span>
+                  <span class="mini-waves"><i class="fa-solid fa-wifi"></i></span>
+                  <div class="mini-label">LUNEX · WALNUT</div>
+                </div>
+              </div>
+              <div class="product-meta">Studios &amp; eco brands · Laser etched</div>
+              <h3 class="product-name">Natural Walnut &amp; Bamboo Card</h3>
+              <div class="product-price">
+                <span class="price-amount">LKR 8,700</span>
+                <span class="price-note">one-time · laser engraved</span>
+              </div>
+              <p class="product-copy">
+                Sustainably sourced natural timber card with precision laser
+                engraving, high-sensitivity NFC inlay, and lifetime profile edits.
+              </p>
+              <div class="product-specs">
+                <span>Natural grain</span>
+                <span aria-hidden="true">·</span>
+                <span>Precision laser</span>
+                <span aria-hidden="true">·</span>
+                <span>QR fallback</span>
+              </div>
+              <button type="button" class="product-btn is-soldout-btn" disabled aria-disabled="true">
+                Sold Out
+              </button>
+            </article>
+
+            <article class="product-card is-soldout reveal-on-scroll" data-category="cards">
+              <div class="product-visual pv-metal">
+                <span class="soldout-badge">Sold Out</span>
+                <div class="nfc-mini-card card-metal">
+                  <span class="mini-chip"></span>
+                  <span class="mini-waves"><i class="fa-solid fa-wifi"></i></span>
+                  <div class="mini-label">LUNEX · TITANIUM</div>
+                </div>
+              </div>
+              <div class="product-meta">Signature edition · Founders &amp; executives</div>
+              <h3 class="product-name">Brushed Titanium Metal Card</h3>
+              <div class="product-price">
+                <span class="price-amount">LKR 14,700</span>
+                <span class="price-note">one-time · priority setup</span>
+              </div>
+              <p class="product-copy">
+                Heavyweight CNC-brushed metal card with dual-side laser engraving,
+                anti-interference NFC core, and lifetime profile updates.
+              </p>
+              <div class="product-specs">
+                <span>Titanium / Steel</span>
+                <span aria-hidden="true">·</span>
+                <span>Dual-side laser</span>
+                <span aria-hidden="true">·</span>
+                <span>Lifetime updates</span>
+              </div>
+              <button type="button" class="product-btn is-soldout-btn" disabled aria-disabled="true">
+                Sold Out
+              </button>
+            </article>
+
+            <article class="product-card is-soldout reveal-on-scroll" data-category="packs">
+              <div class="product-visual pv-team">
+                <span class="soldout-badge">Sold Out</span>
+                <div class="nfc-mini-stack">
+                  <div class="stack-layer s1"></div>
+                  <div class="stack-layer s2"></div>
+                  <div class="stack-layer s3">5× TEAM CARDS</div>
+                </div>
+              </div>
+              <div class="product-meta">Agencies &amp; sales teams · Save 15%</div>
+              <h3 class="product-name">Studio Team Pack (5 Cards)</h3>
+              <div class="product-price">
+                <span class="price-amount">LKR 25,500</span>
+                <span class="price-note">LKR 5,100 / card · 5 profiles</span>
+              </div>
+              <p class="product-copy">
+                Five custom-branded PVC or Walnut NFC cards with individual staff
+                dashboards, unified branding, and instant vCard downloads.
+              </p>
+              <div class="product-specs">
+                <span>5 custom cards</span>
+                <span aria-hidden="true">·</span>
+                <span>Individual logins</span>
+                <span aria-hidden="true">·</span>
+                <span>Free setup</span>
+              </div>
+              <button type="button" class="product-btn is-soldout-btn" disabled aria-disabled="true">
+                Sold Out
+              </button>
+            </article>
+
+            <article class="product-card is-soldout reveal-on-scroll" data-category="packs">
+              <div class="product-visual pv-ent">
+                <span class="soldout-badge">Sold Out</span>
+                <div class="nfc-mini-stack">
+                  <div class="stack-layer s1"></div>
+                  <div class="stack-layer s2"></div>
+                  <div class="stack-layer s3">25+ ENTERPRISE</div>
+                </div>
+              </div>
+              <div class="product-meta">Hospitality, real estate &amp; corporate</div>
+              <h3 class="product-name">Enterprise Fleet Bundle (25 Cards)</h3>
+              <div class="product-price">
+                <span class="price-amount">LKR 104,700</span>
+                <span class="price-note">LKR 4,188 / card · custom mix</span>
+              </div>
+              <p class="product-copy">
+                Bulk custom-printed NFC cards and countertop review stands with
+                dedicated onboarding for all team profiles and business locations.
+              </p>
+              <div class="product-specs">
+                <span>25+ custom cards</span>
+                <span aria-hidden="true">·</span>
+                <span>Dedicated support</span>
+                <span aria-hidden="true">·</span>
+                <span>Bulk discount</span>
+              </div>
+              <button type="button" class="product-btn is-soldout-btn" disabled aria-disabled="true">
+                Sold Out
+              </button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Solutions, How It Works & Live Interactive Preview -->
+      <section id="solutions" class="landing-section section-bordered">
+        <div class="section-wrap">
+          <div class="solutions-grid">
+            <div class="solutions-copy">
+              <div class="trust-pill section-kicker-pill">
+                <span class="trust-text">Tap-Ready Identity Platform</span>
+              </div>
+              <h2 class="section-title">
+                <span>One Card.</span>
+                <span>Edit Anytime.</span>
+              </h2>
+              <p class="section-desc">
+                Every Lunex NFC customer gets a permanent dashboard to update personal
+                contacts, business menus, pricing, Google review links, and card
+                design in real time — without reprinting a single card.
+              </p>
+
+              <div class="workflow-list">
+                <div class="workflow-item reveal-on-scroll">
+                  <span class="workflow-num">01</span>
+                  <div>
+                    <h3>Create your profile</h3>
+                    <p>
+                      Choose a Personal Profile or Business Page, upload your photo
+                      and cover banner, and set your bio, phone, email, and hours.
+                    </p>
+                  </div>
+                </div>
+                <div class="workflow-item reveal-on-scroll">
+                  <span class="workflow-num">02</span>
+                  <div>
+                    <h3>Add links, menus &amp; design</h3>
+                    <p>
+                      Connect WhatsApp, Instagram, LinkedIn, Google Reviews, and
+                      photo price lists. Style with 25+ colors, 6 fonts, and line art.
+                    </p>
+                  </div>
+                </div>
+                <div class="workflow-item reveal-on-scroll">
+                  <span class="workflow-num">03</span>
+                  <div>
+                    <h3>Tap &amp; share forever</h3>
+                    <p>
+                      Program your Lunex card URL or receive a pre-encoded card. Every
+                      tap opens your live card with one-tap vCard contact saving.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="solutions-cta-row">
+                <button type="button" class="cta" data-action="go-signup">
+                  Launch Your Profile
+                </button>
+                <button type="button" class="btn-outline-light" data-action="go-login">
+                  Log in to Dashboard
+                </button>
+              </div>
+            </div>
+
+            <div class="solutions-showcase reveal-on-scroll">
+              <div class="demo-switcher" role="tablist" aria-label="Preview profile type">
+                <button
+                  type="button"
+                  class="demo-tab is-active"
+                  data-demo="personal"
+                >
+                  Personal Profile
+                </button>
+                <button type="button" class="demo-tab" data-demo="business">
+                  Business Page
+                </button>
+              </div>
+              <div class="phone showcase-phone">
+                <div class="phone-screen" id="landing-demo-screen"></div>
+              </div>
+              <div class="showcase-caption">
+                Interactive preview — try tapping links, menu items, or Save Contact.
+              </div>
+            </div>
+          </div>
+
+          <div class="capabilities-grid">
+            <div class="cap-item reveal-on-scroll">
+              <div class="cap-glyph" aria-hidden="true">@</div>
+              <h4>Instant vCard (.vcf)</h4>
+              <p>
+                Visitors tap “Save contact” to store your phone, email, title, and
+                website straight into iPhone or Android Contacts.
+              </p>
+            </div>
+            <div class="cap-item reveal-on-scroll">
+              <div class="cap-glyph" aria-hidden="true">*</div>
+              <h4>Google Review Booster</h4>
+              <p>
+                Business pages spotlight your 5-star Google review button right at
+                the top to turn every counter tap into verified reviews.
+              </p>
+            </div>
+            <div class="cap-item reveal-on-scroll">
+              <div class="cap-glyph" aria-hidden="true">#</div>
+              <h4>Live Menus &amp; Price Lists</h4>
+              <p>
+                Built-in templates for Restaurants, Cafés, Salons, Gyms, Hotels, and
+                Retail with item photos, prices, and instant editing.
+              </p>
+            </div>
+            <div class="cap-item reveal-on-scroll">
+              <div class="cap-glyph" aria-hidden="true">%</div>
+              <h4>Full Design Studio</h4>
+              <p>
+                Pick from 25+ accent colors or custom hex, outline or filled
+                buttons, 6 card fonts, custom backgrounds, and vector line art.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Contact & Custom Orders -->
+      <section id="contact" class="landing-section section-bordered">
+        <div class="section-wrap">
+          <div class="contact-grid">
+            <div class="contact-info">
+              <div class="trust-pill section-kicker-pill">
+                <span class="trust-text">Contact Lunex NFC</span>
+              </div>
+              <h2 class="section-title">
+                <span>Custom Printing</span>
+                <span>&amp; Support</span>
+              </h2>
+              <p class="section-desc">
+                Need custom laser-engraved metal cards, team onboarding, or help
+                programming your NFC cards? Reach our studio directly anytime.
+              </p>
+
+              <div class="contact-list">
+                <div class="contact-row reveal-on-scroll">
+                  <span class="contact-ic"><i class="fa-solid fa-user-tie"></i></span>
+                  <div>
+                    <div class="contact-label">Founder &amp; Lead Designer</div>
+                    <div class="contact-val">Dulina Nemitha · Lunex NFC</div>
+                  </div>
+                </div>
+
+                <div class="contact-row reveal-on-scroll">
+                  <span class="contact-ic"><i class="fa-solid fa-envelope"></i></span>
+                  <div>
+                    <div class="contact-label">Direct Email &amp; Orders</div>
+                    <div class="contact-val-row">
+                      <a href="mailto:lunexnfc@gmail.com" class="contact-link">
+                        lunexnfc@gmail.com
+                      </a>
+                      <button
+                        type="button"
+                        class="mini-copy-btn"
+                        data-copy-email="lunexnfc@gmail.com"
+                      >
+                        Copy
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="contact-row reveal-on-scroll">
+                  <span class="contact-ic"><i class="fa-solid fa-phone"></i></span>
+                  <div>
+                    <div class="contact-label">Phone &amp; WhatsApp</div>
+                    <div class="contact-val-row">
+                      <a href="tel:+94729999245" class="contact-link">
+                        +94 729999245
+                      </a>
+                      <a
+                        href="https://wa.me/94729999245"
+                        target="_blank"
+                        rel="noopener"
+                        class="mini-copy-btn"
+                      >
+                        <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                      </a>
+                      <button
+                        type="button"
+                        class="mini-copy-btn"
+                        data-copy-email="+94 729999245"
+                      >
+                        Copy
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="contact-row reveal-on-scroll">
+                  <span class="contact-ic"><i class="fa-brands fa-instagram"></i></span>
+                  <div>
+                    <div class="contact-label">Instagram</div>
+                    <div class="contact-val-row">
+                      <a
+                        href="https://www.instagram.com/lunexnfc/?__pwa=1"
+                        target="_blank"
+                        rel="noopener"
+                        class="contact-link"
+                      >
+                        @lunexnfc
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="contact-row reveal-on-scroll">
+                  <span class="contact-ic"><i class="fa-solid fa-clock"></i></span>
+                  <div>
+                    <div class="contact-label">Studio &amp; Support Hours</div>
+                    <div class="contact-val">Monday – Saturday · 9:00 AM – 7:00 PM</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <form class="contact-form reveal-on-scroll" id="contact-form">
+              <h3>Send an Inquiry</h3>
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="c-name">Your Name</label>
+                  <input
+                    id="c-name"
+                    name="name"
+                    type="text"
+                    placeholder="Alex Rivera"
+                    required
+                  />
+                </div>
+                <div class="field">
+                  <label for="c-email">Email Address</label>
+                  <input
+                    id="c-email"
+                    name="email"
+                    type="email"
+                    placeholder="you@company.com"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="c-topic">Topic</label>
+                <select id="c-topic" name="topic">
+                  <option value="Custom NFC Card Order">Custom NFC Card Order</option>
+                  <option value="Bulk / Team Pricing">Bulk / Team Pricing</option>
+                  <option value="Google Review NFC Stand">Google Review NFC Stand</option>
+                  <option value="Profile & Technical Support">
+                    Profile &amp; Technical Support
+                  </option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="c-message">Message</label>
+                <textarea
+                  id="c-message"
+                  name="message"
+                  placeholder="Tell us the card material, quantity, or branding details..."
+                  required
+                ></textarea>
+              </div>
+
+              <button type="submit" class="cta form-submit-btn">Send Message</button>
+              <div id="contact-feedback" class="contact-feedback" hidden></div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <div class="section-wrap footer-inner">
+          <div class="footer-brand">
+            <img
+              src="assets/lunex-logo.png"
+              alt="Lunex NFC"
+              class="footer-logo-img"
+            />
+            <span>
+              Built for NFC card owners who want full control without monthly fees.
+            </span>
+          </div>
+          <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#products">Products</a>
+            <a href="#solutions">Solutions</a>
+            <a href="#contact">Contact</a>
+            <button type="button" class="footer-auth-link" data-action="go-auth">
+              Customer Login
+            </button>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Order Inquiry Modal -->
+    <div id="order-modal" class="modal-overlay" hidden>
+      <div
+        class="order-modal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="order-modal-title"
+      >
+        <div class="order-modal-head">
+          <div>
+            <div class="trust-pill section-kicker-pill">
+              <span class="trust-text">Lunex NFC Order</span>
+            </div>
+            <h3 id="order-modal-title">Configure Your Card</h3>
+          </div>
+          <button
+            type="button"
+            class="modal-close-btn"
+            data-action="close-order"
+            aria-label="Close order dialog"
+          >
+            ✕
+          </button>
+        </div>
+
+        <form id="order-form">
+          <div class="order-summary-strip">
+            <div>
+              <div id="order-product-label" class="order-prod-name">Custom Branded NFC Board</div>
+              <div class="order-prod-sub">Includes free lifetime editable digital card</div>
+            </div>
+            <div id="order-total-display" class="order-total-price">LKR 7,499</div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="o-profile-type">Profile Type</label>
+              <select id="o-profile-type" name="profileType">
+                <option value="Personal Profile">Personal Profile</option>
+                <option value="Business Page">Business Page</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Quantity</label>
+              <div class="qty-stepper">
+                <button type="button" class="qty-btn" data-qty="-1">−</button>
+                <span id="order-qty-val">1</span>
+                <button type="button" class="qty-btn" data-qty="1">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="o-engrave">Name or Business to Print / Engrave</label>
+            <input
+              id="o-engrave"
+              name="engrave"
+              type="text"
+              placeholder="e.g. Alex Rivera · Studio Co."
+              required
+            />
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="o-customer">Your Name</label>
+              <input
+                id="o-customer"
+                name="customer"
+                type="text"
+                placeholder="Your full name"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="o-contact">WhatsApp or Email</label>
+              <input
+                id="o-contact"
+                name="contact"
+                type="text"
+                placeholder="+94 72... or you@email.com"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="o-notes">Shipping City &amp; Custom Notes</label>
+            <textarea
+              id="o-notes"
+              name="notes"
+              placeholder="Shipping address, logo notes, or Lunex username to link..."
+            ></textarea>
+          </div>
+
+          <button type="submit" class="cta form-submit-btn">
+            Confirm Order Request
+          </button>
+        </form>
+
+        <div id="order-confirmation" class="order-confirmation" hidden>
+          <div class="confirm-badge">Order Request Ready</div>
+          <h4 id="order-ref-heading">Reference #LNX-0000</h4>
+          <p id="order-confirm-summary"></p>
+          <div class="confirm-actions">
+            <a
+              id="order-mailto-link"
+              href="https://wa.me/94729999245"
+              target="_blank"
+              rel="noopener"
+              class="cta"
+            >
+              Send Order via WhatsApp
+            </a>
+            <button type="button" class="btn-outline-light" id="order-copy-btn">
+              Copy Summary
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Customer Portal & Public Card Root (Auth / Dashboard / ?u=username) -->
+    <div id="portal-root" hidden></div>
+
+    <script src="main.js" defer></script>
+  </body>
+</html>

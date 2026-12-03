@@ -1,0 +1,6 @@
+{
+  "name": "Lunex NFC — Smart NFC Cards & Live Digital Identity",
+  "description": "Tap-ready NFC business cards, review stands, and live editable personal and business digital profiles with zero monthly subscriptions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
