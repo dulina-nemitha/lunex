@@ -1092,65 +1092,6 @@
         },
       ],
     },
-    hotel: {
-      username: "lunexgrandhotel",
-      accountType: "business",
-      displayName: "Grand Highlands Hotel",
-      title: "Boutique Mountain Resort & Spa",
-      bio: "Tap the room or front-desk stand for instant Guest Wi-Fi, room service, local tours, and 5-star reviews.",
-      avatarUrl: "",
-      coverPhotoUrl: "",
-      phone: "+94 729999245",
-      email: "lunexnfc@gmail.com",
-      website: "lunexnfc.com",
-      googleReviewUrl: "#contact",
-      address: "Hillcrest Road, Ella",
-      openingHours: "Front Desk & Check-in: 24 Hours\nBreakfast: 7:00am – 10:30am",
-      lineArt: "horizon",
-      cardStyle: "obsidian",
-      tapEffect: "glow",
-      avatarShape: "squircle",
-      statusText: "Rooms Available · 24/7 Concierge",
-      ctaLabel: "Book Direct & Save 15%",
-      ctaUrl: "#contact",
-      verifiedBadge: true,
-      businessCategory: "hotel",
-      menuItems: [
-        { id: "h_m1", name: "Deluxe Mountain View Suite", price: "LKR 24,500" },
-        { id: "h_m2", name: "Floating Breakfast & Spa Pass", price: "LKR 6,900" },
-        { id: "h_m3", name: "Private Airport / Train Transfer", price: "LKR 8,500" },
-      ],
-      cardFont: "playfair",
-      cardBg: "",
-      theme: "gold",
-      buttonStyle: "glass",
-      links: [
-        {
-          id: "h1",
-          type: "wifi",
-          label: "Guest Wi-Fi · Pass: GrandStay26",
-          url: "GrandHighlands_5G · Pass: GrandStay26",
-        },
-        {
-          id: "h2",
-          type: "whatsapp",
-          label: "24/7 Front Desk & Room Service",
-          url: "94729999245",
-        },
-        {
-          id: "h3",
-          type: "location",
-          label: "Hotel Map & Directions",
-          url: "Ella, Sri Lanka",
-        },
-        {
-          id: "h4",
-          type: "instagram",
-          label: "Follow @lunexnfc",
-          url: "https://www.instagram.com/lunexnfc/?__pwa=1",
-        },
-      ],
-    },
   };
 
   /* ===================== State ===================== */
@@ -3228,6 +3169,23 @@
           card.classList.add("is-visible");
         }
       });
+    });
+  });
+
+  // Custom Branded NFC Board color switcher
+  $$("[data-board-color]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const color = btn.getAttribute("data-board-color") || "Matte Black";
+      const imgSrc = btn.getAttribute("data-board-img") || "assets/custom-nfc-board-black.jpg";
+      $$("[data-board-color]").forEach((b) => b.classList.toggle("is-active", b === btn));
+      const img = /** @type {HTMLImageElement | null} */ ($("#custom-board-img"));
+      if (img) img.src = imgSrc;
+      const colorLabel = $("#custom-board-color-name");
+      if (colorLabel) colorLabel.textContent = color;
+      const orderBtn = $("#custom-board-order-btn");
+      if (orderBtn) {
+        orderBtn.setAttribute("data-order-name", `Custom Branded NFC Board (${color})`);
+      }
     });
   });
 

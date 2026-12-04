@@ -239,25 +239,37 @@
           </div>
 
           <div class="products-grid" id="products-grid">
-            <article class="product-card is-featured reveal-on-scroll" data-category="stands">
-              <div class="product-visual pv-board">
-                <div class="nfc-mini-board">
-                  <div class="board-face">
-                    <div class="board-head">
-                      <span class="board-badge"></span>
-                      <span class="board-title">YOUR BRAND<small>CUSTOM NFC BOARD</small></span>
-                    </div>
-                    <div class="board-mid">
-                      <span class="board-qr" aria-hidden="true"></span>
-                      <span class="board-prompts">
-                        <span><i class="fa-solid fa-wifi"></i> TAP</span>
-                        <span><i class="fa-solid fa-qrcode"></i> SCAN</span>
-                      </span>
-                    </div>
-                    <div class="board-foot">powered by LUNEX</div>
-                  </div>
-                  <div class="board-base"></div>
-                </div>
+            <article class="product-card is-featured reveal-on-scroll" data-category="stands" id="custom-board-card">
+              <div class="product-visual product-photo-visual">
+                <img
+                  id="custom-board-img"
+                  src="assets/custom-nfc-board-black.jpg"
+                  alt="Custom Branded NFC Board"
+                  class="product-photo-img"
+                  loading="lazy"
+                />
+              </div>
+              <div class="product-color-row" role="group" aria-label="Custom board colour">
+                <span class="product-color-label">Colour:</span>
+                <button
+                  type="button"
+                  class="prod-swatch is-active"
+                  style="background: linear-gradient(135deg, #2b2c32, #0d0d10)"
+                  data-board-color="Matte Black"
+                  data-board-img="assets/custom-nfc-board-black.jpg"
+                  title="Matte Black"
+                  aria-label="Matte Black"
+                ></button>
+                <button
+                  type="button"
+                  class="prod-swatch"
+                  style="background: linear-gradient(135deg, #ffffff, #dcdce0)"
+                  data-board-color="Crisp White"
+                  data-board-img="assets/custom-nfc-board-white.jpg"
+                  title="Crisp White"
+                  aria-label="Crisp White"
+                ></button>
+                <span id="custom-board-color-name" class="product-color-name">Matte Black</span>
               </div>
               <div class="product-meta">Cafés, studios &amp; gaming lounges · Tap + QR</div>
               <h3 class="product-name">Custom Branded NFC Board</h3>
@@ -266,21 +278,22 @@
                 <span class="price-note">one-time · custom full print</span>
               </div>
               <p class="product-copy">
-                Freestanding angled L-stand tabletop board with your full logo design,
-                high-contrast QR backup, Tap &amp; Scan guide, and live Business Page link.
+                Freestanding angled L-stand tabletop board in Matte Black or Crisp White
+                with your logo design, QR backup, and live Business Page link.
               </p>
               <div class="product-specs">
                 <span>Full custom print</span>
                 <span aria-hidden="true">·</span>
                 <span>Tap &amp; Scan ready</span>
                 <span aria-hidden="true">·</span>
-                <span>Freestanding L-stand</span>
+                <span>Black &amp; White</span>
               </div>
               <button
                 type="button"
+                id="custom-board-order-btn"
                 class="product-btn is-primary"
                 data-order-id="custom-nfc-board"
-                data-order-name="Custom Branded NFC Board"
+                data-order-name="Custom Branded NFC Board (Matte Black)"
                 data-order-price="7499"
               >
                 Order NFC Board
@@ -288,37 +301,76 @@
             </article>
 
             <article class="product-card is-featured reveal-on-scroll" data-category="stands">
-              <div class="product-visual pv-stand">
-                <div class="nfc-mini-stand">
-                  <span class="stand-stars">★★★★★</span>
-                  <span class="stand-text">TAP FOR REVIEW &amp; MENU</span>
-                </div>
+              <div class="product-visual product-photo-visual">
+                <img
+                  src="assets/google-review-board-black.jpg"
+                  alt="Black Google Review NFC Board"
+                  class="product-photo-img"
+                  loading="lazy"
+                />
               </div>
-              <div class="product-meta">Cafés, salons &amp; retail counters</div>
-              <h3 class="product-name">Google Review NFC Tap Stand</h3>
+              <div class="product-meta">Matte Black · Cafés, salons &amp; retail counters</div>
+              <h3 class="product-name">Black Google Review NFC Board</h3>
               <div class="product-price">
                 <span class="price-amount">LKR 4,999</span>
-                <span class="price-note">one-time · review booster</span>
+                <span class="price-note">one-time · includes live preview access</span>
               </div>
               <p class="product-copy">
-                Countertop plastic board with Google Review print. Opens your Business Page
-                with direct 5-star Google Review link, live menu, and hours.
+                Matte black angled NFC countertop stand with Google Review print. Includes
+                full live preview &amp; editable Business Page access for reviews, menu, and hours.
               </p>
               <div class="product-specs">
+                <span>Live preview access</span>
+                <span aria-hidden="true">·</span>
                 <span>Direct review link</span>
                 <span aria-hidden="true">·</span>
-                <span>Live menu &amp; hours</span>
-                <span aria-hidden="true">·</span>
-                <span>Built-in QR</span>
+                <span>Tap-ready L-stand</span>
               </div>
               <button
                 type="button"
                 class="product-btn is-primary"
-                data-order-id="review-stand"
-                data-order-name="Google Review NFC Tap Stand"
+                data-order-id="google-review-board-black"
+                data-order-name="Black Google Review NFC Board"
                 data-order-price="4999"
               >
-                Order Stand
+                Order Black Board
+              </button>
+            </article>
+
+            <article class="product-card is-featured reveal-on-scroll" data-category="stands">
+              <div class="product-visual product-photo-visual">
+                <img
+                  src="assets/google-review-board-white.jpg"
+                  alt="White Google Review NFC Board"
+                  class="product-photo-img"
+                  loading="lazy"
+                />
+              </div>
+              <div class="product-meta">Crisp White · Clinics, boutiques &amp; cafés</div>
+              <h3 class="product-name">White Google Review NFC Board</h3>
+              <div class="product-price">
+                <span class="price-amount">LKR 4,999</span>
+                <span class="price-note">one-time · includes live preview access</span>
+              </div>
+              <p class="product-copy">
+                Crisp white angled NFC countertop stand with Google Review print. Includes
+                full live preview &amp; editable Business Page access for reviews, menu, and hours.
+              </p>
+              <div class="product-specs">
+                <span>Live preview access</span>
+                <span aria-hidden="true">·</span>
+                <span>Direct review link</span>
+                <span aria-hidden="true">·</span>
+                <span>Tap-ready L-stand</span>
+              </div>
+              <button
+                type="button"
+                class="product-btn is-primary"
+                data-order-id="google-review-board-white"
+                data-order-name="White Google Review NFC Board"
+                data-order-price="4999"
+              >
+                Order White Board
               </button>
             </article>
 
@@ -552,9 +604,6 @@
                 </button>
                 <button type="button" class="demo-tab" data-demo="business">
                   Business Page
-                </button>
-                <button type="button" class="demo-tab" data-demo="hotel">
-                  Hotel
                 </button>
               </div>
               <div class="phone showcase-phone">
