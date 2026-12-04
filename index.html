@@ -239,25 +239,43 @@
           </div>
 
           <div class="products-grid" id="products-grid">
-            <article class="product-card is-featured reveal-on-scroll" data-category="stands">
-              <div class="product-visual pv-board">
-                <div class="nfc-mini-board">
-                  <div class="board-face">
-                    <div class="board-head">
-                      <span class="board-badge"></span>
-                      <span class="board-title">YOUR BRAND<small>CUSTOM NFC BOARD</small></span>
-                    </div>
-                    <div class="board-mid">
-                      <span class="board-qr" aria-hidden="true"></span>
-                      <span class="board-prompts">
-                        <span><i class="fa-solid fa-wifi"></i> TAP</span>
-                        <span><i class="fa-solid fa-qrcode"></i> SCAN</span>
-                      </span>
-                    </div>
-                    <div class="board-foot">powered by LUNEX</div>
-                  </div>
-                  <div class="board-base"></div>
-                </div>
+            <article class="product-card is-featured reveal-on-scroll" data-category="stands" id="custom-board-card">
+              <div class="product-visual product-photo-visual">
+                <img
+                  id="custom-board-img"
+                  src="assets/custom-nfc-board-black.jpg"
+                  alt="Custom Branded NFC Board (Matte Black)"
+                  class="product-photo-img"
+                />
+                <img
+                  id="custom-board-img-white"
+                  src="assets/custom-nfc-board-white.jpg"
+                  alt="Custom Branded NFC Board (Crisp White)"
+                  class="product-photo-img"
+                  hidden
+                />
+              </div>
+              <div class="product-color-row" role="group" aria-label="Custom board colour">
+                <span class="product-color-label">Colour:</span>
+                <button
+                  type="button"
+                  class="prod-swatch is-active"
+                  style="background: linear-gradient(135deg, #2b2c32, #0d0d10)"
+                  data-board-color="Matte Black"
+                  data-board-img="assets/custom-nfc-board-black.jpg"
+                  title="Matte Black"
+                  aria-label="Matte Black"
+                ></button>
+                <button
+                  type="button"
+                  class="prod-swatch"
+                  style="background: linear-gradient(135deg, #ffffff, #dcdce0)"
+                  data-board-color="Crisp White"
+                  data-board-img="assets/custom-nfc-board-white.jpg"
+                  title="Crisp White"
+                  aria-label="Crisp White"
+                ></button>
+                <span id="custom-board-color-name" class="product-color-name">Matte Black</span>
               </div>
               <div class="product-meta">Cafés, studios &amp; gaming lounges · Tap + QR</div>
               <h3 class="product-name">Custom Branded NFC Board</h3>
@@ -266,21 +284,22 @@
                 <span class="price-note">one-time · custom full print</span>
               </div>
               <p class="product-copy">
-                Freestanding angled L-stand tabletop board with your full logo design,
-                high-contrast QR backup, Tap &amp; Scan guide, and live Business Page link.
+                Freestanding angled L-stand tabletop board in Matte Black or Crisp White
+                with your logo design, QR backup, and live Business Page link.
               </p>
               <div class="product-specs">
                 <span>Full custom print</span>
                 <span aria-hidden="true">·</span>
                 <span>Tap &amp; Scan ready</span>
                 <span aria-hidden="true">·</span>
-                <span>Freestanding L-stand</span>
+                <span>Black &amp; White</span>
               </div>
               <button
                 type="button"
+                id="custom-board-order-btn"
                 class="product-btn is-primary"
                 data-order-id="custom-nfc-board"
-                data-order-name="Custom Branded NFC Board"
+                data-order-name="Custom Branded NFC Board (Matte Black)"
                 data-order-price="7499"
               >
                 Order NFC Board
@@ -288,37 +307,76 @@
             </article>
 
             <article class="product-card is-featured reveal-on-scroll" data-category="stands">
-              <div class="product-visual pv-stand">
-                <div class="nfc-mini-stand">
-                  <span class="stand-stars">★★★★★</span>
-                  <span class="stand-text">TAP FOR REVIEW &amp; MENU</span>
-                </div>
+              <div class="product-visual product-photo-visual">
+                <img
+                  src="assets/google-review-board-black.jpg"
+                  alt="Black Google Review NFC Board"
+                  class="product-photo-img"
+                  loading="lazy"
+                />
               </div>
-              <div class="product-meta">Cafés, salons &amp; retail counters</div>
-              <h3 class="product-name">Google Review NFC Tap Stand</h3>
+              <div class="product-meta">Matte Black · Cafés, salons &amp; retail counters</div>
+              <h3 class="product-name">Black Google Review NFC Board</h3>
               <div class="product-price">
                 <span class="price-amount">LKR 4,999</span>
-                <span class="price-note">one-time · review booster</span>
+                <span class="price-note">one-time · includes live preview access</span>
               </div>
               <p class="product-copy">
-                Countertop plastic board with Google Review print. Opens your Business Page
-                with direct 5-star Google Review link, live menu, and hours.
+                Matte black angled NFC countertop stand with Google Review print. Includes
+                full live preview &amp; editable Business Page access for reviews, menu, and hours.
               </p>
               <div class="product-specs">
+                <span>Live preview access</span>
+                <span aria-hidden="true">·</span>
                 <span>Direct review link</span>
                 <span aria-hidden="true">·</span>
-                <span>Live menu &amp; hours</span>
-                <span aria-hidden="true">·</span>
-                <span>Built-in QR</span>
+                <span>Tap-ready L-stand</span>
               </div>
               <button
                 type="button"
                 class="product-btn is-primary"
-                data-order-id="review-stand"
-                data-order-name="Google Review NFC Tap Stand"
+                data-order-id="google-review-board-black"
+                data-order-name="Black Google Review NFC Board"
                 data-order-price="4999"
               >
-                Order Stand
+                Order Black Board
+              </button>
+            </article>
+
+            <article class="product-card is-featured reveal-on-scroll" data-category="stands">
+              <div class="product-visual product-photo-visual">
+                <img
+                  src="assets/google-review-board-white.jpg"
+                  alt="White Google Review NFC Board"
+                  class="product-photo-img"
+                  loading="lazy"
+                />
+              </div>
+              <div class="product-meta">Crisp White · Clinics, boutiques &amp; cafés</div>
+              <h3 class="product-name">White Google Review NFC Board</h3>
+              <div class="product-price">
+                <span class="price-amount">LKR 4,999</span>
+                <span class="price-note">one-time · includes live preview access</span>
+              </div>
+              <p class="product-copy">
+                Crisp white angled NFC countertop stand with Google Review print. Includes
+                full live preview &amp; editable Business Page access for reviews, menu, and hours.
+              </p>
+              <div class="product-specs">
+                <span>Live preview access</span>
+                <span aria-hidden="true">·</span>
+                <span>Direct review link</span>
+                <span aria-hidden="true">·</span>
+                <span>Tap-ready L-stand</span>
+              </div>
+              <button
+                type="button"
+                class="product-btn is-primary"
+                data-order-id="google-review-board-white"
+                data-order-name="White Google Review NFC Board"
+                data-order-price="4999"
+              >
+                Order White Board
               </button>
             </article>
 
@@ -600,6 +658,74 @@
         </div>
       </section>
 
+      <!-- Section 3.5: Frequently Asked Questions -->
+      <section id="faq" class="landing-section section-bordered">
+        <div class="section-wrap">
+          <div class="section-head section-head-center">
+            <div class="trust-pill section-kicker-pill">
+              <span class="trust-text">Common Questions</span>
+            </div>
+            <h2 class="section-title">
+              <span>Everything You</span>
+              <span>Need to Know</span>
+            </h2>
+            <p class="section-desc">
+              Quick answers about compatibility, zero subscriptions, and islandwide delivery.
+            </p>
+          </div>
+
+          <div class="faq-list">
+            <div class="faq-item is-open reveal-on-scroll">
+              <button type="button" class="faq-q" aria-expanded="true">
+                <span>Does the other phone need an app?</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-a">
+                <p>
+                  No app required. Your Lunex NFC card opens directly in Safari, Chrome, or any mobile browser the instant it is tapped—plus every card includes a backup QR code for older devices.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item reveal-on-scroll">
+              <button type="button" class="faq-q" aria-expanded="false">
+                <span>Does it work on both iPhone &amp; Android?</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-a">
+                <p>
+                  Yes. All iPhones from iPhone XR / XS onwards and almost all modern Android smartphones have built-in NFC readers and open your live Lunex page automatically with one tap.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item reveal-on-scroll">
+              <button type="button" class="faq-q" aria-expanded="false">
+                <span>Are there any monthly fees or subscriptions?</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-a">
+                <p>
+                  Zero monthly fees. You pay once for your physical NFC card or counter stand and get lifetime access to your Lunex NFC dashboard to update links, menus, photos, and themes anytime.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item reveal-on-scroll">
+              <button type="button" class="faq-q" aria-expanded="false">
+                <span>How long does islandwide delivery take?</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-a">
+                <p>
+                  Custom-printed cards and review stands are prepared within 1–2 working days and delivered islandwide across Sri Lanka in 2–4 working days via courier with tracking.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- Section 4: Contact & Custom Orders -->
       <section id="contact" class="landing-section section-bordered">
         <div class="section-wrap">
@@ -769,6 +895,7 @@
             <a href="#home">Home</a>
             <a href="#products">Products</a>
             <a href="#solutions">Solutions</a>
+            <a href="#faq">FAQ</a>
             <a href="#contact">Contact</a>
             <button type="button" class="footer-auth-link" data-action="go-auth">
               Customer Login
@@ -776,6 +903,18 @@
           </div>
         </div>
       </footer>
+
+      <a
+        href="https://wa.me/94729999245?text=Hi%20Lunex%20NFC%2C%20I%27d%20like%20to%20ask%20about%20custom%20NFC%20cards."
+        target="_blank"
+        rel="noopener"
+        class="floating-wa"
+        aria-label="Chat with Lunex NFC on WhatsApp"
+        title="Chat on WhatsApp"
+      >
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Chat with us</span>
+      </a>
     </div>
 
     <!-- Order Inquiry Modal -->
@@ -810,6 +949,29 @@
               <div class="order-prod-sub">Includes free lifetime editable digital card</div>
             </div>
             <div id="order-total-display" class="order-total-price">LKR 7,499</div>
+          </div>
+
+          <div class="order-card-preview-wrap">
+            <div class="order-preview-top">
+              <span class="order-preview-label">LIVE ENGRAVING PREVIEW</span>
+              <div class="order-finish-pills" role="group" aria-label="Card finish">
+                <button type="button" class="finish-pill is-active" data-finish="matte">Matte Black</button>
+                <button type="button" class="finish-pill" data-finish="metal">Brushed Metal</button>
+              </div>
+            </div>
+            <div id="order-live-card" class="order-live-card finish-matte">
+              <div class="olc-top">
+                <img src="assets/lunex-logo.png" alt="Lunex" class="olc-logo" />
+                <span class="olc-nfc" aria-hidden="true">((•))</span>
+              </div>
+              <div class="olc-mid">
+                <div class="olc-chip"></div>
+              </div>
+              <div class="olc-bottom">
+                <div id="olc-engrave-name" class="olc-name">Your Name / Business</div>
+                <div id="olc-engrave-type" class="olc-type">Personal Profile · Lunex NFC</div>
+              </div>
+            </div>
           </div>
 
           <div class="form-row-2">
