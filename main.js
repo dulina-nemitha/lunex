@@ -127,6 +127,14 @@
       ctaLabel: meta.ctaLabel || "",
       ctaUrl: meta.ctaUrl || "",
       verifiedBadge: Boolean(meta.verifiedBadge),
+      analytics:
+        meta.analytics && typeof meta.analytics === "object"
+          ? {
+              actions: meta.analytics.actions || {},
+              links: meta.analytics.links || {},
+            }
+          : { actions: {}, links: {} },
+      leads: Array.isArray(meta.leads) ? meta.leads : [],
     };
   }
 
@@ -149,6 +157,8 @@
           ctaLabel: a.ctaLabel || "",
           ctaUrl: a.ctaUrl || "",
           verifiedBadge: Boolean(a.verifiedBadge),
+          analytics: a.analytics || { actions: {}, links: {} },
+          leads: Array.isArray(a.leads) ? a.leads : [],
         },
       },
     ];
@@ -241,13 +251,15 @@
 
   /**
    * @param {Record<string, any>} account
+   * @param {{ keepalive?: boolean }} [opts]
    */
-  async function updateAccount(account) {
+  async function updateAccount(account, opts = {}) {
     try {
       const res = await sbFetch(
         `accounts?username=eq.${encodeURIComponent(account.username)}`,
         {
           method: "PATCH",
+          keepalive: Boolean(opts.keepalive),
           headers: { Prefer: "return=representation" },
           body: JSON.stringify(accountToRow(account)),
         }
@@ -581,6 +593,7 @@
     "phone",
     "email",
     "whatsapp",
+    "wifi",
     "website",
     "location",
     "instagram",
@@ -604,6 +617,10 @@
       const gid = `lunex-em-${++iconUid}`;
       return `<svg class="brand-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="${gid}" x1="15%" y1="10%" x2="85%" y2="90%"><stop offset="0%" stop-color="#FF785A"/><stop offset="100%" stop-color="#EA4335"/></linearGradient></defs><rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="url(#${gid})"/><rect x="5.2" y="6.8" width="13.6" height="10.4" rx="2" fill="none" stroke="#FFFFFF" stroke-width="1.8"/><path d="M5.8 7.6 12 12.4l6.2-4.8" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
     }
+    if (type === "wifi") {
+      const gid = `lunex-wf-${++iconUid}`;
+      return `<svg class="brand-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="${gid}" x1="15%" y1="10%" x2="85%" y2="90%"><stop offset="0%" stop-color="#22D3EE"/><stop offset="100%" stop-color="#0891B2"/></linearGradient></defs><rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="url(#${gid})"/><g transform="translate(0 -1)"><path d="M5.6 10.2a9.1 9.1 0 0 1 12.8 0" fill="none" stroke="#FFFFFF" stroke-width="1.85" stroke-linecap="round"/><path d="M8 13a5.7 5.7 0 0 1 8 0" fill="none" stroke="#FFFFFF" stroke-width="1.85" stroke-linecap="round"/><path d="M10.4 15.7a2.3 2.3 0 0 1 3.2 0" fill="none" stroke="#FFFFFF" stroke-width="1.85" stroke-linecap="round"/><circle cx="12" cy="18.1" r="1.25" fill="#FFFFFF"/></g></svg>`;
+    }
     if (type === "website") {
       const gid = `lunex-wb-${++iconUid}`;
       return `<svg class="brand-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="${gid}" x1="15%" y1="10%" x2="85%" y2="90%"><stop offset="0%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#2563EB"/></linearGradient></defs><rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="url(#${gid})"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#FFFFFF" stroke-width="1.65"/><path d="M5.7 12h12.6M12 5.5c1.8 1.9 2.7 4.1 2.7 6.5s-.9 4.6-2.7 6.5c-1.8-1.9-2.7-4.1-2.7-6.5S10.2 7.4 12 5.5Z" fill="none" stroke="#FFFFFF" stroke-width="1.65"/></svg>`;
@@ -624,6 +641,7 @@
     ["phone", "Phone"],
     ["email", "Email"],
     ["whatsapp", "WhatsApp"],
+    ["wifi", "Wi-Fi"],
     ["website", "Website"],
     ["location", "Location"],
     ["instagram", "Instagram"],
@@ -899,11 +917,11 @@
       phPrice: "12",
     },
     hotel: {
-      section: "Services",
-      item: "Service",
-      price: "Price",
-      ph: "Airport pickup",
-      phPrice: "25",
+      section: "Rooms & Guest Services",
+      item: "Room / Service",
+      price: "Rate",
+      ph: "Deluxe Mountain View Suite",
+      phPrice: "LKR 24,500",
     },
     retail: {
       section: "Featured Products",
@@ -943,6 +961,7 @@
   /** @param {{type:string,url:string}} link */
   function hrefFor(link) {
     const v = (link.url || "").trim();
+    if (v.startsWith("#")) return v;
     switch (link.type) {
       case "phone":
         return "tel:" + v.replace(/[^\d+]/g, "");
@@ -950,6 +969,8 @@
         return "mailto:" + v;
       case "whatsapp":
         return "https://wa.me/" + v.replace(/[^\d]/g, "");
+      case "wifi":
+        return v.startsWith("http") ? v : "#wifi";
       case "location":
         return v.startsWith("http")
           ? v
@@ -1000,12 +1021,18 @@
         },
         {
           id: "d3",
+          type: "wifi",
+          label: "Studio Wi-Fi · Tap to Copy",
+          url: "LunexStudio_5G · Pass: lunex2026",
+        },
+        {
+          id: "d4",
           type: "instagram",
           label: "Instagram · @lunexnfc",
           url: "https://www.instagram.com/lunexnfc/?__pwa=1",
         },
         {
-          id: "d4",
+          id: "d5",
           type: "website",
           label: "Explore Lunex NFC Products",
           url: "#products",
@@ -1046,6 +1073,12 @@
       buttonStyle: "filled",
       links: [
         {
+          id: "b0",
+          type: "wifi",
+          label: "Free Café Wi-Fi · Tap to Copy",
+          url: "LunexCafe_5G · Pass: coffee2026",
+        },
+        {
           id: "b1",
           type: "whatsapp",
           label: "Order ahead on WhatsApp",
@@ -1053,6 +1086,65 @@
         },
         {
           id: "b2",
+          type: "instagram",
+          label: "Follow @lunexnfc",
+          url: "https://www.instagram.com/lunexnfc/?__pwa=1",
+        },
+      ],
+    },
+    hotel: {
+      username: "lunexgrandhotel",
+      accountType: "business",
+      displayName: "Grand Highlands Hotel",
+      title: "Boutique Mountain Resort & Spa",
+      bio: "Tap the room or front-desk stand for instant Guest Wi-Fi, room service, local tours, and 5-star reviews.",
+      avatarUrl: "",
+      coverPhotoUrl: "",
+      phone: "+94 729999245",
+      email: "lunexnfc@gmail.com",
+      website: "lunexnfc.com",
+      googleReviewUrl: "#contact",
+      address: "Hillcrest Road, Ella",
+      openingHours: "Front Desk & Check-in: 24 Hours\nBreakfast: 7:00am – 10:30am",
+      lineArt: "horizon",
+      cardStyle: "obsidian",
+      tapEffect: "glow",
+      avatarShape: "squircle",
+      statusText: "Rooms Available · 24/7 Concierge",
+      ctaLabel: "Book Direct & Save 15%",
+      ctaUrl: "#contact",
+      verifiedBadge: true,
+      businessCategory: "hotel",
+      menuItems: [
+        { id: "h_m1", name: "Deluxe Mountain View Suite", price: "LKR 24,500" },
+        { id: "h_m2", name: "Floating Breakfast & Spa Pass", price: "LKR 6,900" },
+        { id: "h_m3", name: "Private Airport / Train Transfer", price: "LKR 8,500" },
+      ],
+      cardFont: "playfair",
+      cardBg: "",
+      theme: "gold",
+      buttonStyle: "glass",
+      links: [
+        {
+          id: "h1",
+          type: "wifi",
+          label: "Guest Wi-Fi · Pass: GrandStay26",
+          url: "GrandHighlands_5G · Pass: GrandStay26",
+        },
+        {
+          id: "h2",
+          type: "whatsapp",
+          label: "24/7 Front Desk & Room Service",
+          url: "94729999245",
+        },
+        {
+          id: "h3",
+          type: "location",
+          label: "Hotel Map & Directions",
+          url: "Ella, Sri Lanka",
+        },
+        {
+          id: "h4",
           type: "instagram",
           label: "Follow @lunexnfc",
           url: "https://www.instagram.com/lunexnfc/?__pwa=1",
@@ -1122,7 +1214,65 @@
       buttonStyle: "outline",
       links: [],
       views: 0,
+      analytics: { actions: {}, links: {} },
+      leads: [],
     };
+  }
+
+  /** @param {string} username */
+  function publicUrlFor(username) {
+    return location.origin + "/" + encodeURIComponent(username);
+  }
+
+  /**
+   * @param {"action" | "link"} kind
+   * @param {string} key
+   */
+  function trackCardClick(kind, key) {
+    if (state.route !== "public" || !state.publicData || !key) return;
+    const acc = state.publicData;
+    acc.analytics = acc.analytics || { actions: {}, links: {} };
+    if (kind === "link") {
+      acc.analytics.links = acc.analytics.links || {};
+      acc.analytics.links[key] = (acc.analytics.links[key] || 0) + 1;
+    } else {
+      acc.analytics.actions = acc.analytics.actions || {};
+      acc.analytics.actions[key] = (acc.analytics.actions[key] || 0) + 1;
+    }
+    updateAccount(acc);
+  }
+
+  /** @param {string} raw */
+  function parseWifiCredentials(raw) {
+    const str = (raw || "").trim();
+    if (str.toUpperCase().startsWith("WIFI:")) {
+      const sMatch = str.match(/S:([^;]*)/i);
+      const pMatch = str.match(/P:([^;]*)/i);
+      const tMatch = str.match(/T:([^;]*)/i);
+      const ssid = sMatch ? sMatch[1] : "Guest Wi-Fi";
+      const password = pMatch ? pMatch[1] : "";
+      const authType = (tMatch && tMatch[1]) || (password ? "WPA" : "nopass");
+      return { ssid, password, authType, qrString: str };
+    }
+    let ssid = str;
+    let password = "";
+    const passMatch = str.match(/(?:pass(?:word)?|pw|key)\s*[:=]\s*([^\s·|,;]+)/i);
+    if (passMatch) {
+      password = passMatch[1];
+      ssid = str
+        .slice(0, passMatch.index)
+        .replace(/[·|,;\-\s]+$/, "")
+        .trim();
+    } else if (str.includes("|")) {
+      const parts = str.split("|").map((p) => p.trim());
+      ssid = parts[0] || str;
+      password = parts[1] || "";
+    }
+    if (!ssid) ssid = "Guest Wi-Fi";
+    const escWifi = (v) => String(v).replace(/([\\;,:"])/g, "\\$1");
+    const authType = password ? "WPA" : "nopass";
+    const qrString = `WIFI:T:${authType};S:${escWifi(ssid)};P:${escWifi(password)};;`;
+    return { ssid, password, authType, qrString };
   }
 
   /* ===================== vCard ===================== */
@@ -1242,16 +1392,25 @@
       (a.links || [])
         .map(
           /** @param {any} l @param {number} i */
-          (l, i) => `
-      <a class="card-link ${btnStyle}" href="${esc(hrefFor(l))}" ${
-        l.url && l.url.startsWith("#") ? "" : 'target="_blank" rel="noopener"'
-      } style="--accent:${accent};animation-delay:${0.34 + i * 0.055}s">
+          (l, i) => {
+            const rawUrl = (l.url || "").trim();
+            const isWifiCopy =
+              l.type === "wifi" && !rawUrl.startsWith("http") && !rawUrl.startsWith("#");
+            const extAttrs = isWifiCopy || rawUrl.startsWith("#")
+              ? ""
+              : 'target="_blank" rel="noopener"';
+            const wifiAttr = isWifiCopy ? `data-wifi-copy="${esc(rawUrl)}"` : "";
+            const arrowGlyph = isWifiCopy ? "QR" : "↗";
+            const trackKey = l.id || l.label || l.type;
+            return `
+      <a class="card-link ${btnStyle}" href="${esc(hrefFor(l))}" ${extAttrs} ${wifiAttr} data-track-kind="link" data-track-key="${esc(trackKey)}" style="--accent:${accent};animation-delay:${0.34 + i * 0.055}s">
         <span class="ic">${iconSvg(l.type)}</span>
         <span class="lab">${esc(
           l.label || (LINK_TYPES.find((t) => t[0] === l.type) || [])[1] || "Link"
         )}</span>
-        <span class="card-link-arrow" aria-hidden="true">↗</span>
-      </a>`
+        <span class="card-link-arrow" aria-hidden="true">${arrowGlyph}</span>
+      </a>`;
+          }
         )
         .join("") ||
       `<div style="color:var(--text-dim);font-size:13px;padding:10px 0;">No links added yet.</div>`;
@@ -1301,7 +1460,7 @@
               (q) =>
                 `<a class="quick-dock-btn" href="${esc(q.href)}" ${
                   q.external ? 'target="_blank" rel="noopener"' : ""
-                } title="${esc(q.label)}" aria-label="${esc(q.label)}">
+                } data-track-kind="action" data-track-key="quick_${esc(q.type)}" title="${esc(q.label)}" aria-label="${esc(q.label)}">
                   <span class="quick-dock-ic">${iconSvg(q.type)}</span>
                   <span class="quick-dock-lab">${esc(q.label)}</span>
                 </a>`
@@ -1326,7 +1485,7 @@
             normalizeExternalUrl(a.ctaUrl)
           )}" ${
             a.ctaUrl.trim().startsWith("#") ? "" : 'target="_blank" rel="noopener"'
-          } style="--accent:${accent}">
+          } data-track-kind="action" data-track-key="spotlight" style="--accent:${accent}">
             <span>${esc(a.ctaLabel)}</span>
             <span class="spotlight-arrow">→</span>
           </a>`
@@ -1337,7 +1496,7 @@
         ? `
       <a class="review-cta" href="${esc(a.googleReviewUrl)}" ${
         a.googleReviewUrl.startsWith("#") ? "" : 'target="_blank" rel="noopener"'
-      } style="--accent:${accent}">
+      } data-track-kind="action" data-track-key="review" style="--accent:${accent}">
         <span class="review-cta-stars">★★★★★</span>
         <span class="review-cta-text">Leave us a review</span>
       </a>`
@@ -1348,7 +1507,7 @@
         ? `
       <a class="card-biz-btn" href="${esc(
         hrefFor({ type: "location", url: a.address })
-      )}" target="_blank" rel="noopener" style="--accent:${accent}">Get directions</a>`
+      )}" target="_blank" rel="noopener" data-track-kind="action" data-track-key="directions" style="--accent:${accent}">Get directions</a>`
         : "";
 
     const hoursBlock =
@@ -1465,7 +1624,14 @@
             opts.showVcard !== false
               ? `<button type="button" class="card-vcard ${btnStyle}" data-action="${
                   opts.isDemo ? "dl-vcard-demo" : "dl-vcard"
-                }">${isBiz ? "Save to contacts" : "Save contact"}</button>`
+                }" data-track-kind="action" data-track-key="vcard">${
+                  isBiz ? "Save to contacts" : "Save contact"
+                }</button>`
+              : ""
+          }
+          ${
+            !isBiz && opts.showVcard !== false
+              ? `<button type="button" class="card-exchange-btn ${btnStyle}" data-action="open-lead-modal">Share your contact back</button>`
               : ""
           }
           ${hoursBlock}
@@ -1474,6 +1640,119 @@
           location.pathname
         )}" data-action="go-home">Lunex NFC</a></div>
       </div>`;
+  }
+
+  /* ===================== Interactive Card Modals (Wi-Fi QR & Lead Capture) ===================== */
+  function closeWifiModal() {
+    const el = $("#lunex-wifi-modal");
+    if (el) el.remove();
+  }
+
+  /**
+   * @param {string} raw
+   * @param {string} [label]
+   */
+  function openWifiModal(raw, label) {
+    closeWifiModal();
+    const creds = parseWifiCredentials(raw);
+    const overlay = document.createElement("div");
+    overlay.id = "lunex-wifi-modal";
+    overlay.className = "modal-overlay";
+    overlay.innerHTML = `
+      <div class="card-qr-modal wifi-qr-modal">
+        <div class="card-qr-head">
+          <span>${esc(label || "Guest Wi-Fi")}</span>
+          <button type="button" class="modal-close-btn" data-action="close-wifi-modal" aria-label="Close Wi-Fi QR">✕</button>
+        </div>
+        <div id="wifi-qr-holder"></div>
+        <div class="wifi-creds-box">
+          <div class="wifi-cred-row"><span>Network</span><b>${esc(creds.ssid)}</b></div>
+          ${
+            creds.password
+              ? `<div class="wifi-cred-row"><span>Password</span><b>${esc(creds.password)}</b></div>`
+              : `<div class="wifi-cred-row"><span>Security</span><b>Open Network</b></div>`
+          }
+        </div>
+        <p class="wifi-scan-hint">Point your phone camera at the QR code to join automatically.</p>
+        ${
+          creds.password
+            ? `<button type="button" class="btn btn-primary btn-block" data-action="copy-wifi-pass" data-pass="${esc(
+                creds.password
+              )}">Copy Password</button>`
+            : ""
+        }
+      </div>`;
+    document.body.appendChild(overlay);
+
+    const holder = $("#wifi-qr-holder", overlay);
+    const QRCtor = /** @type {any} */ (window).QRCode;
+    if (holder && QRCtor) {
+      try {
+        new QRCtor(holder, {
+          text: creds.qrString,
+          width: 196,
+          height: 196,
+          colorDark: "#0E0F13",
+          colorLight: "#ffffff",
+        });
+      } catch (_e) {
+        holder.textContent = "QR unavailable";
+      }
+    }
+  }
+
+  function closeLeadModal() {
+    const el = $("#lunex-lead-modal");
+    if (el) el.remove();
+  }
+
+  function openLeadModal() {
+    closeLeadModal();
+    const isPublic = state.route === "public" && Boolean(state.publicData);
+    const targetAcc = isPublic
+      ? state.publicData
+      : state.route === "dashboard"
+        ? state.account
+        : DEMO_PROFILES[state.demoKey] || DEMO_PROFILES.personal;
+    const ownerName =
+      (targetAcc && (targetAcc.displayName || "@" + targetAcc.username)) ||
+      "this profile";
+
+    const overlay = document.createElement("div");
+    overlay.id = "lunex-lead-modal";
+    overlay.className = "modal-overlay";
+    overlay.innerHTML = `
+      <div class="card-qr-modal lead-modal-card">
+        <div class="card-qr-head">
+          <span>Share your contact with ${esc(ownerName)}</span>
+          <button type="button" class="modal-close-btn" data-action="close-lead-modal" aria-label="Close">✕</button>
+        </div>
+        <form data-form="lead-capture" class="lead-form">
+          <div class="field">
+            <label for="lead-name">Your Name</label>
+            <input id="lead-name" name="name" type="text" placeholder="Alex Rivera" required>
+          </div>
+          <div class="field">
+            <label for="lead-phone">Phone / WhatsApp</label>
+            <input id="lead-phone" name="phone" type="tel" placeholder="+94 72 000 0000" required>
+          </div>
+          <div class="field">
+            <label for="lead-email">Email (optional)</label>
+            <input id="lead-email" name="email" type="email" placeholder="alex@company.com">
+          </div>
+          <div class="field">
+            <label for="lead-note">Note (optional)</label>
+            <textarea id="lead-note" name="note" rows="2" placeholder="Met at the conference — let's connect!"></textarea>
+          </div>
+          ${
+            !isPublic
+              ? `<div class="lead-demo-hint">Preview mode: on a live NFC card, this saves directly to your dashboard.</div>`
+              : ""
+          }
+          <button type="submit" class="btn btn-primary btn-block">Send My Contact</button>
+        </form>
+      </div>`;
+    document.body.appendChild(overlay);
   }
 
   /* ===================== Portal Views ===================== */
@@ -1498,6 +1777,8 @@
         '<path d="M12 3a9 9 0 1 0 0 18c1 0 1.6-.6 1.6-1.5 0-.4-.2-.8-.4-1.1-.2-.3-.4-.6-.4-1 0-.8.6-1.4 1.4-1.4h1.6A4.8 4.8 0 0 0 21 11.2C21 6.7 16.9 3 12 3Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="7.5" cy="11" r="1" fill="currentColor"/><circle cx="9.5" cy="7.5" r="1" fill="currentColor"/><circle cx="14.5" cy="7.5" r="1" fill="currentColor"/>',
       share:
         '<circle cx="6" cy="12" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="6" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="18" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.1 10.8 15 6.9M8.1 13.2 15 17.1" fill="none" stroke="currentColor" stroke-width="1.6"/>',
+      analytics:
+        '<path d="M4 19h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><rect x="6" y="11" width="3" height="6" rx="0.8" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="10.8" y="6" width="3" height="11" rx="0.8" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="15.6" y="9" width="3" height="8" rx="0.8" fill="none" stroke="currentColor" stroke-width="1.6"/>',
       account:
         '<rect x="5" y="11" width="14" height="9" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="15.2" r="1.3" fill="currentColor"/>',
     };
@@ -1586,8 +1867,7 @@
   function viewDashboard() {
     const a = state.account;
     const tab = state.dashTab;
-    const publicUrl =
-      location.origin + location.pathname + "?u=" + encodeURIComponent(a.username);
+    const publicUrl = publicUrlFor(a.username);
 
     /**
      * @param {string} id
@@ -1882,6 +2162,7 @@
         `<p class="sub" style="margin:0;">No links yet — add your first one below.</p>`;
       const quickTypes = [
         ["whatsapp", "WhatsApp"],
+        ["wifi", "Guest Wi-Fi"],
         ["instagram", "Instagram"],
         ["linkedin", "LinkedIn"],
         ["website", "Website"],
@@ -2112,6 +2393,140 @@
             <div class="nfc-guide-step"><span>03</span><div>Every future profile edit, theme change, or menu update syncs instantly without rewriting.</div></div>
           </div>
         </div>`;
+    } else if (tab === "analytics") {
+      const an = a.analytics || { actions: {}, links: {} };
+      const act = an.actions || {};
+      const lnk = an.links || {};
+      const leads = Array.isArray(a.leads) ? a.leads : [];
+
+      const actionRows = [
+        { label: "Save Contact (.vcf)", count: act.vcard || 0 },
+        { label: "Quick Dock · Call", count: act.quick_phone || 0 },
+        { label: "Quick Dock · Email", count: act.quick_email || 0 },
+        { label: "Quick Dock · WhatsApp", count: act.quick_whatsapp || 0 },
+        { label: "Quick Dock · Website", count: act.quick_website || 0 },
+      ];
+      if (a.accountType === "business") {
+        actionRows.unshift({ label: "Google Review Button", count: act.review || 0 });
+        actionRows.push({ label: "Get Directions", count: act.directions || 0 });
+      }
+      if (a.ctaLabel) {
+        actionRows.push({ label: `Spotlight · ${a.ctaLabel}`, count: act.spotlight || 0 });
+      }
+
+      const linkRows = (a.links || []).map((l) => {
+        const key = l.id || l.label || l.type;
+        const typeLab = (LINK_TYPES.find((t) => t[0] === l.type) || [])[1] || "Link";
+        return {
+          label: l.label || typeLab,
+          type: typeLab,
+          count: lnk[key] || 0,
+        };
+      });
+
+      const totalButtonTaps =
+        Object.values(act).reduce((s, n) => s + (Number(n) || 0), 0) +
+        Object.values(lnk).reduce((s, n) => s + (Number(n) || 0), 0);
+      const maxCount = Math.max(
+        1,
+        ...actionRows.map((r) => r.count),
+        ...linkRows.map((r) => r.count)
+      );
+
+      const renderBarRow = (label, count, badge = "") => {
+        const pct = Math.round((count / maxCount) * 100);
+        return `
+          <div class="an-row">
+            <div class="an-row-head">
+              <span class="an-row-label">${esc(label)}${
+                badge ? ` <span class="an-type-badge">${esc(badge)}</span>` : ""
+              }</span>
+              <span class="an-row-count">${count}</span>
+            </div>
+            <div class="an-bar-track"><div class="an-bar-fill" style="width:${pct}%"></div></div>
+          </div>`;
+      };
+
+      const leadsHtml = leads.length
+        ? leads
+            .slice()
+            .reverse()
+            .map(
+              (ld, revIdx) => {
+                const origIdx = leads.length - 1 - revIdx;
+                const dateStr = ld.createdAt
+                  ? new Date(ld.createdAt).toLocaleDateString(undefined, {
+                      month: "short",
+                      day: "numeric",
+                    })
+                  : "";
+                return `
+              <div class="lead-row">
+                <div class="lead-row-main">
+                  <div class="lead-row-name">${esc(ld.name || "Visitor")} ${
+                  dateStr ? `<span class="lead-date">${esc(dateStr)}</span>` : ""
+                }</div>
+                  <div class="lead-row-meta">
+                    <a href="tel:${esc((ld.phone || "").replace(/[^\d+]/g, ""))}">${esc(
+                  ld.phone || ""
+                )}</a>
+                    ${
+                      ld.email
+                        ? ` · <a href="mailto:${esc(ld.email)}">${esc(ld.email)}</a>`
+                        : ""
+                    }
+                  </div>
+                  ${ld.note ? `<div class="lead-row-note">${esc(ld.note)}</div>` : ""}
+                </div>
+                <div class="link-actions">
+                  ${
+                    ld.phone
+                      ? `<a class="iconbtn" href="https://wa.me/${esc(
+                          ld.phone.replace(/[^\d]/g, "")
+                        )}" target="_blank" rel="noopener" title="Message on WhatsApp">💬</a>`
+                      : ""
+                  }
+                  <button type="button" class="iconbtn" data-action="del-lead" data-i="${origIdx}" title="Delete contact">✕</button>
+                </div>
+              </div>`;
+              }
+            )
+            .join("")
+        : `<p class="sub" style="margin:0;">No contacts captured yet. Visitors on Personal cards can tap <b>Share your contact back</b> to send you their details.</p>`;
+
+      main = `
+        <h2>Analytics &amp; Leads</h2>
+        <p class="sub">See which buttons visitors tap most and manage contacts shared with you.</p>
+        <div class="an-kpi-grid">
+          <div class="panel an-kpi-card">
+            <div class="an-kpi-val">${a.views || 0}</div>
+            <div class="an-kpi-lab">Total Card Taps</div>
+          </div>
+          <div class="panel an-kpi-card">
+            <div class="an-kpi-val">${totalButtonTaps}</div>
+            <div class="an-kpi-lab">Button &amp; Link Taps</div>
+          </div>
+          <div class="panel an-kpi-card">
+            <div class="an-kpi-val">${leads.length}</div>
+            <div class="an-kpi-lab">Captured Contacts</div>
+          </div>
+        </div>
+        <div class="panel">
+          <label class="panel-section-label">LINK CLICKS</label>
+          ${
+            linkRows.length
+              ? linkRows.map((r) => renderBarRow(r.label, r.count, r.type)).join("")
+              : `<p class="sub" style="margin:0;">Add links in the Links tab to track clicks here.</p>`
+          }
+        </div>
+        <div class="panel">
+          <label class="panel-section-label">CARD ACTIONS &amp; QUICK DOCK</label>
+          ${actionRows.map((r) => renderBarRow(r.label, r.count)).join("")}
+        </div>
+        <div class="panel">
+          <label class="panel-section-label">CAPTURED CONTACTS (${leads.length})</label>
+          ${leadsHtml}
+        </div>`;
     } else if (tab === "account") {
       main = `
         <h2>Account</h2>
@@ -2179,6 +2594,7 @@
         ${nav("profile", "Profile", iconWrap("profile"))}
         ${nav("links", "Links", iconWrap("links"))}
         ${nav("design", "Theme Studio", iconWrap("design"))}
+        ${nav("analytics", "Analytics", iconWrap("analytics"))}
         ${nav("share", "Share", iconWrap("share"))}
         ${nav("account", "Account", iconWrap("account"))}
         <div class="side-spacer"></div>
@@ -2273,11 +2689,7 @@
       const QRCtor = /** @type {any} */ (window).QRCode;
       if (holder && QRCtor) {
         holder.innerHTML = "";
-        const publicUrl =
-          location.origin +
-          location.pathname +
-          "?u=" +
-          encodeURIComponent(state.account.username);
+        const publicUrl = publicUrlFor(state.account.username);
         try {
           new QRCtor(holder, {
             text: publicUrl,
@@ -2295,11 +2707,7 @@
       const QRCtor = /** @type {any} */ (window).QRCode;
       if (pubHolder && QRCtor) {
         pubHolder.innerHTML = "";
-        const publicUrl =
-          location.origin +
-          location.pathname +
-          "?u=" +
-          encodeURIComponent(state.publicData.username);
+        const publicUrl = publicUrlFor(state.publicData.username);
         try {
           new QRCtor(pubHolder, {
             text: publicUrl,
@@ -2345,8 +2753,8 @@
   }
 
   function goHome() {
-    if (location.search) {
-      history.replaceState(null, "", location.pathname);
+    if (location.search || location.pathname !== "/") {
+      history.replaceState(null, "", "/");
     }
     state.route = "landing";
     renderPortal();
@@ -2847,6 +3255,20 @@
   const orderForm = /** @type {HTMLFormElement | null} */ ($("#order-form"));
   const orderConfirmation = $("#order-confirmation");
 
+  function syncOrderCardPreview() {
+    const nameEl = $("#olc-engrave-name");
+    const typeEl = $("#olc-engrave-type");
+    const engraveInput = /** @type {HTMLInputElement | null} */ ($("#o-engrave"));
+    const profileSelect = /** @type {HTMLSelectElement | null} */ ($("#o-profile-type"));
+    if (nameEl) {
+      const val = engraveInput ? engraveInput.value.trim() : "";
+      nameEl.textContent = val || "Your Name / Business";
+    }
+    if (typeEl && profileSelect) {
+      typeEl.textContent = `${profileSelect.value} · Lunex NFC`;
+    }
+  }
+
   function updateOrderTotals() {
     const qtyEl = $("#order-qty-val");
     const totalEl = $("#order-total-display");
@@ -2873,9 +3295,48 @@
     orderForm.hidden = false;
     orderConfirmation.hidden = true;
     updateOrderTotals();
+    syncOrderCardPreview();
     orderModal.removeAttribute("hidden");
     document.body.classList.add("modal-open");
   }
+
+  const orderEngraveEl = $("#o-engrave");
+  if (orderEngraveEl) {
+    orderEngraveEl.addEventListener("input", syncOrderCardPreview);
+  }
+  const orderProfileTypeEl = $("#o-profile-type");
+  if (orderProfileTypeEl) {
+    orderProfileTypeEl.addEventListener("change", syncOrderCardPreview);
+  }
+  $$(".finish-pill").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const finish = btn.getAttribute("data-finish") || "matte";
+      $$(".finish-pill").forEach((b) => b.classList.toggle("is-active", b === btn));
+      const card = $("#order-live-card");
+      if (card) {
+        card.classList.toggle("finish-matte", finish === "matte");
+        card.classList.toggle("finish-metal", finish === "metal");
+      }
+    });
+  });
+
+  // FAQ Accordion
+  $$(".faq-q").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const item = btn.closest(".faq-item");
+      if (!item) return;
+      const isOpen = item.classList.contains("is-open");
+      $$(".faq-item").forEach((el) => {
+        el.classList.remove("is-open");
+        const qBtn = el.querySelector(".faq-q");
+        if (qBtn) qBtn.setAttribute("aria-expanded", "false");
+      });
+      if (!isOpen) {
+        item.classList.add("is-open");
+        btn.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
 
   function closeOrderModal() {
     if (!orderModal) return;
@@ -2994,6 +3455,8 @@
     if (event.key === "Escape") {
       if (document.body.classList.contains("menu-open")) closeMenu();
       if (orderModal && !orderModal.hidden) closeOrderModal();
+      closeWifiModal();
+      closeLeadModal();
       if (state.mobilePreviewOpen) {
         state.mobilePreviewOpen = false;
         renderPortal();
@@ -3040,6 +3503,37 @@
       const delta = parseInt(qtyBtn.getAttribute("data-qty") || "0", 10);
       state.orderProduct.qty = Math.max(1, state.orderProduct.qty + delta);
       updateOrderTotals();
+      return;
+    }
+
+    // Track button / link click analytics on public cards
+    const trackEl = target.closest("[data-track-kind]");
+    if (trackEl && state.route === "public" && state.publicData) {
+      const kind = /** @type {"action" | "link"} */ (
+        trackEl.getAttribute("data-track-kind") || "action"
+      );
+      const key = trackEl.getAttribute("data-track-key") || "";
+      trackCardClick(kind, key);
+    }
+
+    // Open Auto-Join Wi-Fi QR modal on card tap
+    const wifiBtn = target.closest("[data-wifi-copy]");
+    if (wifiBtn) {
+      e.preventDefault();
+      const raw = wifiBtn.getAttribute("data-wifi-copy") || "";
+      const labEl = wifiBtn.querySelector(".lab");
+      const label = labEl ? labEl.textContent || "Guest Wi-Fi" : "Guest Wi-Fi";
+      openWifiModal(raw, label);
+      return;
+    }
+
+    // Close Wi-Fi or Lead modals on backdrop click
+    if (target.id === "lunex-wifi-modal") {
+      closeWifiModal();
+      return;
+    }
+    if (target.id === "lunex-lead-modal") {
+      closeLeadModal();
       return;
     }
 
@@ -3201,8 +3695,14 @@
           form.elements.namedItem("url")
         );
         if (typeEl) typeEl.value = ltype;
-        if (labelEl && !labelEl.value.trim()) labelEl.value = llabel;
-        if (urlEl) urlEl.focus();
+        if (labelEl) labelEl.value = llabel;
+        if (urlEl) {
+          urlEl.placeholder =
+            ltype === "wifi"
+              ? "Guest_WiFi · Pass: welcome2026"
+              : "+94 729999245 / yourprofile";
+          urlEl.focus();
+        }
       }
       return;
     }
@@ -3214,14 +3714,35 @@
       toast("Visitors see your scannable QR here on the live card.");
       return;
     }
+    if (action === "close-wifi-modal") return closeWifiModal();
+    if (action === "copy-wifi-pass") {
+      const pass = el.getAttribute("data-pass") || "";
+      try {
+        await navigator.clipboard.writeText(pass);
+        toast("Wi-Fi password copied.");
+      } catch (_e) {
+        toast(pass);
+      }
+      return;
+    }
+    if (action === "open-lead-modal") {
+      openLeadModal();
+      return;
+    }
+    if (action === "close-lead-modal") return closeLeadModal();
+    if (action === "del-lead") {
+      const idx = parseInt(el.getAttribute("data-i") || "0", 10);
+      if (Array.isArray(state.account.leads)) {
+        state.account.leads.splice(idx, 1);
+        renderPortal();
+        await persist();
+      }
+      return;
+    }
     if (action === "share-card") {
       const acc = state.route === "public" ? state.publicData : state.account;
       if (!acc) return;
-      const shareUrl =
-        location.origin +
-        location.pathname +
-        "?u=" +
-        encodeURIComponent(acc.username);
+      const shareUrl = publicUrlFor(acc.username);
       if (navigator.share) {
         try {
           await navigator.share({
@@ -3344,11 +3865,7 @@
       return downloadVCard(data);
     }
     if (action === "copy-link") {
-      const url =
-        location.origin +
-        location.pathname +
-        "?u=" +
-        encodeURIComponent(state.account.username);
+      const url = publicUrlFor(state.account.username);
       try {
         await navigator.clipboard.writeText(url);
         toast("Link copied.");
@@ -3373,6 +3890,61 @@
     } else if (form.dataset.form === "change-password") {
       e.preventDefault();
       await handleChangePassword(form);
+    } else if (form.dataset.form === "lead-capture") {
+      e.preventDefault();
+      const name = /** @type {HTMLInputElement} */ (
+        form.elements.namedItem("name")
+      ).value.trim();
+      const phone = /** @type {HTMLInputElement} */ (
+        form.elements.namedItem("phone")
+      ).value.trim();
+      const email = /** @type {HTMLInputElement} */ (
+        form.elements.namedItem("email")
+      ).value.trim();
+      const note = /** @type {HTMLTextAreaElement} */ (
+        form.elements.namedItem("note")
+      ).value.trim();
+      if (!name || !phone) return;
+
+      const submitBtn = /** @type {HTMLButtonElement | null} */ (
+        form.querySelector('button[type="submit"]')
+      );
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending…";
+      }
+
+      if (state.route === "public" && state.publicData) {
+        state.publicData.leads = Array.isArray(state.publicData.leads)
+          ? state.publicData.leads
+          : [];
+        state.publicData.leads.push({
+          id: uid(),
+          name,
+          phone,
+          email,
+          note,
+          createdAt: new Date().toISOString(),
+        });
+        const res = await updateAccount(state.publicData);
+        if (!res.ok) {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Send My Contact";
+          }
+          toast("Couldn't send right now — please try again.");
+          return;
+        }
+        closeLeadModal();
+        toast(
+          `Contact shared with ${
+            state.publicData.displayName || "@" + state.publicData.username
+          }!`
+        );
+      } else {
+        closeLeadModal();
+        toast("Preview mode: contact would be saved to your Dashboard → Analytics & Leads.");
+      }
     }
   });
 
@@ -3502,8 +4074,21 @@
     } catch (_e) {}
 
     const params = new URLSearchParams(location.search);
-    const publicUser = params.get("u");
+    const queryUser = params.get("u");
+    const rawPath = location.pathname.replace(/^\/+|\/+$/g, "");
+    const pathUser =
+      rawPath &&
+      !rawPath.includes("/") &&
+      rawPath !== "index.html" &&
+      !/\.[a-z0-9]+$/i.test(rawPath) &&
+      /^[a-z0-9_.-]+$/i.test(rawPath)
+        ? rawPath
+        : "";
+    const publicUser = queryUser || pathUser;
     if (publicUser) {
+      if (pathUser && location.pathname.endsWith("/")) {
+        history.replaceState(null, "", "/" + encodeURIComponent(pathUser));
+      }
       await loadPublic(publicUser);
       return;
     }
