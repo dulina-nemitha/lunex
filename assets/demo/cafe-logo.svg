@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Sample café logo">
+  <rect width="240" height="240" fill="#B5583A"/>
+  <circle cx="120" cy="120" r="84" fill="none" stroke="#F6E7D4" stroke-opacity=".28" stroke-width="2"/>
+  <path d="M102 62c-10 10 10 16 0 28M126 54c-11 12 11 20 0 34" fill="none" stroke="#F6E7D4" stroke-width="7" stroke-linecap="round"/>
+  <path d="M68 108h104v14a52 52 0 0 1-104 0z" fill="#F6E7D4"/>
+  <path d="M170 116h8a16 16 0 0 1 0 32h-12" fill="none" stroke="#F6E7D4" stroke-width="9" stroke-linecap="round"/>
+  <rect x="78" y="182" width="84" height="8" rx="4" fill="#F6E7D4"/>
+</svg>

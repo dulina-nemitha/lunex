@@ -605,21 +605,27 @@
                   type="button"
                   class="demo-tab is-active"
                   data-demo="personal"
+                  role="tab"
+                  aria-selected="true"
                 >
                   Personal Profile
                 </button>
-                <button type="button" class="demo-tab" data-demo="business">
+                <button type="button" class="demo-tab" data-demo="business" role="tab" aria-selected="false">
                   Business Page
                 </button>
-                <button type="button" class="demo-tab" data-demo="menu">
+                <button type="button" class="demo-tab" data-demo="menu" role="tab" aria-selected="false">
                   Digital Menu
                 </button>
               </div>
-              <div class="phone showcase-phone">
-                <div class="phone-screen" id="landing-demo-screen"></div>
+              <div class="showcase-stage">
+                <div class="showcase-glow" aria-hidden="true"></div>
+                <div id="landing-demo-phone"></div>
               </div>
               <div class="showcase-caption">
-                Interactive preview — try tapping links, menu items, or Save Contact.
+                Interactive preview — scroll it, tap links and dishes, or save the contact.
+                <button type="button" class="showcase-replay" data-action="replay-demo-tap">
+                  ↻ Replay NFC tap
+                </button>
               </div>
             </div>
           </div>
@@ -1068,6 +1074,6 @@
     <!-- Customer Portal & Public Card Root (Auth / Dashboard / ?u=username) -->
     <div id="portal-root" hidden></div>
 
-    <script src="main.js?v=20261207" defer></script>
+    <script src="main.js?v=20261208b" defer></script>
   </body>
 </html>

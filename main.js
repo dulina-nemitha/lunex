@@ -575,22 +575,75 @@
   const LINK_STROKE_ICON =
     '<path d="M9.5 14.5 14.5 9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M11 7.5 12.4 6a3.3 3.3 0 1 1 4.6 4.6L15.5 12M13 16.5 11.6 18a3.3 3.3 0 1 1-4.6-4.6L8.5 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';
 
+  /**
+   * Official brand marks (Simple Icons, CC0), each drawn on its own brand colour.
+   * @type {Record<string, {bg: string, s: number, d: string}>}
+   */
+  const BRAND_MARK = {
+    whatsapp: {
+      bg: "#25D366",
+      s: 0.58,
+      d: "M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z",
+    },
+    instagram: {
+      bg: "",
+      s: 0.56,
+      d: "M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077",
+    },
+    linkedin: {
+      bg: "#0A66C2",
+      s: 0.66,
+      d: "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z",
+    },
+    facebook: {
+      bg: "#0866FF",
+      s: 0.875,
+      d: "M9.101 24v-8.289H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246V24Z",
+    },
+    x: {
+      bg: "#000000",
+      s: 0.46,
+      d: "M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z",
+    },
+    youtube: {
+      bg: "#FF0000",
+      s: 0.6,
+      d: "M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z",
+    },
+    tiktok: {
+      bg: "#000000",
+      s: 0.5,
+      d: "M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z",
+    },
+  };
+
+  /** @param {string} type */
+  function brandSvg(type) {
+    const b = BRAND_MARK[type];
+    const mark = (/** @type {string} */ fill, dx = 0, dy = 0) =>
+      `<path transform="translate(${12 + dx} ${12 + dy}) scale(${b.s}) translate(-12 -12)" fill="${fill}" d="${b.d}"/>`;
+    let defs = "";
+    let bg = `<rect x="1.5" y="1.5" width="21" height="21" rx="5.6" fill="${b.bg}"/>`;
+    let marks = mark("#FFFFFF");
+    if (type === "instagram") {
+      const id = `lunex-ig-${++iconUid}`;
+      defs = `<defs><radialGradient id="${id}a" cx="0.27" cy="1.08" r="1"><stop offset="0" stop-color="#FFDD55"/><stop offset="0.1" stop-color="#FFDD55"/><stop offset="0.5" stop-color="#FF543E"/><stop offset="1" stop-color="#C837AB"/></radialGradient><radialGradient id="${id}b" cx="-0.17" cy="0.07" r="0.9"><stop offset="0" stop-color="#3771C8"/><stop offset="0.13" stop-color="#3771C8"/><stop offset="1" stop-color="#6600FF" stop-opacity="0"/></radialGradient></defs>`;
+      bg = `<rect x="1.5" y="1.5" width="21" height="21" rx="5.6" fill="url(#${id}a)"/><rect x="1.5" y="1.5" width="21" height="21" rx="5.6" fill="url(#${id}b)"/>`;
+    }
+    if (type === "x" || type === "tiktok") {
+      // Black badges need an edge to stay visible on a dark page.
+      bg += `<rect x="2" y="2" width="20" height="20" rx="5.1" fill="none" stroke="#FFFFFF" stroke-opacity="0.2"/>`;
+    }
+    if (type === "tiktok") {
+      marks = mark("#25F4EE", -0.42, -0.36) + mark("#FE2C55", 0.42, 0.36) + mark("#FFFFFF");
+    }
+    return `<svg class="brand-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">${defs}${bg}${marks}</svg>`;
+  }
+
   /** @type {Record<string, string>} */
   const ICONS = {
-    whatsapp:
-      '<rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="#25D366"/><path d="M12 5.4a6.5 6.5 0 0 0-5.6 9.8l-.8 3.1 3.2-.8A6.5 6.5 0 1 0 12 5.4Zm3.7 9.1c-.2.4-.9.8-1.4.9-.4.1-.9.1-1.4-.1-.3-.1-.8-.3-1.4-.5-2.3-1-3.8-3.3-3.9-3.5-.1-.2-.9-1.2-.9-2.4 0-1.1.6-1.7.8-1.9.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .5.4.2.5.7 1.6.7 1.7.1.1.1.3 0 .4-.1.2-.1.3-.3.4l-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1.2-.2.7-.8.9-1 .2-.3.4-.2.6-.1.2.1 1.5.7 1.7.8.3.1.4.2.5.3.1.2.1.7-.1 1.1Z" fill="#FFFFFF"/>',
     location:
       '<rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="#FEE2E2"/><path d="M12 4.8c-3.1 0-5.6 2.48-5.6 5.55 0 3.96 4.78 7.95 5.24 8.32a.56.56 0 0 0 .72 0c.46-.37 5.24-4.36 5.24-8.32 0-3.07-2.5-5.55-5.6-5.55Z" fill="#EA4335"/><circle cx="12" cy="10.3" r="2.2" fill="#FFFFFF"/>',
-    linkedin:
-      '<rect x="1.5" y="1.5" width="21" height="21" rx="5" fill="#0A66C2"/><path d="M7.6 9.8v6.8M7.6 6.8v.1" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round"/><path d="M11.2 16.6V9.8h2v1c.4-.7 1.2-1.2 2.2-1.2 1.7 0 2.7 1.1 2.7 3.1v3.9h-2.1v-3.5c0-1-.4-1.6-1.3-1.6-.9 0-1.4.6-1.4 1.6v3.5h-2.1Z" fill="#FFFFFF"/>',
-    facebook:
-      '<circle cx="12" cy="12" r="10.5" fill="#1877F2"/><path d="M13.5 19.2v-6.2h2.1l.3-2.4h-2.4V9c0-.7.2-1.2 1.2-1.2h1.3V5.7c-.2 0-1-.1-1.9-.1-1.9 0-3.2 1.1-3.2 3.3v1.7H8.8V13h2.1v6.2h2.6Z" fill="#FFFFFF"/>',
-    x:
-      '<rect x="1.5" y="1.5" width="21" height="21" rx="5.5" fill="#0A0A0C" stroke="rgba(255,255,255,0.28)" stroke-width="1"/><path d="M13.3 10.9 18 5.5h-1.1l-4.1 4.7L9.5 5.5H5.8l4.9 7.1L5.8 18.5h1.1l4.3-5 3.5 5h3.7l-5.1-7.6Zm-1.5 1.8-.5-.7-4-5.7h1.7l3.2 4.6.5.7 4.2 6h-1.7l-3.4-4.9Z" fill="#FFFFFF"/>',
-    youtube:
-      '<rect x="1.5" y="4" width="21" height="16" rx="4.5" fill="#FF0000"/><path d="M10 8.8v6.4l5.6-3.2L10 8.8Z" fill="#FFFFFF"/>',
-    tiktok:
-      '<rect x="1.5" y="1.5" width="21" height="21" rx="5.5" fill="#0B0B0E" stroke="rgba(255,255,255,0.24)" stroke-width="1"/><path d="M13.8 5.3c.4 1.4 1.4 2.4 2.8 2.7v2a4.6 4.6 0 0 1-2.8-.9v4.1a3.7 3.7 0 1 1-3.2-3.7v2a1.7 1.7 0 1 0 1.2 1.7V5.3h2Z" fill="#25F4EE" transform="translate(-0.6 -0.4)"/><path d="M13.8 5.3c.4 1.4 1.4 2.4 2.8 2.7v2a4.6 4.6 0 0 1-2.8-.9v4.1a3.7 3.7 0 1 1-3.2-3.7v2a1.7 1.7 0 1 0 1.2 1.7V5.3h2Z" fill="#FE2C55" transform="translate(0.6 0.4)"/><path d="M13.8 5.3c.4 1.4 1.4 2.4 2.8 2.7v2a4.6 4.6 0 0 1-2.8-.9v4.1a3.7 3.7 0 1 1-3.2-3.7v2a1.7 1.7 0 1 0 1.2 1.7V5.3h2Z" fill="#FFFFFF"/>',
   };
 
   const BRAND_ICON_TYPES = new Set([
@@ -625,10 +678,7 @@
     if (type === "website") {
       return `<svg class="brand-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="#2563EB"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#FFFFFF" stroke-width="1.65"/><path d="M5.7 12h12.6M12 5.5c1.8 1.9 2.7 4.1 2.7 6.5s-.9 4.6-2.7 6.5c-1.8-1.9-2.7-4.1-2.7-6.5S10.2 7.4 12 5.5Z" fill="none" stroke="#FFFFFF" stroke-width="1.65"/></svg>`;
     }
-    if (type === "instagram") {
-      const gid = `lunex-ig-${++iconUid}`;
-      return `<svg class="brand-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="${gid}" x1="15%" y1="90%" x2="85%" y2="10%"><stop offset="0%" stop-color="#FD5949"/><stop offset="50%" stop-color="#D6249F"/><stop offset="100%" stop-color="#285AEB"/></linearGradient></defs><rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="url(#${gid})"/><rect x="5.4" y="5.4" width="13.2" height="13.2" rx="4" fill="none" stroke="#FFFFFF" stroke-width="1.7"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="#FFFFFF" stroke-width="1.7"/><circle cx="16.1" cy="7.9" r="1" fill="#FFFFFF"/></svg>`;
-    }
+    if (BRAND_MARK[type]) return brandSvg(type);
     if (ICONS[type]) {
       const cls = BRAND_ICON_TYPES.has(type) ? ' class="brand-svg"' : "";
       return `<svg${cls} viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">${ICONS[type]}</svg>`;
@@ -739,13 +789,14 @@
   const AVATAR_SHAPES = [
     { id: "circle", label: "Circle" },
     { id: "squircle", label: "Squircle" },
+    { id: "poster", label: "Full Poster" },
   ];
 
   const BUTTON_STYLES = [
     { id: "outline", label: "Outline" },
     { id: "filled", label: "Filled" },
     { id: "glass", label: "Frosted Glass" },
-    { id: "pill", label: "Glow Pill" },
+    { id: "pill", label: "Pill" },
   ];
 
   const CARD_FONTS = [
@@ -991,12 +1042,15 @@
   /** @type {Record<string, Record<string, any>>} */
   const DEMO_PROFILES = {
     personal: {
-      username: "dulinanemitha",
+      username: "amayaperera",
+      // A made-up person, so the demo can show a photo. Sharing it sends
+      // people to the Lunex site rather than to a profile that doesn't exist.
+      isSample: true,
       accountType: "personal",
-      displayName: "Dulina Nemitha",
-      title: "Founder · Lunex NFC",
-      bio: "Designing tap-ready smart NFC cards and live editable digital identities.",
-      avatarUrl: "",
+      displayName: "Amaya Perera",
+      title: "Brand Designer · Studio North",
+      bio: "I build calm, confident brands for cafés, hotels and makers. Tap, save my details, and let's talk.",
+      avatarUrl: "assets/demo/sample-portrait.jpg",
       coverPhotoUrl: "",
       phone: "+94 729999245",
       email: "lunexnfc@gmail.com",
@@ -1004,15 +1058,15 @@
       lineArt: "waves",
       cardStyle: "obsidian",
       tapEffect: "pulse",
-      avatarShape: "circle",
-      statusText: "Available · Custom NFC Orders",
+      avatarShape: "poster",
+      statusText: "Available for new projects",
       ctaLabel: "Order Your Lunex NFC Card",
       ctaUrl: "#products",
       verifiedBadge: true,
-      cardFont: "grotesk",
+      cardFont: "system",
       cardBg: "",
       theme: "mono",
-      buttonStyle: "glass",
+      buttonStyle: "outline",
       links: [
         {
           id: "d1",
@@ -1052,8 +1106,8 @@
       displayName: "Lunex Studio Café",
       title: "Specialty Coffee & Bakery",
       bio: "Tap our counter stand to leave a review, browse today's menu, or get directions.",
-      avatarUrl: "",
-      coverPhotoUrl: "",
+      avatarUrl: "assets/demo/cafe-logo.svg",
+      coverPhotoUrl: "assets/demo/cafe-interior.jpg",
       phone: "+94 729999245",
       email: "lunexnfc@gmail.com",
       website: "lunexnfc.com",
@@ -1061,23 +1115,41 @@
       address: "123 Studio Ave, Downtown",
       openingHours: "Mon–Fri: 7:30am – 6:30pm\nSat–Sun: 8:30am – 5:00pm",
       lineArt: "orbit",
-      cardStyle: "aurora",
+      cardStyle: "obsidian",
       tapEffect: "flip",
       avatarShape: "squircle",
-      statusText: "Open today · Tap for menu",
+      statusText: "Free Wi-Fi · Dine in or takeaway",
       ctaLabel: "Reserve a Table",
       ctaUrl: "#contact",
       verifiedBadge: true,
       businessCategory: "cafe",
       menuItems: [
-        { id: "m1", name: "Signature Oat Cortado", price: "LKR 1,450" },
-        { id: "m2", name: "Cold Brew Tonic", price: "LKR 1,600" },
-        { id: "m3", name: "Almond Butter Croissant", price: "LKR 1,350" },
+        {
+          id: "m1",
+          name: "Signature Oat Cortado",
+          desc: "Double-shot medium roast with velvety steamed oat milk",
+          price: "LKR 1,450",
+          photo: "assets/demo/cortado.jpg",
+        },
+        {
+          id: "m2",
+          name: "Cold Brew Tonic",
+          desc: "18-hour cold brew over tonic, orange peel & crystal ice",
+          price: "LKR 1,600",
+          photo: "assets/demo/iced-caramel-espresso.jpg",
+        },
+        {
+          id: "m3",
+          name: "Almond Butter Croissant",
+          desc: "Twice-baked flaky pastry filled with roasted almond frangipane",
+          price: "LKR 1,350",
+          photo: "assets/demo/almond-croissant.jpg",
+        },
       ],
-      cardFont: "poppins",
+      cardFont: "system",
       cardBg: "",
       theme: "copper",
-      buttonStyle: "filled",
+      buttonStyle: "outline",
       links: [
         {
           id: "b0",
@@ -1106,7 +1178,7 @@
       title: "Specialty Café & All-Day Kitchen",
       bio: "Single-origin Ceylon espresso, wood-fired plates, and house-baked desserts.",
       avatarUrl: "",
-      coverPhotoUrl: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80",
+      coverPhotoUrl: "assets/demo/restaurant-interior.jpg",
       hideAvatar: true,
       phone: "",
       email: "",
@@ -1116,9 +1188,9 @@
       openingHours: "Daily: 7:30am – 10:30pm",
       lineArt: "horizon",
       cardStyle: "obsidian",
-      tapEffect: "glow",
+      tapEffect: "pulse",
       avatarShape: "squircle",
-      statusText: "Kitchen Open · Table Menu",
+      statusText: "Table menu · Order at the counter",
       ctaLabel: "",
       ctaUrl: "",
       verifiedBadge: true,
@@ -1130,7 +1202,7 @@
           name: "Signature Oat Cortado",
           desc: "Double-shot medium roast with velvety steamed oat milk",
           price: "LKR 1,450",
-          photo: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=320&q=80",
+          photo: "assets/demo/cortado.jpg",
         },
         {
           id: "dm2",
@@ -1138,7 +1210,7 @@
           name: "Iced Caramel Espresso",
           desc: "Chilled espresso layered over milk, caramel & crystal ice",
           price: "LKR 1,650",
-          photo: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=320&q=80",
+          photo: "assets/demo/iced-caramel-espresso.jpg",
         },
         {
           id: "dm3",
@@ -1146,7 +1218,7 @@
           name: "Truffle Mushroom Toast",
           desc: "Wild roasted mushrooms, poached egg, herb ricotta & truffle oil",
           price: "LKR 2,850",
-          photo: "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=320&q=80",
+          photo: "assets/demo/truffle-mushroom-toast.jpg",
         },
         {
           id: "dm4",
@@ -1154,7 +1226,7 @@
           name: "Grilled Herb Chicken Bowl",
           desc: "Chargrilled chicken, saffron rice, charred greens & garlic aioli",
           price: "LKR 3,200",
-          photo: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=320&q=80",
+          photo: "assets/demo/herb-chicken-bowl.jpg",
         },
         {
           id: "dm5",
@@ -1162,7 +1234,7 @@
           name: "Warm Almond Croissant",
           desc: "Twice-baked flaky pastry filled with roasted almond frangipane",
           price: "LKR 1,350",
-          photo: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=320&q=80",
+          photo: "assets/demo/almond-croissant.jpg",
         },
         {
           id: "dm6",
@@ -1170,11 +1242,11 @@
           name: "Burnt Basque Cheesecake",
           desc: "Caramelized vanilla cheesecake served with berry compote",
           price: "LKR 1,950",
-          photo: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=320&q=80",
+          photo: "assets/demo/basque-cheesecake.jpg",
         },
       ],
       menuPages: [],
-      cardFont: "grotesk",
+      cardFont: "system",
       cardBg: "",
       theme: "gold",
       buttonStyle: "glass",
@@ -1351,8 +1423,8 @@
     demoKey: "personal",
     replayNonce: 0,
     mobilePreviewOpen: false,
-    cardQrOpen: false,
     activeMenuCategory: "All",
+    menuQuery: "",
     newMenuPhotoUrl: "",
     orderProduct: { name: "Custom Branded NFC Board", price: 7499, qty: 1 },
   };
@@ -1543,331 +1615,1017 @@
     return "https://" + v;
   }
 
-  /* ===================== Card Renderer (Demo, Preview, Public) ===================== */
-  /**
-   * @param {Record<string, any>} a
-   * @param {{showVcard?: boolean, isDemo?: boolean, animateSplash?: boolean}} [opts]
-   */
-  function renderCardInner(a, opts = {}) {
-    const accent = accentOf(a);
-    const initials = initialsOf(a);
-    const isMenuOnly = a.accountType === "menu";
-    const isBiz = a.accountType === "business";
-    const cardStyle = a.cardStyle || "obsidian";
-    const tapEffect = a.tapEffect || "pulse";
-    const avatarShape = a.avatarShape || "circle";
-    const rawBtnStyle = a.buttonStyle || "outline";
-    const btnStyle =
-      rawBtnStyle === "filled"
-        ? "style-filled"
-        : rawBtnStyle === "glass"
-          ? "style-glass"
-          : rawBtnStyle === "pill"
-            ? "style-pill"
-            : "";
+  /* ===================== Card Renderer (iOS-style UI) ===================== */
+  const UI_ICON = {
+    chevron: `<svg viewBox="0 0 8 13" width="7" height="12" aria-hidden="true"><path d="M1.3 1.3 6.5 6.5l-5.2 5.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    external: `<svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M3.4 8.6 8.7 3.3M4.2 3.2h4.6v4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    copy: `<svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><rect x="6.6" y="6.6" width="10" height="10.6" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M13.2 4.4v-.2a2 2 0 0 0-2-2H5.2a2.4 2.4 0 0 0-2.4 2.4v6.4a2 2 0 0 0 2 2h.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`,
+    share: `<svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M10 12.6V2.8M6.6 5.9 10 2.5l3.4 3.4M6.2 8.6H5.4A1.9 1.9 0 0 0 3.5 10.5v5.1a1.9 1.9 0 0 0 1.9 1.9h9.2a1.9 1.9 0 0 0 1.9-1.9v-5.1a1.9 1.9 0 0 0-1.9-1.9h-.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    qr: `<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2.6" y="2.6" width="5.8" height="5.8" rx="1.3" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="11.6" y="2.6" width="5.8" height="5.8" rx="1.3" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="2.6" y="11.6" width="5.8" height="5.8" rx="1.3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11.6 11.6h2.4v2.4h-2.4zM15.2 15.2h2.2v2.2h-2.2zM11.6 16.6h1.4M16.6 11.6v1.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    search: `<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.2 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+    close: `<svg viewBox="0 0 14 14" width="11" height="11" aria-hidden="true"><path d="m2 2 10 10M12 2 2 12" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>`,
+    heart: `<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 16.8s-6.6-3.9-6.6-8.5A3.7 3.7 0 0 1 10 6a3.7 3.7 0 0 1 6.6 2.3c0 4.6-6.6 8.5-6.6 8.5Z" fill="var(--heart-fill, none)" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`,
+    pin: `<svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M10 17.6s5.6-5 5.6-9.4a5.6 5.6 0 0 0-11.2 0c0 4.400 5.6 9.4 5.6 9.4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="10" cy="8.2" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`,
+    clock: `<svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 5.9V10l2.8 1.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    star: `<svg class="rate-star" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M12 2.6l2.84 5.98 6.52.86-4.78 4.52 1.22 6.48L12 17.28l-5.8 3.16 1.22-6.48-4.78-4.52 6.52-.86L12 2.6Z" fill="currentColor"/></svg>`,
+    exchange: `<svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M3.4 7.2h12.2M12.6 4l3.2 3.2-3.2 3.2M16.6 12.8H4.4M7.4 9.600 4.200 12.800l3.200 3.200" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    person: `<svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><circle cx="10" cy="6.800" r="3.300" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.600 17c.5-3.300 3.100-5 6.400-5s5.900 1.700 6.400 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+    photo: `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3.200" y="4.800" width="17.600" height="14.400" rx="3" fill="none" stroke="currentColor" stroke-width="1.500"/><circle cx="8.600" cy="9.800" r="1.600" fill="currentColor"/><path d="m4.200 17 4.600-4.600 3.200 3.200 2.600-2.600 5.200 5" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linejoin="round"/></svg>`,
+    nfc: `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7.200 8.400a5.200 5.200 0 0 1 0 7.200M10.600 6a8.600 8.600 0 0 1 0 12M14 3.600a12 12 0 0 1 0 16.800" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+    lock: `<svg viewBox="0 0 12 14" width="9" height="11" aria-hidden="true"><rect x="1.500" y="6" width="9" height="7" rx="1.800" fill="currentColor"/><path d="M3.600 6V4.200a2.400 2.400 0 0 1 4.800 0V6" fill="none" stroke="currentColor" stroke-width="1.500"/></svg>`,
+  };
 
-    const avatar = a.avatarUrl
-      ? `<img src="${esc(a.avatarUrl)}" alt="">`
-      : initials;
+  const SAVED_CAT = "__saved";
 
-    const linksHtml =
-      (a.links || [])
-        .map(
-          /** @param {any} l @param {number} i */
-          (l, i) => {
-            const rawUrl = (l.url || "").trim();
-            const isWifiCopy =
-              l.type === "wifi" && !rawUrl.startsWith("http") && !rawUrl.startsWith("#");
-            const extAttrs = isWifiCopy || rawUrl.startsWith("#")
-              ? ""
-              : 'target="_blank" rel="noopener"';
-            const wifiAttr = isWifiCopy ? `data-wifi-copy="${esc(rawUrl)}"` : "";
-            const arrowGlyph = isWifiCopy ? "QR" : "↗";
-            const trackKey = l.id || l.label || l.type;
-            return `
-      <a class="card-link ${btnStyle}" href="${esc(hrefFor(l))}" ${extAttrs} ${wifiAttr} data-track-kind="link" data-track-key="${esc(trackKey)}" style="--accent:${accent};animation-delay:${0.34 + i * 0.055}s">
-        <span class="ic">${iconSvg(l.type)}</span>
-        <span class="lab">${esc(
-          l.label || (LINK_TYPES.find((t) => t[0] === l.type) || [])[1] || "Link"
-        )}</span>
-        <span class="card-link-arrow" aria-hidden="true">${arrowGlyph}</span>
-      </a>`;
-          }
-        )
-        .join("") ||
-      `<div style="color:var(--text-dim);font-size:13px;padding:10px 0;">No links added yet.</div>`;
+  /** The account whose card the visitor is currently looking at. */
+  function currentCardAccount() {
+    if (state.route === "public" && state.publicData) return state.publicData;
+    if (state.route === "dashboard" && state.account) return state.account;
+    return DEMO_PROFILES[state.demoKey] || DEMO_PROFILES.personal;
+  }
 
-    const quickItems = [];
-    if (a.phone) {
-      quickItems.push({
-        type: "phone",
-        label: "Call",
-        href: hrefFor({ type: "phone", url: a.phone }),
-        external: false,
+  /** Picks black or white text, whichever reads better on the accent colour. */
+  function onAccentFor(hex) {
+    try {
+      const h = String(hex).replace("#", "");
+      const lin = [0, 2, 4].map((i) => {
+        const v = parseInt(h.substr(i, 2), 16) / 255;
+        return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
       });
+      const lum = 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
+      if (Number.isNaN(lum)) return "#141416";
+      return 1.05 / (lum + 0.05) > (lum + 0.05) / 0.057 ? "#ffffff" : "#141416";
+    } catch (_e) {
+      return "#141416";
     }
-    if (a.email) {
-      quickItems.push({
-        type: "email",
-        label: "Email",
-        href: hrefFor({ type: "email", url: a.email }),
-        external: false,
-      });
-    }
-    const waLink = (a.links || []).find(
-      /** @param {any} l */ (l) => l.type === "whatsapp"
-    );
-    if (waLink) {
-      quickItems.push({
-        type: "whatsapp",
-        label: "WhatsApp",
-        href: hrefFor(waLink),
-        external: true,
-      });
-    }
-    if (a.website) {
-      quickItems.push({
-        type: "website",
-        label: "Website",
-        href: normalizeExternalUrl(a.website),
-        external: true,
-      });
-    }
+  }
 
-    const quickDockHtml = quickItems.length
-      ? `<div class="card-quick-dock" style="--accent:${accent}">
-          ${quickItems
-            .slice(0, 4)
-            .map(
-              (q) =>
-                `<a class="quick-dock-btn" href="${esc(q.href)}" ${
-                  q.external ? 'target="_blank" rel="noopener"' : ""
-                } data-track-kind="action" data-track-key="quick_${esc(q.type)}" title="${esc(q.label)}" aria-label="${esc(q.label)}">
-                  <span class="quick-dock-ic">${iconSvg(q.type)}</span>
-                  <span class="quick-dock-lab">${esc(q.label)}</span>
-                </a>`
-            )
-            .join("")}
-        </div>`
-      : "";
+  /** @param {Record<string, any>} a */
+  function isLightCard(a) {
+    if (a.cardBg) return contrastTextFor(a.cardBg).text === "#15161A";
+    return (a.cardStyle || "obsidian") === "ivory";
+  }
 
-    const verifiedHtml = a.verifiedBadge
-      ? `<span class="verified-seal" title="Verified Lunex NFC Profile" aria-label="Verified"><svg viewBox="0 0 24 24" width="16" height="16" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10" fill="#1D9BF0"/><path d="M8.2 12.4l2.5 2.5 5.2-5.4" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`
-      : "";
+  /* ---------- Opening hours (best-effort parser for free text) ---------- */
+  const DAY_KEYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
 
-    const statusHtml = a.statusText
-      ? `<div class="card-status-pill" style="--accent:${accent}"><span class="status-dot"></span><span>${esc(
-          a.statusText
-        )}</span></div>`
-      : "";
-
-    const spotlightHtml =
-      a.ctaLabel && a.ctaUrl
-        ? `<a class="card-spotlight-cta" href="${esc(
-            normalizeExternalUrl(a.ctaUrl)
-          )}" ${
-            a.ctaUrl.trim().startsWith("#") ? "" : 'target="_blank" rel="noopener"'
-          } data-track-kind="action" data-track-key="spotlight" style="--accent:${accent}">
-            <span>${esc(a.ctaLabel)}</span>
-            <span class="spotlight-arrow">→</span>
-          </a>`
-        : "";
-
-    const reviewCta =
-      isBiz && a.googleReviewUrl
-        ? `
-      <a class="review-cta" href="${esc(a.googleReviewUrl)}" ${
-        a.googleReviewUrl.startsWith("#") ? "" : 'target="_blank" rel="noopener"'
-      } data-track-kind="action" data-track-key="review" style="--accent:${accent}">
-        <span class="review-cta-stars">★★★★★</span>
-        <span class="review-cta-text">Leave us a review</span>
-      </a>`
-        : "";
-
-    const directionsBtn =
-      isBiz && a.address
-        ? `
-      <a class="card-biz-btn" href="${esc(
-        hrefFor({ type: "location", url: a.address })
-      )}" target="_blank" rel="noopener" data-track-kind="action" data-track-key="directions" style="--accent:${accent}">Get directions</a>`
-        : "";
-
-    const hoursBlock =
-      isBiz && a.openingHours
-        ? `
-      <div class="card-hours" style="--accent:${accent}">
-        <div class="card-hours-title">Hours</div>
-        <div class="card-hours-body">${esc(a.openingHours)}</div>
-      </div>`
-        : "";
-
-    const rawMenuItems = Array.isArray(a.menuItems) ? a.menuItems : [];
-    const rawMenuPages = Array.isArray(a.menuPages) ? a.menuPages : [];
-    const showMenuSection =
-      isMenuOnly || (isBiz && a.businessCategory && (rawMenuItems.length || rawMenuPages.length));
-
-    let menuBlock = "";
-    if (showMenuSection) {
-      const categories = [];
-      for (const m of rawMenuItems) {
-        const cat = (m.category || "").trim();
-        if (cat && !categories.includes(cat)) categories.push(cat);
-      }
-      const activeCat =
-        state.activeMenuCategory && categories.includes(state.activeMenuCategory)
-          ? state.activeMenuCategory
-          : "All";
-      const filteredItems =
-        activeCat === "All"
-          ? rawMenuItems
-          : rawMenuItems.filter((m) => (m.category || "").trim() === activeCat);
-
-      const catPillsHtml =
-        categories.length > 1
-          ? `<div class="menu-cat-pills" role="tablist" aria-label="Menu categories">
-              <button type="button" class="menu-cat-pill ${
-                activeCat === "All" ? "is-active" : ""
-              }" data-action="set-menu-cat" data-cat="All">All</button>
-              ${categories
-                .map(
-                  (c) =>
-                    `<button type="button" class="menu-cat-pill ${
-                      activeCat === c ? "is-active" : ""
-                    }" data-action="set-menu-cat" data-cat="${esc(c)}">${esc(c)}</button>`
-                )
-                .join("")}
-            </div>`
-          : "";
-
-      const renderMenuRows = (items) =>
-        isMenuOnly
-          ? items
-              .map(
-                /** @param {any} m */
-                (m) => `
-          <div class="ue-dish-card ${m.soldOut ? "is-sold-out" : ""}">
-            <div class="ue-dish-body">
-              <div class="ue-dish-name">${esc(m.name)}${
-                  m.soldOut ? ` <span class="menu-soldout-tag">Sold Out</span>` : ""
-                }</div>
-              ${m.price ? `<div class="ue-dish-price">${esc(m.price)}</div>` : ""}
-              ${m.desc ? `<div class="ue-dish-desc">${esc(m.desc)}</div>` : ""}
-            </div>
-            ${
-              m.photo
-                ? `<div class="ue-dish-photo-wrap" data-action="open-menu-lightbox" data-img="${esc(
-                    m.photo
-                  )}" title="Tap to view photo">
-                    <img class="ue-dish-photo" src="${esc(m.photo)}" alt="${esc(m.name)}" loading="lazy">
-                  </div>`
-                : `<div class="ue-dish-photo-wrap is-empty" aria-hidden="true"><span>🍽</span></div>`
-            }
-          </div>`
-              )
-              .join("")
-          : items
-              .map(
-                /** @param {any} m */
-                (m) => `
-          <div class="menu-row ${m.soldOut ? "is-sold-out" : ""}">
-            ${
-              m.photo
-                ? `<img class="menu-row-photo" src="${esc(m.photo)}" alt="" data-action="open-menu-lightbox" data-img="${esc(
-                    m.photo
-                  )}">`
-                : ""
-            }
-            <div class="menu-row-info">
-              <div class="menu-name">${esc(m.name)}${
-                  m.soldOut ? ` <span class="menu-soldout-tag">Sold Out</span>` : ""
-                }</div>
-              ${m.desc ? `<div class="menu-desc">${esc(m.desc)}</div>` : ""}
-            </div>
-            ${
-              m.price
-                ? `<span class="menu-price">${esc(m.price)}</span>`
-                : ""
-            }
-          </div>`
-              )
-              .join("");
-
-      let itemsBodyHtml = "";
-      if (filteredItems.length) {
-        if (activeCat === "All" && categories.length > 0) {
-          const groups = new Map();
-          for (const item of filteredItems) {
-            const key = (item.category || "Menu").trim() || "Menu";
-            if (!groups.has(key)) groups.set(key, []);
-            groups.get(key).push(item);
-          }
-          itemsBodyHtml = Array.from(groups.entries())
-            .map(
-              ([catName, groupItems]) => `
-              <div class="menu-cat-group">
-                <div class="menu-cat-heading">${esc(catName)}</div>
-                ${renderMenuRows(groupItems)}
-              </div>`
-            )
-            .join("");
-        } else {
-          itemsBodyHtml = renderMenuRows(filteredItems);
+  /** @param {string} raw */
+  function parseDaySpec(raw) {
+    const s = raw.toLowerCase().replace(/\./g, "").trim();
+    if (!s) return null;
+    if (/^(daily|every ?day|all week|7 days|open daily)$/.test(s)) return [0, 1, 2, 3, 4, 5, 6];
+    if (/^weekdays?$/.test(s)) return [1, 2, 3, 4, 5];
+    if (/^weekends?$/.test(s)) return [6, 0];
+    /** @type {number[]} */
+    const out = [];
+    for (const part of s.split(/\s*(?:,|&|\band\b)\s*/)) {
+      if (!part) continue;
+      const ends = part.split(/\s*(?:–|—|-|\bto\b)\s*/).filter(Boolean);
+      const idx = ends.map((e) => DAY_KEYS.indexOf(e.slice(0, 3)));
+      if (idx.some((i) => i < 0) || idx.length > 2) return null;
+      if (idx.length === 1) {
+        out.push(idx[0]);
+      } else {
+        for (let d = idx[0]; ; d = (d + 1) % 7) {
+          out.push(d);
+          if (d === idx[1]) break;
         }
-      } else if (isMenuOnly && !rawMenuPages.length) {
-        itemsBodyHtml = `<div class="sub" style="margin:6px 0;text-align:center;">No menu items yet — add dishes or upload menu photos in your dashboard.</div>`;
       }
+    }
+    return out.length ? out : null;
+  }
 
-      const pagesGalleryHtml = rawMenuPages.length
-        ? `<div class="menu-pages-gallery">
-            <div class="menu-cat-heading">${
-              rawMenuItems.length ? "Full Menu Pages" : "Tap any page to zoom"
-            }</div>
-            ${rawMenuPages
+  /** @param {string} raw @returns {number | null} minutes since midnight */
+  function parseClock(raw) {
+    const s = raw.toLowerCase().replace(/\./g, "").trim();
+    if (s === "midnight") return 0;
+    if (s === "noon" || s === "midday") return 720;
+    const m = s.match(/^(\d{1,2})(?::(\d{2}))?\s*(am|pm)?$/);
+    if (!m) return null;
+    let h = parseInt(m[1], 10);
+    const min = m[2] ? parseInt(m[2], 10) : 0;
+    if (h > 24 || min > 59) return null;
+    if (m[3]) {
+      if (h < 1 || h > 12) return null;
+      if (m[3] === "pm" && h !== 12) h += 12;
+      if (m[3] === "am" && h === 12) h = 0;
+    }
+    return h * 60 + min;
+  }
+
+  /**
+   * @param {string} text
+   * @returns {{ok:boolean, rows:Array<{label:string, value:string, days:number[], start:number, end:number, closed:boolean}>}}
+   */
+  function parseOpeningHours(text) {
+    const rows = [];
+    const lines = String(text || "")
+      .split(/\n+/)
+      .map((l) => l.trim())
+      .filter(Boolean);
+    if (!lines.length) return { ok: false, rows };
+    for (const line of lines) {
+      const m = line.match(
+        /^([A-Za-z][A-Za-z\s.,&–—-]*?)\s*[:\-–—]?\s*(closed.*|open 24.*|24\s*(?:hours|hrs|\/\s*7).*|\d.*|noon.*|midnight.*)$/i
+      );
+      if (!m) return { ok: false, rows: [] };
+      const days = parseDaySpec(m[1]);
+      if (!days) return { ok: false, rows: [] };
+      const value = m[2].trim();
+      if (/^closed/i.test(value)) {
+        rows.push({ label: m[1].trim(), value, days, start: 0, end: 0, closed: true });
+        continue;
+      }
+      if (/^(open 24|24)/i.test(value)) {
+        rows.push({ label: m[1].trim(), value, days, start: 0, end: 1440, closed: false });
+        continue;
+      }
+      const ends = value.split(/\s*(?:–|—|-|\bto\b|\buntil\b)\s*/i).filter(Boolean);
+      if (ends.length !== 2) return { ok: false, rows: [] };
+      const start = parseClock(ends[0]);
+      let end = parseClock(ends[1]);
+      if (start === null || end === null) return { ok: false, rows: [] };
+      if (end <= start) end += 1440;
+      rows.push({ label: m[1].trim(), value, days, start, end, closed: false });
+    }
+    return { ok: true, rows };
+  }
+
+  /** @param {number} mins */
+  function formatClock(mins) {
+    const m = ((mins % 1440) + 1440) % 1440;
+    const h24 = Math.floor(m / 60);
+    const mm = m % 60;
+    const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+    return `${h12}${mm ? ":" + String(mm).padStart(2, "0") : ""} ${h24 < 12 ? "AM" : "PM"}`;
+  }
+
+  /**
+   * @param {ReturnType<typeof parseOpeningHours>} parsed
+   * @returns {{open:boolean, label:string, today:number} | null}
+   */
+  function openStatusFor(parsed) {
+    if (!parsed.ok) return null;
+    const now = new Date();
+    const today = now.getDay();
+    const mins = now.getHours() * 60 + now.getMinutes();
+    const live = parsed.rows.filter((r) => !r.closed);
+    for (const r of live) {
+      if (r.days.includes(today) && mins >= r.start && mins < r.end) {
+        return {
+          open: true,
+          label: r.end - r.start >= 1440 ? "Open 24 hours" : `Open · Closes ${formatClock(r.end)}`,
+          today,
+        };
+      }
+      // A late shift that started yesterday and runs past midnight.
+      if (r.days.includes((today + 6) % 7) && mins + 1440 < r.end) {
+        return { open: true, label: `Open · Closes ${formatClock(r.end)}`, today };
+      }
+    }
+    for (let offset = 0; offset < 8; offset++) {
+      const day = (today + offset) % 7;
+      const starts = live
+        .filter((r) => r.days.includes(day) && (offset > 0 || r.start > mins))
+        .map((r) => r.start)
+        .sort((x, y) => x - y);
+      if (starts.length) {
+        const when =
+          offset === 0
+            ? ""
+            : offset === 1
+              ? "tomorrow "
+              : DAY_KEYS[day][0].toUpperCase() + DAY_KEYS[day].slice(1) + " ";
+        return { open: false, label: `Closed · Opens ${when}${formatClock(starts[0])}`, today };
+      }
+    }
+    return { open: false, label: "Closed", today };
+  }
+
+  /* ---------- Visitor picks (saved dishes, kept on this device only) ---------- */
+  /** @param {Record<string, any>} a */
+  function picksKey(a) {
+    return "lunex:picks:" + ((a && a.username) || "demo");
+  }
+
+  /** @param {Record<string, any>} a @returns {Set<string>} */
+  function loadPicks(a) {
+    try {
+      const raw = JSON.parse(localStorage.getItem(picksKey(a)) || "[]");
+      return new Set(Array.isArray(raw) ? raw.map(String) : []);
+    } catch (_e) {
+      return new Set();
+    }
+  }
+
+  /** @param {Record<string, any>} a @param {Set<string>} picks */
+  function savePicks(a, picks) {
+    try {
+      localStorage.setItem(picksKey(a), JSON.stringify(Array.from(picks)));
+    } catch (_e) {}
+  }
+
+  /** @param {any} m @param {number} idx */
+  function dishKey(m, idx) {
+    return String((m && (m.id || m.name)) || idx);
+  }
+
+  /* ---------- Menu (categories, list, skeleton) ---------- */
+  /** @param {Record<string, any>} a */
+  function menuCategoriesOf(a) {
+    /** @type {string[]} */
+    const categories = [];
+    for (const m of Array.isArray(a.menuItems) ? a.menuItems : []) {
+      const cat = (m.category || "").trim();
+      if (cat && !categories.includes(cat)) categories.push(cat);
+    }
+    return categories;
+  }
+
+  /** @param {Record<string, any>} a */
+  function activeMenuCatFor(a) {
+    const cat = state.activeMenuCategory;
+    if (cat === SAVED_CAT) return loadPicks(a).size ? SAVED_CAT : "All";
+    return cat && menuCategoriesOf(a).includes(cat) ? cat : "All";
+  }
+
+  /* ---------- Small drawing helpers ---------- */
+  /** @param {string} d */
+  const glyph = (d) =>
+    `<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  const GLYPH = {
+    phone: glyph(
+      `<path d="M6.2 3.2h2.3l1.2 3.3-1.6 1.2a9.5 9.5 0 0 0 4.2 4.2l1.2-1.6 3.3 1.2v2.3a1.6 1.6 0 0 1-1.7 1.6A12.6 12.6 0 0 1 4.6 4.9a1.6 1.6 0 0 1 1.6-1.7Z"/>`
+    ),
+    mail: glyph(`<rect x="2.8" y="4.6" width="14.4" height="10.8" rx="2.6"/><path d="m3.8 6.4 6.2 4.7 6.2-4.7"/>`),
+    chat: glyph(`<path d="M10 3.2a6.8 6.8 0 0 0-5.9 10.2l-.9 3.4 3.5-.9A6.8 6.8 0 1 0 10 3.2Z"/>`),
+    globe: glyph(`<circle cx="10" cy="10" r="7"/><path d="M3 10h14M10 3c2.4 2 2.4 12 0 14M10 3c-2.4 2-2.4 12 0 14"/>`),
+    pin: glyph(`<path d="M10 17.4s5.4-4.8 5.4-9.1a5.4 5.4 0 0 0-10.8 0c0 4.3 5.4 9.1 5.4 9.1Z"/><circle cx="10" cy="8.2" r="1.9"/>`),
+    arrow: glyph(`<path d="M6 14 14 6M7.4 6H14v6.6"/>`),
+    check: glyph(`<path d="m4.4 10.6 3.6 3.6 7.6-8.4"/>`),
+    wifi: glyph(`<path d="M3.2 8.4a9.8 9.8 0 0 1 13.6 0M5.9 11.2a5.9 5.9 0 0 1 8.2 0"/><circle cx="10" cy="14.4" r="1" fill="currentColor"/>`),
+    swap: glyph(`<path d="M3.6 7.2h12.2M12.8 4.2l3 3-3 3M16.4 12.8H4.2M7.2 9.8l-3 3 3 3"/>`),
+    person: glyph(`<circle cx="10" cy="6.8" r="3.2"/><path d="M3.8 17c.5-3.2 3-5 6.2-5s5.700 1.800 6.200 5"/>`),
+    search: glyph(`<circle cx="8.8" cy="8.8" r="5.4"/><path d="m13 13 4 4"/>`),
+    heart: glyph(
+      `<path class="heart-shape" d="M10 16.6s-6.400-3.800-6.400-8.300A3.600 3.600 0 0 1 10 6a3.600 3.600 0 0 1 6.400 2.300c0 4.500-6.400 8.300-6.400 8.300Z"/>`
+    ),
+    link: glyph(
+      `<path d="M8.4 11.6a3.300 3.300 0 0 0 4.700 0l2.500-2.500a3.300 3.300 0 0 0-4.700-4.700l-.9.9"/><path d="M11.600 8.400a3.300 3.300 0 0 0-4.700 0l-2.500 2.500a3.300 3.300 0 0 0 4.700 4.700l.9-.9"/>`
+    ),
+    chev: glyph(`<path d="m7.6 4.8 5.200 5.200-5.200 5.200"/>`),
+    whatsapp: `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="${BRAND_MARK.whatsapp.d}"/></svg>`,
+  };
+
+  /** The four-colour Google "G", for the review prompt. */
+  const GOOGLE_G = `<svg class="google-g" viewBox="0 0 48 48" width="22" height="22" role="img" aria-label="Google"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>`;
+
+  /** Line glyphs for the plain link types; brands use their own mark. */
+  /** @type {Record<string, string>} */
+  const ROW_GLYPH = {
+    phone: GLYPH.phone,
+    email: GLYPH.mail,
+    wifi: GLYPH.wifi,
+    website: GLYPH.globe,
+    location: GLYPH.pin,
+    link: GLYPH.link,
+  };
+
+  /** The leading icon of a list row. @param {string} type */
+  function rowIcon(type) {
+    return BRAND_MARK[type]
+      ? `<span class="row-ic is-brand">${brandSvg(type)}</span>`
+      : `<span class="row-ic">${ROW_GLYPH[type] || GLYPH.link}</span>`;
+  }
+
+  /** Splits "LKR 1,450" into a small currency label and the number. @param {string} price */
+  function priceHtml(price) {
+    const raw = String(price || "").trim();
+    const m = raw.match(/^([^\d]*?)\s*(\d[\d.,]*)\s*(.*)$/);
+    if (!m) return `<span class="px">${esc(raw)}</span>`;
+    return `<span class="px">${m[1] ? `<small>${esc(m[1].trim())}</small>` : ""}${esc(m[2])}${
+      m[3] ? `<small class="is-after">${esc(m[3])}</small>` : ""
+    }</span>`;
+  }
+
+  /**
+   * The dishes this visitor has saved, with a total when every price is a plain number.
+   * @param {Record<string, any>} a
+   */
+  function picksInfo(a) {
+    const picks = loadPicks(a);
+    const entries = (Array.isArray(a.menuItems) ? a.menuItems : [])
+      .map(/** @param {any} m @param {number} idx */ (m, idx) => ({ m, idx }))
+      .filter(/** @param {{m:any, idx:number}} e */ (e) => picks.has(dishKey(e.m, e.idx)));
+    let total = 0;
+    let cur = "";
+    let ok = entries.length > 0;
+    for (const e of entries) {
+      const m = String(e.m.price || "").trim().match(/^([^\d]*?)\s*(\d[\d.,]*)\s*$/);
+      if (!m) {
+        ok = false;
+        break;
+      }
+      const c = m[1].trim();
+      if (cur && c && c !== cur) {
+        ok = false;
+        break;
+      }
+      cur = cur || c;
+      total += parseFloat(m[2].replace(/,/g, "")) || 0;
+    }
+    return {
+      entries,
+      totalLabel: ok ? `${cur ? cur + " " : ""}${total.toLocaleString("en-US")}` : "",
+    };
+  }
+
+  /** Keeps the "My picks" counter in the bottom bar in step. @param {Record<string, any>} a */
+  function syncPicksDock(a) {
+    const n = picksInfo(a).entries.length;
+    $$("[data-picks-dock]").forEach((dock) => {
+      dock.classList.toggle("has-picks", n > 0);
+      const count = $("[data-picks-count]", dock);
+      if (count && count.textContent !== String(n)) {
+        count.textContent = String(n);
+        count.classList.remove("is-bumped");
+        void (/** @type {HTMLElement} */ (count).offsetWidth);
+        count.classList.add("is-bumped");
+      }
+    });
+  }
+
+  /** @param {Record<string, any>} a @param {string} activeCat */
+  function menuPillsHtml(a, activeCat) {
+    const categories = menuCategoriesOf(a);
+    if (categories.length < 2) return "";
+    const pill = (/** @type {string} */ cat, /** @type {string} */ label) =>
+      `<button type="button" role="tab" aria-selected="${activeCat === cat}" class="menu-cat-pill ${
+        activeCat === cat ? "is-active" : ""
+      }" data-action="set-menu-cat" data-cat="${esc(cat)}">${label}</button>`;
+    return (
+      `<i class="menu-cat-ind" aria-hidden="true"></i>` +
+      [pill("All", "All"), ...categories.map((c) => pill(c, esc(c)))].join("")
+    );
+  }
+
+  /** Slides the highlight under the active category. */
+  function syncMenuIndicators() {
+    $$("[data-menu-pills]").forEach((pillsEl) => {
+      const ind = /** @type {HTMLElement | null} */ ($(".menu-cat-ind", pillsEl));
+      const active = /** @type {HTMLElement | null} */ ($(".menu-cat-pill.is-active", pillsEl));
+      if (!ind || !active || !active.offsetWidth) return;
+      ind.style.width = active.offsetWidth + "px";
+      ind.style.transform = `translateX(${active.offsetLeft}px)`;
+      if (!ind.classList.contains("is-ready")) {
+        window.requestAnimationFrame(() => ind.classList.add("is-ready"));
+      }
+    });
+  }
+
+  /**
+   * Renders just the list of dishes / services. This is the only part of the
+   * card that changes when a visitor switches category or searches.
+   * @param {Record<string, any>} a
+   * @param {string} activeCat
+   * @param {string} [query]
+   */
+  function menuListHtml(a, activeCat, query = "") {
+    const isMenuOnly = a.accountType === "menu";
+    const rawItems = Array.isArray(a.menuItems) ? a.menuItems : [];
+    const rawPages = Array.isArray(a.menuPages) ? a.menuPages : [];
+    const picks = isMenuOnly ? loadPicks(a) : new Set();
+    const q = query.trim().toLowerCase();
+
+    let entries = rawItems.map(
+      /** @param {any} m @param {number} idx */ (m, idx) => ({ m, idx })
+    );
+    if (activeCat !== "All") {
+      entries = entries.filter((e) => (e.m.category || "").trim() === activeCat);
+    }
+    if (q) {
+      entries = entries.filter((e) =>
+        [e.m.name, e.m.desc, e.m.category].some((v) =>
+          String(v || "").toLowerCase().includes(q)
+        )
+      );
+    }
+
+    if (!entries.length) {
+      if (q) {
+        return `<div class="menu-empty"><span class="menu-empty-ic">${GLYPH.search}</span><b>Nothing matches “${esc(
+          query.trim()
+        )}”</b><span>Try another dish, drink or category.</span></div>`;
+      }
+      if (isMenuOnly && !rawPages.length) {
+        return `<div class="menu-empty"><b>No menu items yet</b><span>Add dishes or upload menu photos in your dashboard.</span></div>`;
+      }
+      return "";
+    }
+
+    const soldTag = `<span class="menu-soldout-tag">Sold out</span>`;
+    const imgTag = (/** @type {any} */ m) =>
+      `<img src="${esc(m.photo)}" alt="${esc(
+        m.name
+      )}" loading="lazy" decoding="async" onload="this.classList.add('is-loaded')" onerror="this.parentNode.classList.add('is-broken')">`;
+
+    /** One dish: photo, name, a line of description, price. */
+    /** @param {{m:any, idx:number}} e @param {number} n */
+    const dishRow = ({ m, idx }, n) => {
+      const on = picks.has(dishKey(m, idx));
+      return `
+          <div class="dish ${m.soldOut ? "is-sold-out" : ""} ${m.photo ? "has-photo" : ""}" role="button" tabindex="0" data-action="open-dish" data-dish="${idx}" style="--i:${n}">
+            ${m.photo ? `<div class="dish-photo">${imgTag(m)}</div>` : ""}
+            <div class="dish-main">
+              <div class="dish-name">${esc(m.name)}</div>
+              ${m.desc ? `<div class="dish-desc">${esc(m.desc)}</div>` : ""}
+              ${
+                m.soldOut || m.price
+                  ? `<div class="dish-meta">${m.soldOut ? soldTag : priceHtml(m.price)}</div>`
+                  : ""
+              }
+            </div>
+            ${
+              isMenuOnly
+                ? `<button type="button" class="dish-fav-btn ${on ? "is-on" : ""}" data-action="toggle-pick" data-dish="${idx}" aria-pressed="${on}" aria-label="Save ${esc(
+                    m.name
+                  )} to My picks">${GLYPH.heart}</button>`
+                : ""
+            }
+          </div>`;
+    };
+
+    /** A tall photo card for the short menu on business pages. */
+    /** @param {{m:any, idx:number}} e @param {number} n */
+    const shelfCard = ({ m, idx }, n) => `
+          <div class="shelf-card ${m.soldOut ? "is-sold-out" : ""} ${m.photo ? "" : "is-plain"}" role="button" tabindex="0" data-action="open-dish" data-dish="${idx}" style="--i:${n}">
+            ${m.photo ? `<div class="shelf-photo">${imgTag(m)}</div>` : ""}
+            <div class="shelf-text">
+              <b>${esc(m.name)}</b>
+              ${m.soldOut ? soldTag : m.price ? priceHtml(m.price) : ""}
+            </div>
+          </div>`;
+
+    if (!isMenuOnly && rawItems.some(/** @param {any} m */ (m) => m.photo)) {
+      return `<div class="menu-shelf">${entries.map(shelfCard).join("")}</div>`;
+    }
+
+    const grouped = activeCat === "All" && !q && menuCategoriesOf(a).length > 0;
+    if (!grouped) {
+      return `<div class="menu-cat-group"><div class="cx-list dish-list">${entries.map(dishRow).join("")}</div></div>`;
+    }
+
+    /** @type {Map<string, Array<{m:any, idx:number}>>} */
+    const groups = new Map();
+    for (const e of entries) {
+      const key = (e.m.category || "Menu").trim() || "Menu";
+      if (!groups.has(key)) groups.set(key, []);
+      /** @type {Array<{m:any, idx:number}>} */ (groups.get(key)).push(e);
+    }
+    let n = 0;
+    return Array.from(groups.entries())
+      .map(
+        ([catName, list], gi) => `
+              <div class="menu-cat-group">
+                <div class="menu-cat-heading" style="--i:${gi}"><h3>${esc(catName)}</h3><span class="cx-count">${
+                  list.length
+                }</span></div>
+                <div class="cx-list dish-list">${list.map((e) => dishRow(e, n++)).join("")}</div>
+              </div>`
+      )
+      .join("");
+  }
+
+  /** Placeholder rows shown while a category "loads". @param {Record<string, any>} a */
+  function menuSkeletonHtml(a) {
+    const isMenuOnly = a.accountType === "menu";
+    const rawItems = Array.isArray(a.menuItems) ? a.menuItems : [];
+    const hasPhotos = rawItems.some(/** @param {any} m */ (m) => m.photo);
+    if (!isMenuOnly && hasPhotos) {
+      return `<div class="menu-shelf is-skeleton">${Array.from({ length: 3 })
+        .map(() => `<div class="shelf-card sk"></div>`)
+        .join("")}</div>`;
+    }
+    return `<div class="menu-cat-group">
+        ${
+          isMenuOnly && activeMenuCatFor(a) === "All" && !(state.menuQuery || "").trim()
+            ? `<div class="sk sk-line sk-heading" style="width:46%"></div>`
+            : ""
+        }
+        <div class="cx-list dish-list">${Array.from({ length: 4 })
+          .map(
+            (_v, i) =>
+              `<div class="dish is-skeleton ${hasPhotos ? "has-photo" : ""}">${
+                hasPhotos ? `<div class="dish-photo sk"></div>` : ""
+              }<div class="dish-main"><div class="sk sk-line" style="width:${
+                [72, 58, 80, 64][i]
+              }%"></div><div class="sk sk-line sk-thin" style="width:${[92, 84, 70, 88][i]}%"></div><div class="sk sk-line sk-thin" style="width:${
+                [48, 62, 40, 54][i]
+              }%"></div></div></div>`
+          )
+          .join("")}</div>
+      </div>`;
+  }
+
+  /** @param {Record<string, any>} a */
+  function menuSectionHtml(a) {
+    const isMenuOnly = a.accountType === "menu";
+    const rawItems = Array.isArray(a.menuItems) ? a.menuItems : [];
+    const rawPages = Array.isArray(a.menuPages) ? a.menuPages : [];
+    const activeCat = activeMenuCatFor(a);
+    const pills = menuPillsHtml(a, activeCat);
+    const query = isMenuOnly ? state.menuQuery || "" : "";
+
+    const pagesGalleryHtml = rawPages.length
+      ? `<div class="menu-pages-gallery">
+            <div class="cx-label">${rawItems.length ? "Full menu pages" : "Tap a page to zoom"}</div>
+            <div class="menu-pages-rail">
+            ${rawPages
               .map(
+                /** @param {string} url @param {number} idx */
                 (url, idx) => `
               <button type="button" class="menu-page-card" data-action="open-menu-lightbox" data-img="${esc(
                 url
               )}" aria-label="View menu page ${idx + 1}">
                 <img src="${esc(url)}" alt="Menu page ${idx + 1}" loading="lazy">
-                <span class="menu-page-zoom-pill">Tap to zoom</span>
+                <span class="menu-page-zoom-pill">Page ${idx + 1}</span>
               </button>`
               )
               .join("")}
+            </div>
           </div>`
-        : "";
+      : "";
 
-      menuBlock = `
-      <div class="card-menu ${isMenuOnly ? "card-menu-only" : ""}" style="--accent:${accent}">
+    return `
+      <section class="cx-menu ${isMenuOnly ? "is-full" : ""}" data-menu-root>
         ${
           !isMenuOnly
-            ? `<div class="card-menu-title">${esc(
+            ? `<div class="cx-head"><h2 class="cx-title">${esc(
                 menuLabels(a.businessCategory).section
-              )}</div>`
+              )}</h2><span class="cx-count">${rawItems.length || rawPages.length}</span></div>`
             : ""
         }
-        ${catPillsHtml}
-        ${itemsBodyHtml}
+        <div class="menu-sticky" ${pills ? "" : "hidden"}>
+          <div class="menu-cat-pills" role="tablist" aria-label="Menu categories" data-menu-pills>${pills}</div>
+        </div>
+        <div class="menu-list" data-menu-list aria-live="polite">${menuListHtml(a, activeCat, query)}</div>
         ${pagesGalleryHtml}
-      </div>`;
-    }
+      </section>`;
+  }
 
-    const bgStyle = a.cardBg
+  /**
+   * Updates only the dish list (and the category highlight) of every visible
+   * menu, without re-rendering the card around it.
+   * @param {{skeleton?: boolean}} [opts]
+   */
+  function refreshMenuLists(opts = {}) {
+    const a = currentCardAccount();
+    if (!a) return;
+    const activeCat = activeMenuCatFor(a);
+    const query = a.accountType === "menu" ? state.menuQuery || "" : "";
+    $$("[data-menu-root]").forEach((rootEl) => {
+      const root = /** @type {HTMLElement & {_skTimer?: number, _pinned?: boolean}} */ (rootEl);
+      const list = /** @type {HTMLElement | null} */ ($("[data-menu-list]", root));
+      const pillsEl = /** @type {HTMLElement | null} */ ($("[data-menu-pills]", root));
+      const sticky = /** @type {HTMLElement | null} */ ($(".menu-sticky", root));
+      if (!list) return;
+      if (pillsEl) {
+        // Move the highlight instead of redrawing the tabs, so it can glide.
+        const tabs = $$(".menu-cat-pill", pillsEl);
+        if (tabs.length !== menuCategoriesOf(a).length + 1) {
+          pillsEl.innerHTML = menuPillsHtml(a, activeCat);
+        } else {
+          tabs.forEach((tab) => {
+            const on = tab.getAttribute("data-cat") === activeCat;
+            tab.classList.toggle("is-active", on);
+            tab.setAttribute("aria-selected", String(on));
+          });
+        }
+        if (sticky) sticky.hidden = !pillsEl.children.length;
+        const activePill = /** @type {HTMLElement | null} */ ($(".menu-cat-pill.is-active", pillsEl));
+        if (activePill) {
+          pillsEl.scrollTo({
+            left: activePill.offsetLeft - (pillsEl.clientWidth - activePill.offsetWidth) / 2,
+            behavior: reducedMotion ? "auto" : "smooth",
+          });
+        }
+      }
+      syncMenuIndicators();
+      window.clearTimeout(root._skTimer);
+      const paint = () => {
+        list.classList.remove("is-loading");
+        if (!root._pinned) list.style.minHeight = "";
+        list.innerHTML = menuListHtml(a, activeCat, query);
+        list.classList.remove("is-fresh");
+        void list.offsetWidth;
+        list.classList.add("is-fresh");
+      };
+      if (!opts.skeleton || reducedMotion) return paint();
+
+      // If the visitor has scrolled into the list (category bar pinned),
+      // keep the bar pinned and bring the top of the new list right under it.
+      const scroller = /** @type {HTMLElement | null} */ (root.closest(".phone-screen"));
+      const phone = scroller && scroller.closest(".phone");
+      const zoom = phone ? parseFloat(getComputedStyle(phone).zoom) || 1 : 1;
+      const overshoot = sticky
+        ? (sticky.getBoundingClientRect().bottom - list.getBoundingClientRect().top) / zoom
+        : 0;
+      root._pinned = overshoot > 1;
+      const targetTop = (scroller ? scroller.scrollTop : window.scrollY) - overshoot;
+      list.style.minHeight = root._pinned
+        ? "calc(var(--screen-h, 100dvh) - var(--nav-h) - 64px)"
+        : Math.min(list.offsetHeight, 420) + "px";
+      list.classList.add("is-loading");
+      list.innerHTML = menuSkeletonHtml(a);
+      if (root._pinned) {
+        if (scroller) scroller.scrollTop = targetTop;
+        else window.scrollTo({ top: targetTop, behavior: "instant" });
+      }
+      root._skTimer = window.setTimeout(paint, 420);
+    });
+  }
+
+  /** Shell classes and inline tokens shared by the card and its skeleton. @param {Record<string, any>} a */
+  function cardShellAttrs(a) {
+    const accent = accentOf(a);
+    const textFonts = ["system", "grotesk", "poppins", "nunito"];
+    const display = fontStackOf(a);
+    // Serif, mono and dot-matrix choices style the headlines; small text stays easy to read.
+    const ui = textFonts.includes(a.cardFont || "system") ? display : CARD_FONTS[0].stack;
+    const bg = a.cardBg
       ? (() => {
           const c = contrastTextFor(a.cardBg);
-          return `background:${esc(a.cardBg)};--text:${c.text};--text-dim:${c.dim};`;
+          return `background:${esc(a.cardBg)};--text:${c.text};--text-dim:${c.dim};--card-solid:${esc(a.cardBg)};`;
+        })()
+      : "";
+    const kind = a.accountType === "menu" ? "menu" : a.accountType === "business" ? "biz" : "personal";
+    return {
+      cls: `theme-${esc(a.cardStyle || "obsidian")} kind-${kind} btn-${esc(a.buttonStyle || "outline")}${
+        isLightCard(a) ? " is-light" : ""
+      }`,
+      style: `--accent:${accent};--on-accent:${onAccentFor(accent)};--card-font:${display};--ui-font:${ui};${bg}`,
+    };
+  }
+
+  /** Full-card placeholder used while the demo phone "loads" a tapped page. @param {Record<string, any>} a */
+  function cardSkeletonHtml(a) {
+    const isMenuOnly = a.accountType === "menu";
+    const shell = cardShellAttrs(a);
+    const body = isMenuOnly
+      ? `<div class="sk-pills"><span class="sk"></span><span class="sk"></span><span class="sk"></span></div>
+          ${menuSkeletonHtml(a)}`
+      : `<div class="sk sk-line" style="width:92%"></div>
+          <div class="sk sk-line" style="width:70%"></div>
+          <div class="sk sk-tile" style="height:84px"></div>
+          <div class="sk-grid"><span class="sk sk-tile"></span><span class="sk sk-tile"></span></div>
+          <div class="sk sk-tile" style="height:150px"></div>`;
+    return `
+      <div class="card-shell is-skeleton ${shell.cls}" style='${shell.style}' aria-hidden="true">
+        <div class="cx-hero is-skeleton">
+          <div class="cx-hero-media sk"></div>
+          <div class="cx-hero-text">
+            <div class="sk sk-line sk-title" style="width:64%"></div>
+            <div class="sk sk-line sk-title" style="width:44%"></div>
+            <div class="sk sk-line" style="width:52%;margin-top:14px"></div>
+          </div>
+        </div>
+        <div class="cx-body">${body}</div>
+      </div>`;
+  }
+
+  /**
+   * @param {Record<string, any>} a
+   * @param {{isDemo?: boolean, animateSplash?: boolean, showVcard?: boolean, entering?: boolean}} [opts]
+   */
+  function renderCardInner(a, opts = {}) {
+    const accent = accentOf(a);
+    const isMenuOnly = a.accountType === "menu";
+    const isBiz = a.accountType === "business";
+    const shell = cardShellAttrs(a);
+    const displayName = a.displayName || (isMenuOnly ? "Your Restaurant" : "Your Name");
+    const links = Array.isArray(a.links) ? a.links : [];
+    const avatarInner = a.avatarUrl ? `<img src="${esc(a.avatarUrl)}" alt="">` : esc(initialsOf(a));
+    const hideAvatar = Boolean(a.hideAvatar) && (isMenuOnly || isBiz);
+    const showVcard = !isMenuOnly && opts.showVcard !== false;
+    const vcardAction = opts.isDemo ? "dl-vcard-demo" : "dl-vcard";
+    let blockNo = 0;
+    const block = () => `style="--i:${blockNo++}"`;
+
+    /* ----- Header: poster, cover photo, or a colour wash ----- */
+    const isPoster = !isMenuOnly && !isBiz && a.avatarShape === "poster" && a.avatarUrl && !a.coverPhotoUrl;
+    const heroPhoto = isPoster ? a.avatarUrl : a.coverPhotoUrl || "";
+    const heroKind = isPoster ? "poster" : heroPhoto ? "cover" : "plain";
+    const nameWords = displayName.trim().split(/\s+/);
+    const stackName =
+      isPoster && nameWords.length > 1 && nameWords.length < 4 && nameWords.every((/** @type {string} */ w) => w.length <= 12);
+    const longestLine = stackName
+      ? Math.max(...nameWords.map((/** @type {string} */ w) => w.length))
+      : displayName.length;
+    const nameSize = Math.max(27, Math.min(isPoster ? 58 : 44, Math.floor(318 / (Math.max(longestLine, 4) * 0.56))));
+    const nameHtml = stackName ? nameWords.map(esc).join("<br>") : esc(displayName);
+
+    const verifiedHtml = a.verifiedBadge
+      ? `<span class="verified-seal" title="Verified Lunex NFC Profile" aria-label="Verified"><svg viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10" fill="#0A84FF"/><path d="M7.9 12.4l2.7 2.7 5.5-5.7" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`
+      : "";
+
+    const statusChip = a.statusText
+      ? `<span class="cx-chip"><span class="status-dot"></span>${esc(a.statusText)}</span>`
+      : "";
+
+    /* ----- Opening hours ----- */
+    const parsedHours = a.openingHours ? parseOpeningHours(a.openingHours) : { ok: false, rows: [] };
+    const openStatus = openStatusFor(parsedHours);
+    const boardHtml = openStatus
+      ? (() => {
+          const parts = openStatus.label.split(" · ");
+          return `<span class="cx-chip is-hours ${openStatus.open ? "is-open" : "is-closed"}"><span class="status-dot"></span><b>${esc(
+            parts[0]
+          )}</b>${parts[1] ? `<span>${esc(parts[1])}</span>` : ""}</span>`;
         })()
       : "";
 
-    const topTools = !opts.isDemo
-      ? `<div class="card-top-tools">
-          <button type="button" class="card-tool-btn" data-action="share-card" title="Share card" aria-label="Share card">
-            <svg viewBox="0 0 24 24" width="14" height="14" xmlns="http://www.w3.org/2000/svg">${LINK_STROKE_ICON}</svg>
-          </button>
-          <button type="button" class="card-tool-btn" data-action="toggle-card-qr" title="Show QR Code" aria-label="Show QR Code">
-            <svg viewBox="0 0 24 24" width="14" height="14" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="7" height="7" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="3" width="7" height="7" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="14" width="7" height="7" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-          </button>
-        </div>`
+    const heroMedia = heroPhoto
+      ? `<img class="cx-hero-img" src="${esc(heroPhoto)}" alt="" onload="this.classList.add('is-loaded')">`
+      : `<div class="cx-hero-wash"></div>${
+          a.lineArt && a.lineArt !== "none" ? lineArtSvg(a.lineArt, `style="color:${accent}"`) : ""
+        }<span class="cx-hero-mono" aria-hidden="true">${esc(initialsOf(a))}</span>`;
+
+    const medallion =
+      isPoster || hideAvatar || (isMenuOnly && !a.avatarUrl)
+        ? ""
+        : `<div class="cx-medal"><div class="card-avatar">${avatarInner}</div></div>`;
+
+    const hero = `
+        <header class="cx-hero hero-${heroKind}">
+          <div class="cx-hero-media">${heroMedia}</div>
+          <div class="cx-hero-shade"></div>
+          <div class="cx-hero-text">
+            ${medallion}
+            <h1 class="card-title-row" style="--name-size:${nameSize}px"><span class="card-name">${nameHtml}</span>${verifiedHtml}</h1>
+            ${a.title ? `<div class="cx-role">${esc(a.title)}</div>` : ""}
+            ${isMenuOnly && a.bio ? `<p class="cx-tagline">${esc(a.bio)}</p>` : ""}
+            ${statusChip || boardHtml ? `<div class="cx-chips">${boardHtml}${statusChip}</div>` : ""}
+          </div>
+        </header>`;
+
+    /* ----- About ----- */
+    const aboutBlock =
+      a.bio && !isMenuOnly ? `<section class="cx-about" ${block()}><p>${esc(a.bio)}</p></section>` : "";
+
+    /* ----- Featured action (personal cards; businesses get it in the bottom bar) ----- */
+    const hasCta = !isMenuOnly && a.ctaLabel && a.ctaUrl;
+    const ctaAttrs = hasCta
+      ? `href="${esc(normalizeExternalUrl(a.ctaUrl))}" ${
+          a.ctaUrl.trim().startsWith("#") ? "" : 'target="_blank" rel="noopener"'
+        } data-track-kind="action" data-track-key="spotlight"`
       : "";
+    const spotBlock =
+      hasCta && !isBiz
+        ? `<div class="cx-list" ${block()}><a class="cx-row is-feature" ${ctaAttrs}>
+            <span class="row-ic is-accent">${GLYPH.arrow}</span>
+            <span class="row-text"><b>${esc(a.ctaLabel)}</b><span>Featured</span></span>
+            <span class="row-end">${GLYPH.chev}</span>
+          </a></div>`
+        : "";
+
+    /* ----- Review prompt ----- */
+    const reviewBlock =
+      isBiz && a.googleReviewUrl
+        ? `<a class="cx-review" href="${esc(a.googleReviewUrl)}" ${
+            a.googleReviewUrl.startsWith("#") ? "" : 'target="_blank" rel="noopener"'
+          } data-track-kind="action" data-track-key="review" ${block()}>
+            <span class="review-top"><span class="review-q">How was your visit?</span>${GOOGLE_G}</span>
+            <span class="review-stars" aria-hidden="true">${[0, 1, 2, 3, 4]
+              .map((i) => `<i style="--s:${i}">${UI_ICON.star}</i>`)
+              .join("")}</span>
+            <span class="review-sub">Tap a star to review us on Google</span>
+          </a>`
+        : "";
+
+    /* ----- Menu ----- */
+    const rawMenuItems = Array.isArray(a.menuItems) ? a.menuItems : [];
+    const rawMenuPages = Array.isArray(a.menuPages) ? a.menuPages : [];
+    const showMenu =
+      isMenuOnly || (isBiz && a.businessCategory && (rawMenuItems.length || rawMenuPages.length));
+    const menuBlock = showMenu ? menuSectionHtml(a) : "";
+
+    /* ----- Visit: map tile + hours ----- */
+    const mapBlock =
+      isBiz && a.address
+        ? `<a class="cx-map" href="${esc(
+            hrefFor({ type: "location", url: a.address })
+          )}" target="_blank" rel="noopener" data-track-kind="action" data-track-key="directions" ${block()}>
+            <span class="map-art" aria-hidden="true"><i class="map-pin">${GLYPH.pin}</i></span>
+            <span class="map-info">
+              <b>${esc(a.address)}</b>
+              <span class="cx-kicker">Find us here</span>
+            </span>
+            <span class="map-go">Directions</span>
+          </a>`
+        : "";
+
+    const hoursBlock =
+      isBiz && a.openingHours
+        ? (() => {
+            if (!parsedHours.ok || !openStatus) {
+              return `<section class="cx-hours" ${block()}><span class="cx-kicker">Hours</span><div class="hours-raw">${esc(
+                a.openingHours
+              )}</div></section>`;
+            }
+            const order = [1, 2, 3, 4, 5, 6, 0];
+            const now = new Date();
+            const nowPct = ((now.getHours() * 60 + now.getMinutes()) / 1440) * 100;
+            const rowFor = (/** @type {number} */ d) =>
+              parsedHours.rows.find((r) => r.days.includes(d));
+            const todayRow = rowFor(openStatus.today);
+            const cols = order
+              .map((d) => {
+                const r = rowFor(d);
+                const open = r && !r.closed;
+                const top = open ? (r.start / 1440) * 100 : 0;
+                const height = open ? ((Math.min(r.end, 1440) - r.start) / 1440) * 100 : 0;
+                return `<div class="hours-day ${d === openStatus.today ? "is-today" : ""} ${open ? "" : "is-shut"}">
+                    <span class="hours-track">${
+                      open ? `<i style="top:${top.toFixed(1)}%;height:${height.toFixed(1)}%"></i>` : ""
+                    }${d === openStatus.today ? `<u style="top:${nowPct.toFixed(1)}%"></u>` : ""}</span>
+                    <span class="hours-letter">${"SMTWTFS"[d]}</span>
+                  </div>`;
+              })
+              .join("");
+            return `<section class="cx-hours" ${block()}>
+                <div class="hours-today">
+                  <span class="cx-kicker">Today</span>
+                  <b>${
+                    todayRow && !todayRow.closed
+                      ? todayRow.end - todayRow.start >= 1440
+                        ? "Open 24 hours"
+                        : `${formatClock(todayRow.start)} – ${formatClock(todayRow.end)}`
+                      : "Closed"
+                  }</b>
+                </div>
+                <div class="hours-week" aria-hidden="true">${cols}</div>
+                <div class="hours-list">${parsedHours.rows
+                  .map(
+                    (r) =>
+                      `<div class="${r.days.includes(openStatus.today) ? "is-today" : ""}"><span>${esc(
+                        r.label
+                      )}</span><span>${esc(r.value)}</span></div>`
+                  )
+                  .join("")}</div>
+              </section>`;
+          })()
+        : "";
+
+    /* ----- Links: one grouped list, a row per link ----- */
+    const linkRows = links
+      .map(
+        /** @param {any} l */
+        (l) => {
+          const rawUrl = (l.url || "").trim();
+          const isWifi = l.type === "wifi" && !rawUrl.startsWith("http") && !rawUrl.startsWith("#");
+          const isInternal = isWifi || rawUrl.startsWith("#");
+          const label = l.label || (LINK_TYPES.find((t) => t[0] === l.type) || [])[1] || "Link";
+          // "Instagram · @handle" reads as a title with a detail line under it.
+          const [head, ...rest] = String(label).split(" · ");
+          const detail = rest.join(" · ");
+          return `
+      <a class="cx-row" href="${esc(hrefFor(l))}" ${isInternal ? "" : 'target="_blank" rel="noopener"'} ${
+        isWifi ? `data-wifi-copy="${esc(rawUrl)}"` : ""
+      } data-track-kind="link" data-track-key="${esc(l.id || l.label || l.type)}">
+        ${rowIcon(l.type)}
+        <span class="row-text"><b>${esc(head)}</b>${detail ? `<span>${esc(detail)}</span>` : ""}</span>
+        <span class="row-end" aria-hidden="true">${isWifi ? `<em>QR</em>` : ""}${GLYPH.chev}</span>
+      </a>`;
+        }
+      )
+      .join("");
+    const linksBlock =
+      isMenuOnly || !links.length
+        ? isMenuOnly
+          ? ""
+          : `<section ${block()}><div class="cx-label">Links</div><div class="cx-note">No links added yet.</div></section>`
+        : `<section ${block()}><div class="cx-label">Links</div><div class="cx-list cx-links">${linkRows}</div></section>`;
+
+    /* ----- Contact details: tap a row to act, copy at the trailing end ----- */
+    const fields = [];
+    if (a.phone) {
+      fields.push({ label: isBiz ? "Phone" : "Mobile", value: a.phone, href: hrefFor({ type: "phone", url: a.phone }), key: "info_phone", ext: false });
+    }
+    if (a.email) {
+      fields.push({ label: "Email", value: a.email, href: hrefFor({ type: "email", url: a.email }), key: "info_email", ext: false });
+    }
+    if (a.website) {
+      fields.push({
+        label: "Website",
+        value: String(a.website).replace(/^https?:\/\//i, "").replace(/\/$/, ""),
+        href: normalizeExternalUrl(a.website),
+        key: "info_website",
+        ext: true,
+      });
+    }
+    const passBlock =
+      !isMenuOnly && fields.length
+        ? `<section ${block()}>
+            <div class="cx-label">Contact</div>
+            <div class="cx-list cx-kv">
+              ${fields
+                .map(
+                  (f) => `<div class="cx-row kv-row">
+                  <a class="kv-main" href="${esc(f.href)}" ${
+                    f.ext ? 'target="_blank" rel="noopener"' : ""
+                  } data-track-kind="action" data-track-key="${f.key}">
+                    <span class="kv-key">${f.label}</span>
+                    <span class="kv-val">${esc(f.value)}</span>
+                  </a>
+                  <button type="button" class="kv-copy" data-action="copy-value" data-value="${esc(
+                    f.value
+                  )}" data-copy-label="${f.label.toLowerCase()}" aria-label="Copy ${f.label.toLowerCase()}">${UI_ICON.copy}</button>
+                </div>`
+                )
+                .join("")}
+            </div>
+          </section>`
+        : "";
+
+    /* ----- Bottom bar: one tinted action, plus icon shortcuts ----- */
+    const waLink = links.find(/** @param {any} l */ (l) => l.type === "whatsapp");
+    /** @type {Array<{label:string, href:string, external:boolean, key:string, icon:string} | null>} */
+    const shortcuts = [
+      isBiz && a.address
+        ? { label: "Directions", href: hrefFor({ type: "location", url: a.address }), external: true, key: "directions", icon: GLYPH.pin }
+        : null,
+      a.phone ? { label: "Call", href: hrefFor({ type: "phone", url: a.phone }), external: false, key: "quick_phone", icon: GLYPH.phone } : null,
+      waLink ? { label: "WhatsApp", href: hrefFor(waLink), external: true, key: "quick_whatsapp", icon: GLYPH.whatsapp } : null,
+      a.email ? { label: "Email", href: hrefFor({ type: "email", url: a.email }), external: false, key: "quick_email", icon: GLYPH.mail } : null,
+    ];
+    const shortcutBtns = /** @type {Array<{label:string, href:string, external:boolean, key:string, icon:string}>} */ (
+      shortcuts.filter(Boolean)
+    )
+      .slice(0, isBiz ? 3 : 2)
+      .map(
+        (q) =>
+          `<a class="dock-btn" href="${esc(q.href)}" ${
+            q.external ? 'target="_blank" rel="noopener"' : ""
+          } data-track-kind="action" data-track-key="${q.key}" aria-label="${q.label}" title="${q.label}">${q.icon}</a>`
+      )
+      .join("");
+    const saveBtn = (/** @type {string} */ cls, /** @type {string} */ label) =>
+      `<button type="button" class="${cls}" data-action="${vcardAction}" data-track-kind="action" data-track-key="vcard"><span class="save-ic">${GLYPH.person}${GLYPH.check}</span><span data-save-label>${label}</span></button>`;
+
+    let dock = "";
+    if (isMenuOnly) {
+      const searching = Boolean(state.menuQuery);
+      const canSearch = rawMenuItems.length > 3;
+      dock = rawMenuItems.length
+        ? `<div class="cx-dock is-menu ${searching ? "is-searching" : ""} ${
+            picksInfo(a).entries.length ? "has-picks" : ""
+          }" data-picks-dock>
+            <div class="dock-row">
+              <button type="button" class="dock-primary dock-picks" data-action="open-picks">
+                <span class="save-ic">${GLYPH.heart}</span><span>My picks</span><b data-picks-count>${
+                  picksInfo(a).entries.length
+                }</b>
+              </button>
+              ${
+                canSearch
+                  ? `<div class="dock-group"><button type="button" class="dock-btn" data-action="open-menu-search" aria-label="Search the menu" title="Search">${GLYPH.search}</button></div>`
+                  : ""
+              }
+            </div>
+            ${
+              canSearch
+                ? `<label class="menu-search dock-search">
+                    <span class="menu-search-ic">${GLYPH.search}</span>
+                    <input type="search" data-menu-search placeholder="Search the menu" value="${esc(
+                      state.menuQuery || ""
+                    )}" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search the menu">
+                    <button type="button" class="dock-search-close" data-action="close-menu-search" aria-label="Close search">${UI_ICON.close}</button>
+                  </label>`
+                : ""
+            }
+          </div>`
+        : "";
+    } else {
+      const primary =
+        hasCta && isBiz
+          ? `<a class="dock-primary" ${ctaAttrs}><span>${esc(a.ctaLabel)}</span>${GLYPH.arrow}</a>`
+          : showVcard
+            ? saveBtn("dock-primary", "Save contact")
+            : "";
+      const exchangeBtn =
+        showVcard && !isBiz
+          ? `<button type="button" class="dock-btn" data-action="open-lead-modal" aria-label="Share your contact" title="Share yours">${GLYPH.swap}</button>`
+          : "";
+      const group = exchangeBtn + shortcutBtns;
+      dock =
+        primary || group
+          ? `<div class="cx-dock"><div class="dock-row">${primary}${
+              group ? `<div class="dock-group">${group}</div>` : ""
+            }</div></div>`
+          : "";
+    }
+    const bizSave =
+      showVcard && isBiz && hasCta ? saveBtn("cx-save", "Save to contacts") : "";
 
     const splashOverlay = opts.animateSplash
       ? `<div class="nfc-tap-splash" aria-hidden="true">
@@ -1882,79 +2640,214 @@
         </div>`
       : "";
 
-    const hideAvatarBlock = Boolean(a.hideAvatar) && (isMenuOnly || isBiz);
+    const body = isMenuOnly
+      ? menuBlock
+      : isBiz
+        ? `${reviewBlock}${menuBlock}${aboutBlock}${mapBlock}${hoursBlock}${linksBlock}${passBlock}${bizSave}`
+        : `${aboutBlock}${spotBlock}${linksBlock}${passBlock}`;
 
     return `
-      <div class="card-shell theme-${esc(cardStyle)} tap-${esc(
-        tapEffect
-      )} avatar-${esc(avatarShape)}${
+      <div class="card-shell ${shell.cls} tap-${esc(a.tapEffect || "pulse")} avatar-${esc(a.avatarShape || "circle")}${
         opts.animateSplash ? " is-tap-entering" : ""
-      }${isMenuOnly ? " is-ue-menu" : ""}${hideAvatarBlock ? " no-avatar" : ""}" style='--accent:${accent};--card-font:${fontStackOf(a)};${bgStyle}'>
+      }${opts.entering || opts.animateSplash ? " is-entering" : ""}${heroPhoto ? " has-photo-hero" : ""}${
+        dock ? " has-dock" : ""
+      }" style='${shell.style}'>
         ${splashOverlay}
-        <div class="card-ambient-glow" style="--accent:${accent}"></div>
-        <div class="card-banner" style="${
-          a.coverPhotoUrl
-            ? `background-image:url('${esc(
-                a.coverPhotoUrl
-              )}');background-size:cover;background-position:center;`
-            : `background:linear-gradient(135deg, ${accent}55, transparent 70%), var(--card-banner-fallback, var(--surface-2));`
-        }">
-          ${
-            !a.coverPhotoUrl && a.lineArt && a.lineArt !== "none"
-              ? lineArtSvg(a.lineArt, `style="color:${accent}"`)
-              : ""
-          }
-          <div class="card-banner-sheen"></div>
-          ${topTools}
+        <div class="card-ambient-glow"></div>
+        <div class="card-nav">
+          <div class="card-nav-edge"></div>
+          <div class="card-nav-title" aria-hidden="true">${
+            hideAvatar || (isMenuOnly && !a.avatarUrl) ? "" : `<span class="card-nav-avatar">${avatarInner}</span>`
+          }<span class="card-nav-name">${esc(displayName)}</span></div>
+          <div class="card-top-tools">
+            <button type="button" class="card-tool-btn" data-action="share-card" title="Share card" aria-label="Share card">${UI_ICON.share}</button>
+            <button type="button" class="card-tool-btn" data-action="toggle-card-qr" title="Show QR Code" aria-label="Show QR Code">${UI_ICON.qr}</button>
+          </div>
         </div>
-        ${
-          hideAvatarBlock
-            ? ""
-            : `<div class="card-avatar-wrap" style="--accent:${accent}">
-                <span class="avatar-ripple r1"></span>
-                <span class="avatar-ripple r2"></span>
-                <div class="card-avatar" style="--accent:${accent}">${avatar}</div>
-              </div>`
-        }
-        <div class="card-body ${isMenuOnly ? "card-body-menu-only" : ""}">
-          ${statusHtml}
-          <h1 class="card-title-row"><span>${esc(
-            a.displayName || (isMenuOnly ? "Your Restaurant" : "Your Name")
-          )}</span>${verifiedHtml}</h1>
-          ${a.title ? `<div class="role">${esc(a.title)}</div>` : ""}
-          ${isMenuOnly ? "" : quickDockHtml}
-          ${isMenuOnly ? "" : reviewCta}
-          ${a.bio ? `<div class="bio">${esc(a.bio)}</div>` : ""}
-          ${isMenuOnly ? "" : spotlightHtml}
-          ${isMenuOnly ? "" : directionsBtn}
-          ${menuBlock}
-          ${isMenuOnly ? "" : `<div class="card-links">${linksHtml}</div>`}
-          ${
-            !isMenuOnly && opts.showVcard !== false
-              ? `<button type="button" class="card-vcard ${btnStyle}" data-action="${
-                  opts.isDemo ? "dl-vcard-demo" : "dl-vcard"
-                }" data-track-kind="action" data-track-key="vcard">${
-                  isBiz ? "Save to contacts" : "Save contact"
-                }</button>`
-              : ""
-          }
-          ${
-            !isMenuOnly && !isBiz && opts.showVcard !== false
-              ? `<button type="button" class="card-exchange-btn ${btnStyle}" data-action="open-lead-modal">Share your contact back</button>`
-              : ""
-          }
-          ${isMenuOnly ? "" : hoursBlock}
-        </div>
+        ${hero}
+        <div class="cx-body">${body}</div>
         <div class="card-foot">${isMenuOnly ? "Digital menu by" : "Digital identity by"} <a href="${esc(
           location.pathname
         )}" data-action="go-home">Lunex NFC</a></div>
+        ${dock}
       </div>`;
   }
 
-  /* ===================== Interactive Card Modals (Wi-Fi QR & Lead Capture) ===================== */
+  /** Drives everything that follows the scroll position: the compact title, the header parallax. */
+  function syncCardScrollState() {
+    /** @param {HTMLElement | null} shell @param {number} top */
+    const sync = (shell, top) => {
+      if (!shell) return;
+      const nav = $(".card-nav", shell);
+      const name = $(".cx-hero .card-name", shell);
+      const nameBox = name ? name.getBoundingClientRect() : null;
+      const scrolled =
+        nav && nameBox && nameBox.height > 0
+          ? nameBox.bottom < nav.getBoundingClientRect().bottom + 6
+          : top > 150;
+      shell.classList.toggle("is-scrolled", scrolled);
+      shell.style.setProperty("--sy", String(Math.max(0, Math.min(top, 520))));
+    };
+    $$(".phone-screen").forEach((screen) =>
+      sync(/** @type {HTMLElement | null} */ ($(".card-shell", screen)), screen.scrollTop)
+    );
+    const pageShell = /** @type {HTMLElement | null} */ ($(".card-page > .card-shell"));
+    if (pageShell) sync(pageShell, Math.max(0, -pageShell.getBoundingClientRect().top));
+    syncMenuIndicators();
+  }
+
+  /* ---------- Realistic phone frame ---------- */
+  const STATUS_ICONS = `<svg class="sb-signal" viewBox="0 0 18 12" width="18" height="12"><rect x="0" y="8" width="3" height="4" rx="0.8"/><rect x="5" y="5.500" width="3" height="6.500" rx="0.8"/><rect x="10" y="3" width="3" height="9" rx="0.8"/><rect x="15" y="0" width="3" height="12" rx="0.8"/></svg><svg class="sb-wifi" viewBox="0 0 17 12" width="17" height="12"><path d="M8.500 2.400c2.300 0 4.400.900 6 2.400l1.100-1.200A10.300 10.300 0 0 0 8.500.700 10.300 10.300 0 0 0 1.400 3.600l1.100 1.200a8.600 8.600 0 0 1 6-2.400Zm0 3.500c1.400 0 2.700.500 3.700 1.400l1.100-1.200a7 7 0 0 0-9.600 0l1.100 1.200c1-.900 2.300-1.400 3.700-1.400Zm0 3.400c-.700 0-1.300.300-1.800.700l1.800 1.900 1.800-1.900c-.500-.400-1.100-.700-1.800-.700Z"/></svg><svg class="sb-battery" viewBox="0 0 28 13" width="28" height="13"><rect x="0.500" y="0.500" width="24" height="12" rx="3.800" fill="none" stroke="currentColor" stroke-opacity="0.4"/><rect x="2" y="2" width="21" height="9" rx="2.500"/><path d="M26 4.500v4c.800-.300 1.500-1.100 1.500-2s-.700-1.700-1.500-2Z" fill-opacity="0.45"/></svg>`;
+
+  function statusBarTime() {
+    const now = new Date();
+    const h = now.getHours() % 12 === 0 ? 12 : now.getHours() % 12;
+    return `${h}:${String(now.getMinutes()).padStart(2, "0")}`;
+  }
+
+  /** @param {string} username */
+  function displayUrlFor(username) {
+    const host = /^(localhost|127\.|\[::1\])/.test(location.host) ? "lunexnfc.com" : location.host;
+    return host + "/" + (username || "");
+  }
+
+  /**
+   * @param {string} screenId
+   * @param {string} inner
+   * @param {{url?: string, cls?: string}} [opts]
+   */
+  function phoneFrameHtml(screenId, inner, opts = {}) {
+    return `<div class="phone ${opts.cls || ""}">
+        <i class="phone-btn pb-action"></i><i class="phone-btn pb-volup"></i><i class="phone-btn pb-voldown"></i><i class="phone-btn pb-power"></i>
+        <div class="phone-bezel">
+          <div class="phone-screen" id="${screenId}">${inner}</div>
+          <div class="phone-statusbar" aria-hidden="true"><span class="sb-time" data-sb-time>${statusBarTime()}</span><span class="sb-right">${STATUS_ICONS}</span></div>
+          <div class="phone-island" aria-hidden="true"><i></i></div>
+          <div class="phone-bottom-fade" aria-hidden="true"></div>
+          <div class="phone-overlays"></div>
+          <div class="phone-urlbar" aria-hidden="true">${UI_ICON.lock}<span data-phone-url>${esc(
+            opts.url || "lunexnfc.com"
+          )}</span></div>
+          <div class="phone-home" aria-hidden="true"></div>
+          <div class="phone-glare" aria-hidden="true"></div>
+        </div>
+      </div>`;
+  }
+
+  window.setInterval(() => {
+    const t = statusBarTime();
+    $$("[data-sb-time]").forEach((el) => {
+      if (el.textContent !== t) el.textContent = t;
+    });
+  }, 15000);
+
+  /* ===================== Bottom Sheets (Wi-Fi QR, Lead Capture, Dish, Share QR) ===================== */
+  /**
+   * Sheets opened from a card inside a phone preview slide up inside that
+   * phone; on a live card they slide up from the bottom of the page.
+   * @param {Element | null | undefined} origin
+   */
+  function overlayHostFor(origin) {
+    const phone = origin && origin.closest ? origin.closest(".phone") : null;
+    return (phone && $(".phone-overlays", phone)) || document.body;
+  }
+
+  /** @param {boolean} [immediate] */
+  function closeSheet(immediate) {
+    const el = $("#lunex-sheet");
+    $$(".card-shell.is-behind").forEach((sh) => sh.classList.remove("is-behind"));
+    if (!el) return;
+    if (immediate || reducedMotion) {
+      el.remove();
+      return;
+    }
+    if (el.classList.contains("is-closing")) return;
+    el.classList.add("is-closing");
+    window.setTimeout(() => el.remove(), 280);
+  }
+
+  /**
+   * @param {{title: string, body: string, origin?: Element | null, kind?: string}} cfg
+   */
+  function openSheet(cfg) {
+    closeSheet(true);
+    const host = overlayHostFor(cfg.origin);
+    const shell = /** @type {HTMLElement | null} */ (
+      (cfg.origin && cfg.origin.closest && cfg.origin.closest(".card-shell")) ||
+        (host !== document.body
+          ? $(".card-shell", /** @type {Element} */ (host.closest(".phone")))
+          : $(".card-page .card-shell"))
+    );
+    const overlay = document.createElement("div");
+    overlay.id = "lunex-sheet";
+    overlay.className = `ios-sheet-backdrop ${host === document.body ? "is-fixed" : "is-in-phone"} ${
+      shell && shell.classList.contains("is-light") ? "is-light" : ""
+    } kind-${cfg.kind || "plain"}`;
+    if (shell) {
+      overlay.style.setProperty("--accent", shell.style.getPropertyValue("--accent") || "#ffffff");
+      overlay.style.setProperty("--on-accent", shell.style.getPropertyValue("--on-accent") || "#141416");
+      overlay.style.setProperty("--card-font", shell.style.getPropertyValue("--card-font") || "inherit");
+      overlay.style.setProperty("--ui-font", shell.style.getPropertyValue("--ui-font") || "inherit");
+    }
+    overlay.innerHTML = `
+      <div class="ios-sheet" role="dialog" aria-modal="true" aria-label="${esc(cfg.title)}">
+        <div class="ios-sheet-grabber" data-sheet-drag><span></span></div>
+        <div class="ios-sheet-head" data-sheet-drag>
+          <span class="ios-sheet-title">${esc(cfg.title)}</span>
+          <button type="button" class="ios-sheet-close" data-action="close-sheet" aria-label="Close">${UI_ICON.close}</button>
+        </div>
+        <div class="ios-sheet-body">${cfg.body}</div>
+      </div>`;
+    if (shell && !reducedMotion) {
+      // The page steps back from the point the visitor is looking at.
+      const scroller = shell.closest(".phone-screen");
+      const focusY = scroller
+        ? scroller.scrollTop + scroller.clientHeight / 2
+        : window.innerHeight / 2 - shell.getBoundingClientRect().top;
+      shell.style.transformOrigin = `50% ${Math.round(focusY)}px`;
+      shell.classList.add("is-behind");
+    }
+    host.appendChild(overlay);
+    return overlay;
+  }
+
+  // Drag a sheet down by its grabber to dismiss it.
+  (() => {
+    /** @type {{sheet: HTMLElement, startY: number, dy: number} | null} */
+    let drag = null;
+    document.addEventListener("pointerdown", (e) => {
+      const target = /** @type {HTMLElement | null} */ (e.target);
+      if (!target || !target.closest("[data-sheet-drag]") || target.closest("button")) return;
+      const sheet = /** @type {HTMLElement | null} */ (target.closest(".ios-sheet"));
+      if (!sheet) return;
+      drag = { sheet, startY: e.clientY, dy: 0 };
+      sheet.classList.add("is-dragging");
+    });
+    document.addEventListener("pointermove", (e) => {
+      if (!drag) return;
+      drag.dy = Math.max(0, e.clientY - drag.startY);
+      drag.sheet.style.transform = `translateY(${drag.dy}px)`;
+    });
+    const end = () => {
+      if (!drag) return;
+      const { sheet, dy } = drag;
+      drag = null;
+      sheet.classList.remove("is-dragging");
+      sheet.style.transform = "";
+      if (dy > 90) closeSheet();
+    };
+    document.addEventListener("pointerup", end);
+    document.addEventListener("pointercancel", end);
+  })();
+
   function closeWifiModal() {
-    const el = $("#lunex-wifi-modal");
-    if (el) el.remove();
+    const el = $("#lunex-sheet");
+    if (el && el.classList.contains("kind-wifi")) closeSheet();
+  }
+
+  function closeLeadModal() {
+    const el = $("#lunex-sheet");
+    if (el && el.classList.contains("kind-lead")) closeSheet();
   }
 
   function closeMenuPhotoLightbox() {
@@ -1962,126 +2855,245 @@
     if (el) el.remove();
   }
 
-  /** @param {string} imgUrl */
-  function openMenuPhotoLightbox(imgUrl) {
+  /**
+   * @param {string} imgUrl
+   * @param {Element | null} [origin]
+   */
+  function openMenuPhotoLightbox(imgUrl, origin) {
     if (!imgUrl) return;
     closeMenuPhotoLightbox();
+    const host = overlayHostFor(origin);
     const overlay = document.createElement("div");
     overlay.id = "lunex-menu-lightbox";
-    overlay.className = "modal-overlay menu-lightbox-overlay";
+    overlay.className = `menu-lightbox-overlay ${host === document.body ? "modal-overlay" : "is-in-phone"}`;
     overlay.innerHTML = `
       <div class="menu-lightbox-wrap">
         <button type="button" class="modal-close-btn menu-lightbox-close" data-action="close-menu-lightbox" aria-label="Close">✕</button>
         <img src="${esc(imgUrl)}" alt="Menu full view" class="menu-lightbox-img">
       </div>`;
-    document.body.appendChild(overlay);
+    host.appendChild(overlay);
+  }
+
+  /**
+   * @param {HTMLElement | null} holder
+   * @param {string} text
+   * @param {number} size
+   */
+  function paintQr(holder, text, size) {
+    const QRCtor = /** @type {any} */ (window).QRCode;
+    if (!holder) return;
+    if (!QRCtor) {
+      holder.textContent = "QR unavailable";
+      return;
+    }
+    try {
+      new QRCtor(holder, {
+        text,
+        width: size,
+        height: size,
+        colorDark: "#0E0F13",
+        colorLight: "#ffffff",
+      });
+    } catch (_e) {
+      holder.textContent = "QR unavailable";
+    }
   }
 
   /**
    * @param {string} raw
    * @param {string} [label]
+   * @param {Element | null} [origin]
    */
-  function openWifiModal(raw, label) {
-    closeWifiModal();
+  function openWifiModal(raw, label, origin) {
     const creds = parseWifiCredentials(raw);
-    const overlay = document.createElement("div");
-    overlay.id = "lunex-wifi-modal";
-    overlay.className = "modal-overlay";
-    overlay.innerHTML = `
-      <div class="card-qr-modal wifi-qr-modal">
-        <div class="card-qr-head">
-          <span>${esc(label || "Guest Wi-Fi")}</span>
-          <button type="button" class="modal-close-btn" data-action="close-wifi-modal" aria-label="Close Wi-Fi QR">✕</button>
+    const overlay = openSheet({
+      title: "Join Wi-Fi",
+      kind: "wifi",
+      origin,
+      body: `
+        <div class="tray-qr">
+          <div class="sheet-qr" id="wifi-qr-holder"></div>
+          <div class="tray-qr-side">
+            <span class="cx-kicker">Scan to join</span>
+            <b>${esc(creds.ssid)}</b>
+            <span>Point a camera at the code and the phone joins by itself.</span>
+          </div>
         </div>
-        <div id="wifi-qr-holder"></div>
-        <div class="wifi-creds-box">
-          <div class="wifi-cred-row"><span>Network</span><b>${esc(creds.ssid)}</b></div>
+        <div class="tray-rows">
+          <div class="tray-row"><span class="cx-kicker">Network</span><b>${esc(creds.ssid)}</b></div>
           ${
             creds.password
-              ? `<div class="wifi-cred-row"><span>Password</span><b>${esc(creds.password)}</b></div>`
-              : `<div class="wifi-cred-row"><span>Security</span><b>Open Network</b></div>`
+              ? `<div class="tray-row"><span class="cx-kicker">Password</span><b class="is-mono">${esc(creds.password)}</b></div>`
+              : `<div class="tray-row"><span class="cx-kicker">Security</span><b>Open network</b></div>`
           }
         </div>
-        <p class="wifi-scan-hint">Point your phone camera at the QR code to join automatically.</p>
         ${
           creds.password
-            ? `<button type="button" class="btn btn-primary btn-block" data-action="copy-wifi-pass" data-pass="${esc(
+            ? `<button type="button" class="sheet-btn" data-action="copy-wifi-pass" data-pass="${esc(
                 creds.password
-              )}">Copy Password</button>`
+              )}">${UI_ICON.copy}<span>Copy password</span></button>`
             : ""
-        }
-      </div>`;
-    document.body.appendChild(overlay);
-
-    const holder = $("#wifi-qr-holder", overlay);
-    const QRCtor = /** @type {any} */ (window).QRCode;
-    if (holder && QRCtor) {
-      try {
-        new QRCtor(holder, {
-          text: creds.qrString,
-          width: 196,
-          height: 196,
-          colorDark: "#0E0F13",
-          colorLight: "#ffffff",
-        });
-      } catch (_e) {
-        holder.textContent = "QR unavailable";
-      }
-    }
+        }`,
+    });
+    paintQr($("#wifi-qr-holder", overlay), creds.qrString, 132);
+    void label;
   }
 
-  function closeLeadModal() {
-    const el = $("#lunex-lead-modal");
-    if (el) el.remove();
-  }
-
-  function openLeadModal() {
-    closeLeadModal();
+  /** @param {Element | null} [origin] */
+  function openLeadModal(origin) {
     const isPublic = state.route === "public" && Boolean(state.publicData);
-    const targetAcc = isPublic
-      ? state.publicData
-      : state.route === "dashboard"
-        ? state.account
-        : DEMO_PROFILES[state.demoKey] || DEMO_PROFILES.personal;
+    const targetAcc = currentCardAccount();
     const ownerName =
-      (targetAcc && (targetAcc.displayName || "@" + targetAcc.username)) ||
-      "this profile";
+      (targetAcc && (targetAcc.displayName || "@" + targetAcc.username)) || "this profile";
 
-    const overlay = document.createElement("div");
-    overlay.id = "lunex-lead-modal";
-    overlay.className = "modal-overlay";
-    overlay.innerHTML = `
-      <div class="card-qr-modal lead-modal-card">
-        <div class="card-qr-head">
-          <span>Share your contact with ${esc(ownerName)}</span>
-          <button type="button" class="modal-close-btn" data-action="close-lead-modal" aria-label="Close">✕</button>
-        </div>
+    openSheet({
+      title: "Share your contact",
+      kind: "lead",
+      origin,
+      body: `
+        <p class="sheet-lede">Send your details to ${esc(ownerName)} so you can stay in touch.</p>
         <form data-form="lead-capture" class="lead-form">
-          <div class="field">
-            <label for="lead-name">Your Name</label>
-            <input id="lead-name" name="name" type="text" placeholder="Alex Rivera" required>
-          </div>
-          <div class="field">
-            <label for="lead-phone">Phone / WhatsApp</label>
-            <input id="lead-phone" name="phone" type="tel" placeholder="+94 72 000 0000" required>
-          </div>
-          <div class="field">
-            <label for="lead-email">Email (optional)</label>
-            <input id="lead-email" name="email" type="email" placeholder="alex@company.com">
-          </div>
-          <div class="field">
-            <label for="lead-note">Note (optional)</label>
-            <textarea id="lead-note" name="note" rows="2" placeholder="Met at the conference — let's connect!"></textarea>
+          <div class="tray-rows tray-form">
+            <label class="tray-field"><span class="cx-kicker">Name</span><input id="lead-name" name="name" type="text" placeholder="Alex Rivera" autocomplete="name" required></label>
+            <label class="tray-field"><span class="cx-kicker">Phone</span><input id="lead-phone" name="phone" type="tel" placeholder="+94 72 000 0000" autocomplete="tel" required></label>
+            <label class="tray-field"><span class="cx-kicker">Email</span><input id="lead-email" name="email" type="email" placeholder="Optional" autocomplete="email"></label>
+            <label class="tray-field"><span class="cx-kicker">Note</span><textarea id="lead-note" name="note" rows="2" placeholder="Met at the conference — let's connect!"></textarea></label>
           </div>
           ${
             !isPublic
               ? `<div class="lead-demo-hint">Preview mode: on a live NFC card, this saves directly to your dashboard.</div>`
               : ""
           }
-          <button type="submit" class="btn btn-primary btn-block">Send My Contact</button>
-        </form>
-      </div>`;
-    document.body.appendChild(overlay);
+          <button type="submit" class="sheet-btn">${GLYPH.swap}<span>Send my contact</span></button>
+        </form>`,
+    });
+  }
+
+  /**
+   * @param {number} idx
+   * @param {Element | null} [origin]
+   */
+  function openDishSheet(idx, origin) {
+    const a = currentCardAccount();
+    const items = a && Array.isArray(a.menuItems) ? a.menuItems : [];
+    const m = items[idx];
+    if (!m) return;
+    const canPick = a.accountType === "menu";
+    const picked = canPick && loadPicks(a).has(dishKey(m, idx));
+    openSheet({
+      title: (m.category || "").trim() || menuLabels(a.businessCategory).item,
+      kind: "dish",
+      origin,
+      body: `
+        ${
+          m.photo
+            ? `<div class="dish-sheet-photo" data-action="open-menu-lightbox" data-img="${esc(m.photo)}" title="Tap to zoom"><img src="${esc(
+                m.photo
+              )}" alt="${esc(m.name)}" onload="this.classList.add('is-loaded')"></div>`
+            : ""
+        }
+        <div class="dish-sheet-info">
+          <h3 class="dish-sheet-name">${esc(m.name)}</h3>
+          <div class="dish-sheet-meta">
+            ${m.price ? priceHtml(m.price) : ""}
+            ${
+              m.soldOut
+                ? `<span class="menu-soldout-tag">Sold out</span>`
+                : `<span class="dish-sheet-avail"><span class="status-dot"></span>Available today</span>`
+            }
+          </div>
+          ${m.desc ? `<p class="dish-sheet-desc">${esc(m.desc)}</p>` : ""}
+        </div>
+        ${
+          canPick
+            ? `<button type="button" class="sheet-btn dish-pick-btn ${
+                picked ? "is-on" : ""
+              }" data-action="toggle-pick" data-dish="${idx}" aria-pressed="${picked}">${GLYPH.heart}<span>${
+                picked ? "Saved to My picks" : "Add to My picks"
+              }</span></button>`
+            : ""
+        }`,
+    });
+  }
+
+  /** @param {Record<string, any>} a */
+  function picksSheetBody(a) {
+    const info = picksInfo(a);
+    return info.entries.length
+      ? `
+        <p class="sheet-lede">Show this list to your server when you're ready to order.</p>
+        <div class="tray-rows">
+          ${info.entries
+            .map(
+              ({ m, idx }) => `<div class="pick-row">
+                ${m.photo ? `<span class="pick-thumb"><img src="${esc(m.photo)}" alt=""></span>` : ""}
+                <span class="pick-name">${esc(m.name)}</span>
+                ${m.price ? priceHtml(m.price) : ""}
+                <button type="button" class="pick-remove" data-action="toggle-pick" data-dish="${idx}" aria-label="Remove ${esc(
+                  m.name
+                )}">${UI_ICON.close}</button>
+              </div>`
+            )
+            .join("")}
+        </div>
+        ${
+          info.totalLabel
+            ? `<div class="pick-total"><span class="cx-kicker">${info.entries.length} item${
+                info.entries.length === 1 ? "" : "s"
+              } · estimate</span><b>${esc(info.totalLabel)}</b></div>`
+            : ""
+        }
+        <button type="button" class="sheet-btn is-quiet" data-action="clear-picks">Clear list</button>`
+      : `<div class="menu-empty"><span class="menu-empty-ic">${GLYPH.heart}</span><b>No picks yet</b><span>Tap the heart beside a dish and it shows up here.</span></div>`;
+  }
+
+  /** The visitor's saved dishes, ready to show the server. @param {Element | null} [origin] */
+  function openPicksSheet(origin) {
+    const a = currentCardAccount();
+    if (!a) return;
+    openSheet({ title: "My picks", kind: "picks", origin, body: picksSheetBody(a) });
+  }
+
+  /** The one celebratory moment: the save button confirms itself. @param {Element} btn */
+  function markContactSaved(btn) {
+    const lab = btn && $("[data-save-label]", btn);
+    if (!lab || btn.classList.contains("is-done")) return;
+    const before = lab.textContent;
+    btn.classList.add("is-done");
+    lab.textContent = "Saved";
+    window.setTimeout(() => {
+      btn.classList.remove("is-done");
+      lab.textContent = before;
+    }, 2600);
+  }
+
+  /** Where sharing a card should send people. @param {Record<string, any>} a */
+  function cardUrlFor(a) {
+    return a && a.isSample ? location.origin + "/" : publicUrlFor(a.username);
+  }
+
+  /** @param {Element | null} [origin] */
+  function openCardQrSheet(origin) {
+    const a = currentCardAccount();
+    if (!a) return;
+    const overlay = openSheet({
+      title: "Share this card",
+      kind: "qr",
+      origin,
+      body: `
+        <div class="tray-pass">
+          <div class="tray-pass-head">
+            <span class="tray-pass-avatar">${a.avatarUrl ? `<img src="${esc(a.avatarUrl)}" alt="">` : esc(initialsOf(a))}</span>
+            <span class="tray-pass-id"><b>${esc(a.displayName || a.username || "")}</b><span>${esc(
+              displayUrlFor(a.username || "")
+            )}</span></span>
+          </div>
+          <div class="sheet-qr" id="public-qr-holder"></div>
+          <span class="cx-kicker">Scan with any phone camera</span>
+        </div>
+        <button type="button" class="sheet-btn" data-action="share-card">${UI_ICON.share}<span>Share link</span></button>`,
+    });
+    paintQr($("#public-qr-holder", overlay), cardUrlFor(a), 176);
   }
 
   /* ===================== Portal Views ===================== */
@@ -3096,10 +4108,11 @@
                 <button type="button" class="modal-close-btn" data-action="close-mobile-preview" aria-label="Close preview">✕</button>
               </div>
             </div>
-            <div class="phone"><div class="phone-notch"></div><div class="phone-screen" id="mobile-preview-screen">${renderCardInner(
-              a,
-              { animateSplash: state.replayNonce > 0 }
-            )}</div></div>
+            ${phoneFrameHtml(
+              "mobile-preview-screen",
+              renderCardInner(a, { animateSplash: state.replayNonce > 0 }),
+              { url: displayUrlFor(a.username), cls: "dash-phone" }
+            )}
           </div>
         </div>`
       : "";
@@ -3140,10 +4153,11 @@
           <div class="preview-label" style="margin:0;">Live preview</div>
           <button type="button" class="replay-tap-btn" data-action="replay-tap" title="Replay NFC tap animation">↻ Replay Tap</button>
         </div>
-        <div class="phone"><div class="phone-notch"></div><div class="phone-screen" id="preview-screen">${renderCardInner(
-          a,
-          { animateSplash: state.replayNonce > 0 }
-        )}</div></div>
+        ${phoneFrameHtml(
+          "preview-screen",
+          renderCardInner(a, { animateSplash: state.replayNonce > 0 }),
+          { url: displayUrlFor(a.username), cls: "dash-phone" }
+        )}
       </div>
       ${mobilePreviewHtml}
     </div>`;
@@ -3159,21 +4173,9 @@
       )}" style="color:var(--signal);">Create your own →</a></div></div></div>`;
     }
     const a = state.publicData;
-    const qrOverlay = state.cardQrOpen
-      ? `<div class="modal-overlay" data-action="close-card-qr-backdrop">
-          <div class="card-qr-modal">
-            <div class="card-qr-head">
-              <span>Scan to open @${esc(a.username)}</span>
-              <button type="button" class="modal-close-btn" data-action="toggle-card-qr" aria-label="Close QR">✕</button>
-            </div>
-            <div id="public-qr-holder"></div>
-            <button type="button" class="btn btn-primary btn-block" style="margin-top:14px;" data-action="share-card">Share Profile Link</button>
-          </div>
-        </div>`
-      : "";
     return `<div class="card-page">${renderCardInner(a, {
       animateSplash: true,
-    })}${qrOverlay}</div>`;
+    })}</div>`;
   }
 
   function viewLoading() {
@@ -3233,23 +4235,7 @@
       }
     }
 
-    if (state.route === "public" && state.cardQrOpen && state.publicData) {
-      const pubHolder = $("#public-qr-holder");
-      const QRCtor = /** @type {any} */ (window).QRCode;
-      if (pubHolder && QRCtor) {
-        pubHolder.innerHTML = "";
-        const publicUrl = publicUrlFor(state.publicData.username);
-        try {
-          new QRCtor(pubHolder, {
-            text: publicUrl,
-            width: 190,
-            height: 190,
-            colorDark: "#0E0F13",
-            colorLight: "#ffffff",
-          });
-        } catch (_e) {}
-      }
-    }
+    syncCardScrollState();
   }
 
   /* ===================== Auth & Data Mutations ===================== */
@@ -3564,6 +4550,7 @@
     if (screen) screen.innerHTML = html;
     const mobScreen = $("#mobile-preview-screen");
     if (mobScreen) mobScreen.innerHTML = html;
+    syncCardScrollState();
   }
 
   /**
@@ -3585,7 +4572,6 @@
     state.authError = "";
     state.accountError = "";
     state.mobilePreviewOpen = false;
-    state.cardQrOpen = false;
     state.dashTab = "profile";
     state.route = "landing";
     if (location.search) {
@@ -3822,23 +4808,90 @@
     }
   });
 
-  // Live Interactive Demo Card (Personal vs Business)
-  function renderDemoShowcase() {
-    const screen = $("#landing-demo-screen");
+  // Live Interactive Demo Phone (Personal, Business, Digital Menu)
+  const demoMount = $("#landing-demo-phone");
+  if (demoMount) {
+    demoMount.innerHTML = phoneFrameHtml("landing-demo-screen", "", {
+      url: displayUrlFor(DEMO_PROFILES[state.demoKey].username),
+      cls: "showcase-phone",
+    });
+  }
+
+  /** @type {number | undefined} */
+  let demoIntroTimer;
+
+  /**
+   * @param {{intro?: boolean}} [opts] intro: replay the "NFC tap → page loads" sequence
+   */
+  function renderDemoShowcase(opts = {}) {
+    const screen = /** @type {HTMLElement | null} */ ($("#landing-demo-screen"));
     if (!screen) return;
     const data = DEMO_PROFILES[state.demoKey] || DEMO_PROFILES.personal;
-    screen.innerHTML = renderCardInner(data, { isDemo: true });
+    const phone = screen.closest(".phone");
+    const overlays = phone && $(".phone-overlays", phone);
+    const urlEl = phone && $("[data-phone-url]", phone);
+    if (urlEl) urlEl.textContent = displayUrlFor(data.username);
+    window.clearTimeout(demoIntroTimer);
+    if (overlays) overlays.innerHTML = "";
+
+    if (!opts.intro || reducedMotion || !overlays) {
+      screen.innerHTML = renderCardInner(data, { isDemo: true });
+      screen.scrollTop = 0;
+      syncCardScrollState();
+      return;
+    }
+
+    // 1) The NFC banner drops in while the page skeleton shimmers…
+    screen.innerHTML = cardSkeletonHtml(data);
+    screen.scrollTop = 0;
+    const banner = document.createElement("div");
+    banner.className = "nfc-banner";
+    banner.innerHTML = `
+      <span class="nfc-banner-ic">${UI_ICON.nfc}</span>
+      <span class="nfc-banner-text"><b>NFC Tag Detected</b><span>Opening ${esc(
+        displayUrlFor(data.username)
+      )}</span></span>
+      <span class="nfc-banner-time">now</span>`;
+    overlays.appendChild(banner);
+
+    // 2) …then the real page fades in.
+    demoIntroTimer = window.setTimeout(() => {
+      screen.innerHTML = renderCardInner(data, { isDemo: true, entering: true });
+      syncCardScrollState();
+      banner.classList.add("is-leaving");
+      window.setTimeout(() => banner.remove(), 420);
+    }, 900);
   }
   renderDemoShowcase();
 
+  // Play the tap sequence the first time the phone scrolls into view.
+  if (demoMount && !reducedMotion && "IntersectionObserver" in window) {
+    const demoObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((en) => en.isIntersecting)) {
+          demoObserver.disconnect();
+          renderDemoShowcase({ intro: true });
+        }
+      },
+      { threshold: 0.45 }
+    );
+    demoObserver.observe(demoMount);
+  }
+
   $$("[data-demo]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      state.demoKey = btn.getAttribute("data-demo") || "personal";
+      const nextKey = btn.getAttribute("data-demo") || "personal";
+      if (nextKey === state.demoKey && $("#landing-demo-screen .card-shell:not(.is-skeleton)")) {
+        return;
+      }
+      state.demoKey = nextKey;
       state.activeMenuCategory = "All";
-      $$("[data-demo]").forEach((b) =>
-        b.classList.toggle("is-active", b === btn)
-      );
-      renderDemoShowcase();
+      state.menuQuery = "";
+      $$("[data-demo]").forEach((b) => {
+        b.classList.toggle("is-active", b === btn);
+        b.setAttribute("aria-selected", String(b === btn));
+      });
+      renderDemoShowcase({ intro: true });
     });
   });
 
@@ -4047,19 +5100,32 @@
     if (event.key === "Escape") {
       if (document.body.classList.contains("menu-open")) closeMenu();
       if (orderModal && !orderModal.hidden) closeOrderModal();
-      closeWifiModal();
-      closeLeadModal();
-      closeMenuPhotoLightbox();
+      if ($("#lunex-menu-lightbox")) {
+        closeMenuPhotoLightbox();
+        return;
+      }
+      if ($("#lunex-sheet")) {
+        closeSheet();
+        return;
+      }
       if (state.mobilePreviewOpen) {
         state.mobilePreviewOpen = false;
         renderPortal();
       }
-      if (state.cardQrOpen) {
-        state.cardQrOpen = false;
-        renderPortal();
+      return;
+    }
+    // Cards, tiles and rows that act as buttons respond to the keyboard too.
+    if (event.key === "Enter" || event.key === " ") {
+      const el = /** @type {HTMLElement | null} */ (event.target);
+      if (el && el.matches && el.matches('[role="button"][data-action]')) {
+        event.preventDefault();
+        el.click();
       }
     }
   });
+
+  // Compact title bar on scroll (phone previews scroll inside the frame).
+  document.addEventListener("scroll", syncCardScrollState, { capture: true, passive: true });
 
   if (!reducedMotion) {
     document.addEventListener("mousemove", (event) => {
@@ -4116,17 +5182,13 @@
       const raw = wifiBtn.getAttribute("data-wifi-copy") || "";
       const labEl = wifiBtn.querySelector(".lab");
       const label = labEl ? labEl.textContent || "Guest Wi-Fi" : "Guest Wi-Fi";
-      openWifiModal(raw, label);
+      openWifiModal(raw, label, wifiBtn);
       return;
     }
 
-    // Close Wi-Fi or Lead modals on backdrop click
-    if (target.id === "lunex-wifi-modal") {
-      closeWifiModal();
-      return;
-    }
-    if (target.id === "lunex-lead-modal") {
-      closeLeadModal();
+    // Close sheets and the photo lightbox on backdrop click
+    if (target.id === "lunex-sheet") {
+      closeSheet();
       return;
     }
     if (target.id === "lunex-menu-lightbox") {
@@ -4264,13 +5326,6 @@
       }
       return;
     }
-    if (action === "close-card-qr-backdrop") {
-      if (e.target === el) {
-        state.cardQrOpen = false;
-        return renderPortal();
-      }
-      return;
-    }
     if (action === "set-status-preset") {
       const val = el.getAttribute("data-status") || "";
       state.account.statusText = val;
@@ -4304,11 +5359,66 @@
       return;
     }
     if (action === "toggle-card-qr") {
-      if (state.route === "public") {
-        state.cardQrOpen = !state.cardQrOpen;
-        return renderPortal();
+      openCardQrSheet(el);
+      return;
+    }
+    if (action === "close-sheet") return closeSheet();
+    if (action === "open-dish") {
+      openDishSheet(parseInt(el.getAttribute("data-dish") || "-1", 10), el);
+      return;
+    }
+    if (action === "toggle-pick") {
+      const acc = currentCardAccount();
+      const idx = parseInt(el.getAttribute("data-dish") || "-1", 10);
+      const dish = acc && Array.isArray(acc.menuItems) ? acc.menuItems[idx] : null;
+      if (!dish) return;
+      const picks = loadPicks(acc);
+      const key = dishKey(dish, idx);
+      const nowOn = !picks.has(key);
+      if (nowOn) picks.add(key);
+      else picks.delete(key);
+      savePicks(acc, picks);
+      // Update every heart for this dish in place, then the pills / list.
+      $$(`[data-action="toggle-pick"][data-dish="${idx}"]`).forEach((btn) => {
+        btn.classList.toggle("is-on", nowOn);
+        btn.setAttribute("aria-pressed", String(nowOn));
+        const lab = $("span", btn);
+        if (lab && btn.classList.contains("dish-pick-btn")) {
+          lab.textContent = nowOn ? "Saved to My picks" : "Add to My picks";
+        }
+      });
+      syncPicksDock(acc);
+      const openList = $("#lunex-sheet.kind-picks .ios-sheet-body");
+      if (openList) openList.innerHTML = picksSheetBody(acc);
+      return;
+    }
+    if (action === "copy-value") {
+      const value = el.getAttribute("data-value") || "";
+      const label = el.getAttribute("data-copy-label") || "value";
+      try {
+        await navigator.clipboard.writeText(value);
+        toast(`Copied ${label}.`);
+      } catch (_e) {
+        toast(value);
       }
-      toast("Visitors see your scannable QR here on the live card.");
+      return;
+    }
+    if (action === "clear-menu-search") {
+      state.menuQuery = "";
+      $$("[data-menu-search]").forEach((inp) => {
+        /** @type {HTMLInputElement} */ (inp).value = "";
+      });
+      $$(".menu-search-clear").forEach((btn) => {
+        /** @type {HTMLElement} */ (btn).hidden = true;
+      });
+      refreshMenuLists();
+      const root = el.closest(".menu-search");
+      const input = /** @type {HTMLInputElement | null} */ (root && $("input", root));
+      if (input) input.focus();
+      return;
+    }
+    if (action === "replay-demo-tap") {
+      renderDemoShowcase({ intro: true });
       return;
     }
     if (action === "close-wifi-modal") return closeWifiModal();
@@ -4323,7 +5433,7 @@
       return;
     }
     if (action === "open-lead-modal") {
-      openLeadModal();
+      openLeadModal(el);
       return;
     }
     if (action === "close-lead-modal") return closeLeadModal();
@@ -4352,19 +5462,16 @@
     }
     if (action === "open-menu-lightbox") {
       const imgUrl = el.getAttribute("data-img") || "";
-      openMenuPhotoLightbox(imgUrl);
+      openMenuPhotoLightbox(imgUrl, el);
       return;
     }
     if (action === "close-menu-lightbox") return closeMenuPhotoLightbox();
     if (action === "set-menu-cat") {
-      state.activeMenuCategory = el.getAttribute("data-cat") || "All";
-      if (state.route === "landing") {
-        renderDemoShowcase();
-      } else if (state.route === "dashboard") {
-        syncPreviewScreens();
-      } else if (state.route === "public") {
-        renderPortal();
-      }
+      const nextCat = el.getAttribute("data-cat") || "All";
+      if (nextCat === state.activeMenuCategory) return;
+      state.activeMenuCategory = nextCat;
+      // Only the dish list reloads (with a skeleton) — the page stays put.
+      refreshMenuLists({ skeleton: true });
       return;
     }
     if (action === "load-menu-template") {
@@ -4426,10 +5533,10 @@
       return;
     }
     if (action === "share-card") {
-      const acc = state.route === "public" ? state.publicData : state.account;
+      const acc = currentCardAccount();
       if (!acc) return;
-      const shareUrl = publicUrlFor(acc.username);
-      if (navigator.share) {
+      const shareUrl = cardUrlFor(acc);
+      if (navigator.share && state.route === "public") {
         try {
           await navigator.share({
             title: acc.displayName || "Lunex NFC Card",
@@ -4544,11 +5651,40 @@
     }
     if (action === "dl-vcard" || action === "dl-vcard-dash") {
       const data = state.route === "public" ? state.publicData : state.account;
+      markContactSaved(el);
       return downloadVCard(data);
     }
     if (action === "dl-vcard-demo") {
       const data = DEMO_PROFILES[state.demoKey] || DEMO_PROFILES.personal;
+      markContactSaved(el);
       return downloadVCard(data);
+    }
+    if (action === "open-picks") return openPicksSheet(el);
+    if (action === "clear-picks") {
+      const acc = currentCardAccount();
+      if (!acc) return;
+      savePicks(acc, new Set());
+      $$('[data-action="toggle-pick"]').forEach((btn) => {
+        btn.classList.remove("is-on");
+        btn.setAttribute("aria-pressed", "false");
+      });
+      syncPicksDock(acc);
+      return closeSheet();
+    }
+    if (action === "open-menu-search" || action === "close-menu-search") {
+      const dock = el.closest(".cx-dock");
+      if (!dock) return;
+      const opening = action === "open-menu-search";
+      dock.classList.toggle("is-searching", opening);
+      const input = /** @type {HTMLInputElement | null} */ ($("[data-menu-search]", dock));
+      if (opening) {
+        if (input) input.focus({ preventScroll: true });
+      } else if (state.menuQuery) {
+        state.menuQuery = "";
+        if (input) input.value = "";
+        refreshMenuLists();
+      }
+      return;
     }
     if (action === "copy-link") {
       const url = publicUrlFor(state.account.username);
@@ -4648,6 +5784,16 @@
       if (target.id === "auth-password") state.authPassword = target.value;
       if (target.id === "auth-confirm-password") state.authConfirmPassword = target.value;
       updatePasswordMatchHint();
+      return;
+    }
+    if (target.matches && target.matches("[data-menu-search]")) {
+      state.menuQuery = target.value;
+      // Searching always looks through the whole menu.
+      if (target.value.trim()) state.activeMenuCategory = "All";
+      const wrap = target.closest(".menu-search");
+      const clearBtn = /** @type {HTMLElement | null} */ (wrap && $(".menu-search-clear", wrap));
+      if (clearBtn) clearBtn.hidden = !target.value;
+      refreshMenuLists();
       return;
     }
     if (!target.dataset || !state.account) return;
