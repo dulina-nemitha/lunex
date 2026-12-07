@@ -127,6 +127,7 @@
       ctaLabel: meta.ctaLabel || "",
       ctaUrl: meta.ctaUrl || "",
       verifiedBadge: Boolean(meta.verifiedBadge),
+      hideAvatar: Boolean(meta.hideAvatar),
       analytics:
         meta.analytics && typeof meta.analytics === "object"
           ? {
@@ -135,6 +136,7 @@
             }
           : { actions: {}, links: {} },
       leads: Array.isArray(meta.leads) ? meta.leads : [],
+      menuPages: Array.isArray(meta.menuPages) ? meta.menuPages : [],
     };
   }
 
@@ -157,8 +159,10 @@
           ctaLabel: a.ctaLabel || "",
           ctaUrl: a.ctaUrl || "",
           verifiedBadge: Boolean(a.verifiedBadge),
+          hideAvatar: Boolean(a.hideAvatar),
           analytics: a.analytics || { actions: {}, links: {} },
           leads: Array.isArray(a.leads) ? a.leads : [],
+          menuPages: Array.isArray(a.menuPages) ? a.menuPages : [],
         },
       },
     ];
@@ -875,6 +879,7 @@
     ["bar_club", "Bar / Club"],
     ["billiards", "Billiards / Pool Club"],
     ["hotel", "Hotel / Accommodation"],
+    ["carwash", "Car Wash / Auto Detailing"],
     ["retail", "Clothing / Retail"],
     ["salon_spa", "Salon / Spa"],
     ["gym", "Gym / Fitness"],
@@ -917,6 +922,13 @@
       price: "Rate",
       ph: "Deluxe Mountain View Suite",
       phPrice: "LKR 24,500",
+    },
+    carwash: {
+      section: "Wash & Detailing Packages",
+      item: "Package / Service",
+      price: "Price",
+      ph: "Body Wash & Interior Vacuum",
+      phPrice: "LKR 2,000",
     },
     retail: {
       section: "Featured Products",
@@ -1087,7 +1099,236 @@
         },
       ],
     },
+    menu: {
+      username: "saffronandsteam",
+      accountType: "menu",
+      displayName: "Saffron & Steam",
+      title: "Specialty Café & All-Day Kitchen",
+      bio: "Single-origin Ceylon espresso, wood-fired plates, and house-baked desserts.",
+      avatarUrl: "",
+      coverPhotoUrl: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80",
+      hideAvatar: true,
+      phone: "",
+      email: "",
+      website: "",
+      googleReviewUrl: "",
+      address: "",
+      openingHours: "Daily: 7:30am – 10:30pm",
+      lineArt: "horizon",
+      cardStyle: "obsidian",
+      tapEffect: "glow",
+      avatarShape: "squircle",
+      statusText: "Kitchen Open · Table Menu",
+      ctaLabel: "",
+      ctaUrl: "",
+      verifiedBadge: true,
+      businessCategory: "restaurant",
+      menuItems: [
+        {
+          id: "dm1",
+          category: "Specialty Coffee",
+          name: "Signature Oat Cortado",
+          desc: "Double-shot medium roast with velvety steamed oat milk",
+          price: "LKR 1,450",
+          photo: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=320&q=80",
+        },
+        {
+          id: "dm2",
+          category: "Specialty Coffee",
+          name: "Iced Caramel Espresso",
+          desc: "Chilled espresso layered over milk, caramel & crystal ice",
+          price: "LKR 1,650",
+          photo: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=320&q=80",
+        },
+        {
+          id: "dm3",
+          category: "All-Day Plates",
+          name: "Truffle Mushroom Toast",
+          desc: "Wild roasted mushrooms, poached egg, herb ricotta & truffle oil",
+          price: "LKR 2,850",
+          photo: "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=320&q=80",
+        },
+        {
+          id: "dm4",
+          category: "All-Day Plates",
+          name: "Grilled Herb Chicken Bowl",
+          desc: "Chargrilled chicken, saffron rice, charred greens & garlic aioli",
+          price: "LKR 3,200",
+          photo: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=320&q=80",
+        },
+        {
+          id: "dm5",
+          category: "Desserts",
+          name: "Warm Almond Croissant",
+          desc: "Twice-baked flaky pastry filled with roasted almond frangipane",
+          price: "LKR 1,350",
+          photo: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=320&q=80",
+        },
+        {
+          id: "dm6",
+          category: "Desserts",
+          name: "Burnt Basque Cheesecake",
+          desc: "Caramelized vanilla cheesecake served with berry compote",
+          price: "LKR 1,950",
+          photo: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=320&q=80",
+        },
+      ],
+      menuPages: [],
+      cardFont: "grotesk",
+      cardBg: "",
+      theme: "gold",
+      buttonStyle: "glass",
+      links: [],
+    },
   };
+
+  /** @type {Record<string, Array<{category:string,name:string,desc:string,price:string}>>} */
+  const MENU_STARTER_TEMPLATES = {
+    cafe: [
+      { category: "Hot Coffee", name: "Cappuccino", desc: "Double espresso with micro-foamed milk", price: "LKR 1,100" },
+      { category: "Hot Coffee", name: "Spanish Latte", desc: "Espresso with lightly sweetened condensed milk", price: "LKR 1,350" },
+      { category: "Iced Drinks", name: "Iced Americano", desc: "Double shot over crystal ice", price: "LKR 950" },
+      { category: "Pastries", name: "Butter Croissant", desc: "Freshly baked French-style pastry", price: "LKR 850" },
+    ],
+    restaurant: [
+      { category: "Starters", name: "Crispy Calamari", desc: "Lightly battered squid rings with chili-lime dip", price: "LKR 2,200" },
+      { category: "Mains", name: "Grilled Garlic Prawns", desc: "Served with herb butter rice and seasonal greens", price: "LKR 3,800" },
+      { category: "Mains", name: "Wood-Fired Margherita", desc: "San Marzano tomato, fresh mozzarella & basil", price: "LKR 2,650" },
+      { category: "Desserts", name: "Molten Chocolate Lava Cake", desc: "Warm dark chocolate cake with vanilla ice cream", price: "LKR 1,650" },
+    ],
+    hotel: [
+      { category: "Breakfast", name: "Highlands Full Breakfast", desc: "Eggs any style, toast, tropical fruit & fresh juice", price: "LKR 2,900" },
+      { category: "Room Service", name: "Club Sandwich & Fries", desc: "Toasted triple-decker with grilled chicken & egg", price: "LKR 2,400" },
+      { category: "Room Service", name: "Sri Lankan Rice & Curry", desc: "Chef's daily selection of 5 curries & papadam", price: "LKR 2,800" },
+      { category: "Beverages", name: "Fresh King Coconut", desc: "Chilled natural thambili delivered to your room", price: "LKR 550" },
+    ],
+    carwash: [
+      { category: "Quick Wash", name: "Body Wash & Interior Vacuum", desc: "Foam wash, rim clean, tire dressing & full cabin vacuum (Car / SUV)", price: "LKR 2,000" },
+      { category: "Quick Wash", name: "Wash + Wax Shine", desc: "Full exterior foam wash finished with hydrophobic spray wax", price: "LKR 3,200" },
+      { category: "Interior Detailing", name: "Full Interior Shampoo & Steam", desc: "Deep seat shampoo, carpet extraction, dashboard & AC vent sanitization", price: "LKR 9,500" },
+      { category: "Paint & Ceramic", name: "Full Body Cut & Polish", desc: "Multi-stage swirl removal & mirror-gloss paint restoration", price: "LKR 18,500" },
+      { category: "Paint & Ceramic", name: "9H Ceramic Coating (3-Year)", desc: "Paint correction + 9H ceramic layer for extreme gloss & water beading", price: "LKR 65,000" },
+      { category: "Add-Ons", name: "Engine Bay & Undercarriage Wash", desc: "Safe degreaser clean + high-pressure underbody flush", price: "LKR 2,500" },
+    ],
+    salon_spa: [
+      { category: "Hair Care", name: "Precision Haircut & Blow Dry", desc: "Consultation, wash, tailored cut & signature styling", price: "LKR 3,500" },
+      { category: "Hair Care", name: "Keratin Smoothing Treatment", desc: "Frizz-free silky shine lasting up to 4 months", price: "LKR 18,000" },
+      { category: "Skin & Facial", name: "Hydra-Glow Deep Facial", desc: "Deep pore cleansing, gentle exfoliation & hydration mask", price: "LKR 7,500" },
+      { category: "Nails", name: "Gel Manicure & Pedicure", desc: "Cuticle care, shaping, relaxing scrub & long-wear gel polish", price: "LKR 5,200" },
+      { category: "Spa & Massage", name: "60-Min Full Body Aromatherapy", desc: "Warm essential oils to relieve tension & restore calm", price: "LKR 8,500" },
+    ],
+    gym: [
+      { category: "Memberships", name: "Monthly Full Access", desc: "Unlimited gym floor, cardio zone & locker room access", price: "LKR 6,500" },
+      { category: "Memberships", name: "3-Month Transformation Pass", desc: "Full access + 1 complimentary body composition assessment", price: "LKR 17,500" },
+      { category: "Coaching", name: "Personal Training (12 Sessions)", desc: "1-on-1 custom workout & nutrition plan with certified coach", price: "LKR 28,000" },
+      { category: "Drop-In", name: "Day Pass", desc: "Single-day full facility access for visitors & travelers", price: "LKR 1,200" },
+    ],
+    retail: [
+      { category: "New Arrivals", name: "Signature Linen Overshirt", desc: "Breathable 100% pure linen · Sizes S–XXL", price: "LKR 6,900" },
+      { category: "New Arrivals", name: "Classic Tailored Chino", desc: "Stretch cotton slim-fit trousers in Sand, Navy & Black", price: "LKR 5,800" },
+      { category: "Accessories", name: "Handcrafted Leather Wallet", desc: "Full-grain minimalist bifold with RFID protection", price: "LKR 4,500" },
+      { category: "Bundles", name: "Weekend Essential Set", desc: "Any 2 tees + 1 tote bag with complimentary gift wrap", price: "LKR 7,400" },
+    ],
+    billiards: [
+      { category: "Table Rates", name: "Standard 8-Ball Pool Table", desc: "Tournament-grade cloth & Aramith balls · Per hour", price: "LKR 1,200 / hr" },
+      { category: "Table Rates", name: "VIP Snooker Table", desc: "Private AC lounge seating + dedicated cue rack · Per hour", price: "LKR 1,800 / hr" },
+      { category: "Packages", name: "Squad 3-Hour Pass", desc: "3 hours on any pool table + 4 chilled soft drinks", price: "LKR 3,900" },
+    ],
+    bar_club: [
+      { category: "Signature Cocktails", name: "Ceylon Arrack Sour", desc: "Aged coconut arrack, fresh lime, bitters & spice syrup", price: "LKR 2,200" },
+      { category: "Signature Cocktails", name: "Passionfruit Mojito", desc: "White rum, fresh mint, local passionfruit & soda", price: "LKR 2,100" },
+      { category: "Bar Bites", name: "Devilled Chicken Platter", desc: "Spicy wok-tossed chicken with peppers & crispy fries", price: "LKR 2,800" },
+      { category: "Entry & Tables", name: "Weekend VIP Table Booking", desc: "Reserved booth for up to 6 guests (redeemable on bottles)", price: "LKR 25,000" },
+    ],
+    other: [
+      { category: "Popular Services", name: "Standard Consultation / Service", desc: "Tailored service package for individuals & businesses", price: "LKR 3,500" },
+      { category: "Popular Services", name: "Premium Full Package", desc: "Complete end-to-end service with priority support", price: "LKR 8,500" },
+    ],
+  };
+
+  /** @param {string} rawText */
+  function parseBulkMenuText(rawText) {
+    const lines = String(rawText || "").split(/\r?\n/);
+    const out = [];
+    let currentCategory = "";
+    for (const rawLine of lines) {
+      const line = rawLine.trim();
+      if (!line) continue;
+      if (/^#+\s*/.test(line)) {
+        currentCategory = line.replace(/^#+\s*/, "").trim();
+        continue;
+      }
+      if (/^category\s*:\s*/i.test(line)) {
+        currentCategory = line.replace(/^category\s*:\s*/i, "").trim();
+        continue;
+      }
+      if (line.endsWith(":") && !/\d/.test(line)) {
+        currentCategory = line.slice(0, -1).trim();
+        continue;
+      }
+
+      let desc = "";
+      let mainPart = line;
+      if (line.includes("|")) {
+        const pipeParts = line.split("|").map((p) => p.trim());
+        if (pipeParts.length >= 3) {
+          out.push({
+            id: uid(),
+            category: currentCategory,
+            name: pipeParts[0],
+            price: pipeParts[1],
+            desc: pipeParts.slice(2).join(" "),
+          });
+          continue;
+        }
+        if (pipeParts.length === 2) {
+          if (/\d/.test(pipeParts[1]) && !/\d/.test(pipeParts[0])) {
+            out.push({
+              id: uid(),
+              category: currentCategory,
+              name: pipeParts[0],
+              price: pipeParts[1],
+              desc: "",
+            });
+            continue;
+          }
+          mainPart = pipeParts[0];
+          desc = pipeParts[1];
+        }
+      }
+
+      let name = mainPart;
+      let price = "";
+      if (mainPart.includes("\t")) {
+        const tabParts = mainPart.split("\t").map((p) => p.trim());
+        name = tabParts[0] || "";
+        price = tabParts[1] || "";
+        if (!desc && tabParts[2]) desc = tabParts[2];
+      } else {
+        const sepMatch = mainPart.match(/^(.+?)\s+[-–—:]\s+((?:LKR|Rs\.?|\$|€|£)?\s*[\d,]+(?:\.\d+)?.*)$/i);
+        if (sepMatch) {
+          name = sepMatch[1].trim();
+          price = sepMatch[2].trim();
+        } else {
+          const commaMatch = mainPart.match(/^(.+?),\s*((?:LKR|Rs\.?|\$|€|£)?\s*[\d,]+(?:\.\d+)?.*)$/i);
+          if (commaMatch) {
+            name = commaMatch[1].trim();
+            price = commaMatch[2].trim();
+          }
+        }
+      }
+      if (name) {
+        out.push({
+          id: uid(),
+          category: currentCategory,
+          name,
+          price,
+          desc,
+        });
+      }
+    }
+    return out;
+  }
 
   /* ===================== State ===================== */
   /** @type {Record<string, any>} */
@@ -1111,6 +1352,8 @@
     replayNonce: 0,
     mobilePreviewOpen: false,
     cardQrOpen: false,
+    activeMenuCategory: "All",
+    newMenuPhotoUrl: "",
     orderProduct: { name: "Custom Branded NFC Board", price: 7499, qty: 1 },
   };
 
@@ -1142,6 +1385,7 @@
       ctaLabel: "",
       ctaUrl: "",
       verifiedBadge: false,
+      hideAvatar: accountType === "menu",
       businessCategory: "",
       menuItems: [],
       cardFont: "system",
@@ -1152,6 +1396,7 @@
       views: 0,
       analytics: { actions: {}, links: {} },
       leads: [],
+      menuPages: [],
     };
   }
 
@@ -1306,6 +1551,7 @@
   function renderCardInner(a, opts = {}) {
     const accent = accentOf(a);
     const initials = initialsOf(a);
+    const isMenuOnly = a.accountType === "menu";
     const isBiz = a.accountType === "business";
     const cardStyle = a.cardStyle || "obsidian";
     const tapEffect = a.tapEffect || "pulse";
@@ -1455,34 +1701,155 @@
       </div>`
         : "";
 
-    const menuBlock =
-      isBiz && a.businessCategory && (a.menuItems || []).length
-        ? `
-      <div class="card-menu" style="--accent:${accent}">
-        <div class="card-menu-title">${esc(
-          menuLabels(a.businessCategory).section
-        )}</div>
-        ${a.menuItems
-          .map(
-            /** @param {any} m */
-            (m) => `
-          <div class="menu-row">
+    const rawMenuItems = Array.isArray(a.menuItems) ? a.menuItems : [];
+    const rawMenuPages = Array.isArray(a.menuPages) ? a.menuPages : [];
+    const showMenuSection =
+      isMenuOnly || (isBiz && a.businessCategory && (rawMenuItems.length || rawMenuPages.length));
+
+    let menuBlock = "";
+    if (showMenuSection) {
+      const categories = [];
+      for (const m of rawMenuItems) {
+        const cat = (m.category || "").trim();
+        if (cat && !categories.includes(cat)) categories.push(cat);
+      }
+      const activeCat =
+        state.activeMenuCategory && categories.includes(state.activeMenuCategory)
+          ? state.activeMenuCategory
+          : "All";
+      const filteredItems =
+        activeCat === "All"
+          ? rawMenuItems
+          : rawMenuItems.filter((m) => (m.category || "").trim() === activeCat);
+
+      const catPillsHtml =
+        categories.length > 1
+          ? `<div class="menu-cat-pills" role="tablist" aria-label="Menu categories">
+              <button type="button" class="menu-cat-pill ${
+                activeCat === "All" ? "is-active" : ""
+              }" data-action="set-menu-cat" data-cat="All">All</button>
+              ${categories
+                .map(
+                  (c) =>
+                    `<button type="button" class="menu-cat-pill ${
+                      activeCat === c ? "is-active" : ""
+                    }" data-action="set-menu-cat" data-cat="${esc(c)}">${esc(c)}</button>`
+                )
+                .join("")}
+            </div>`
+          : "";
+
+      const renderMenuRows = (items) =>
+        isMenuOnly
+          ? items
+              .map(
+                /** @param {any} m */
+                (m) => `
+          <div class="ue-dish-card ${m.soldOut ? "is-sold-out" : ""}">
+            <div class="ue-dish-body">
+              <div class="ue-dish-name">${esc(m.name)}${
+                  m.soldOut ? ` <span class="menu-soldout-tag">Sold Out</span>` : ""
+                }</div>
+              ${m.price ? `<div class="ue-dish-price">${esc(m.price)}</div>` : ""}
+              ${m.desc ? `<div class="ue-dish-desc">${esc(m.desc)}</div>` : ""}
+            </div>
             ${
               m.photo
-                ? `<img class="menu-row-photo" src="${esc(m.photo)}" alt="">`
+                ? `<div class="ue-dish-photo-wrap" data-action="open-menu-lightbox" data-img="${esc(
+                    m.photo
+                  )}" title="Tap to view photo">
+                    <img class="ue-dish-photo" src="${esc(m.photo)}" alt="${esc(m.name)}" loading="lazy">
+                  </div>`
+                : `<div class="ue-dish-photo-wrap is-empty" aria-hidden="true"><span>🍽</span></div>`
+            }
+          </div>`
+              )
+              .join("")
+          : items
+              .map(
+                /** @param {any} m */
+                (m) => `
+          <div class="menu-row ${m.soldOut ? "is-sold-out" : ""}">
+            ${
+              m.photo
+                ? `<img class="menu-row-photo" src="${esc(m.photo)}" alt="" data-action="open-menu-lightbox" data-img="${esc(
+                    m.photo
+                  )}">`
                 : ""
             }
-            <span class="menu-name">${esc(m.name)}</span>
+            <div class="menu-row-info">
+              <div class="menu-name">${esc(m.name)}${
+                  m.soldOut ? ` <span class="menu-soldout-tag">Sold Out</span>` : ""
+                }</div>
+              ${m.desc ? `<div class="menu-desc">${esc(m.desc)}</div>` : ""}
+            </div>
             ${
               m.price
                 ? `<span class="menu-price">${esc(m.price)}</span>`
                 : ""
             }
           </div>`
-          )
-          .join("")}
-      </div>`
+              )
+              .join("");
+
+      let itemsBodyHtml = "";
+      if (filteredItems.length) {
+        if (activeCat === "All" && categories.length > 0) {
+          const groups = new Map();
+          for (const item of filteredItems) {
+            const key = (item.category || "Menu").trim() || "Menu";
+            if (!groups.has(key)) groups.set(key, []);
+            groups.get(key).push(item);
+          }
+          itemsBodyHtml = Array.from(groups.entries())
+            .map(
+              ([catName, groupItems]) => `
+              <div class="menu-cat-group">
+                <div class="menu-cat-heading">${esc(catName)}</div>
+                ${renderMenuRows(groupItems)}
+              </div>`
+            )
+            .join("");
+        } else {
+          itemsBodyHtml = renderMenuRows(filteredItems);
+        }
+      } else if (isMenuOnly && !rawMenuPages.length) {
+        itemsBodyHtml = `<div class="sub" style="margin:6px 0;text-align:center;">No menu items yet — add dishes or upload menu photos in your dashboard.</div>`;
+      }
+
+      const pagesGalleryHtml = rawMenuPages.length
+        ? `<div class="menu-pages-gallery">
+            <div class="menu-cat-heading">${
+              rawMenuItems.length ? "Full Menu Pages" : "Tap any page to zoom"
+            }</div>
+            ${rawMenuPages
+              .map(
+                (url, idx) => `
+              <button type="button" class="menu-page-card" data-action="open-menu-lightbox" data-img="${esc(
+                url
+              )}" aria-label="View menu page ${idx + 1}">
+                <img src="${esc(url)}" alt="Menu page ${idx + 1}" loading="lazy">
+                <span class="menu-page-zoom-pill">Tap to zoom</span>
+              </button>`
+              )
+              .join("")}
+          </div>`
         : "";
+
+      menuBlock = `
+      <div class="card-menu ${isMenuOnly ? "card-menu-only" : ""}" style="--accent:${accent}">
+        ${
+          !isMenuOnly
+            ? `<div class="card-menu-title">${esc(
+                menuLabels(a.businessCategory).section
+              )}</div>`
+            : ""
+        }
+        ${catPillsHtml}
+        ${itemsBodyHtml}
+        ${pagesGalleryHtml}
+      </div>`;
+    }
 
     const bgStyle = a.cardBg
       ? (() => {
@@ -1515,12 +1882,14 @@
         </div>`
       : "";
 
+    const hideAvatarBlock = Boolean(a.hideAvatar) && (isMenuOnly || isBiz);
+
     return `
       <div class="card-shell theme-${esc(cardStyle)} tap-${esc(
         tapEffect
       )} avatar-${esc(avatarShape)}${
         opts.animateSplash ? " is-tap-entering" : ""
-      }" style='--accent:${accent};--card-font:${fontStackOf(a)};${bgStyle}'>
+      }${isMenuOnly ? " is-ue-menu" : ""}${hideAvatarBlock ? " no-avatar" : ""}" style='--accent:${accent};--card-font:${fontStackOf(a)};${bgStyle}'>
         ${splashOverlay}
         <div class="card-ambient-glow" style="--accent:${accent}"></div>
         <div class="card-banner" style="${
@@ -1538,26 +1907,30 @@
           <div class="card-banner-sheen"></div>
           ${topTools}
         </div>
-        <div class="card-avatar-wrap" style="--accent:${accent}">
-          <span class="avatar-ripple r1"></span>
-          <span class="avatar-ripple r2"></span>
-          <div class="card-avatar" style="--accent:${accent}">${avatar}</div>
-        </div>
-        <div class="card-body">
+        ${
+          hideAvatarBlock
+            ? ""
+            : `<div class="card-avatar-wrap" style="--accent:${accent}">
+                <span class="avatar-ripple r1"></span>
+                <span class="avatar-ripple r2"></span>
+                <div class="card-avatar" style="--accent:${accent}">${avatar}</div>
+              </div>`
+        }
+        <div class="card-body ${isMenuOnly ? "card-body-menu-only" : ""}">
           ${statusHtml}
           <h1 class="card-title-row"><span>${esc(
-            a.displayName || "Your Name"
+            a.displayName || (isMenuOnly ? "Your Restaurant" : "Your Name")
           )}</span>${verifiedHtml}</h1>
           ${a.title ? `<div class="role">${esc(a.title)}</div>` : ""}
-          ${quickDockHtml}
-          ${reviewCta}
+          ${isMenuOnly ? "" : quickDockHtml}
+          ${isMenuOnly ? "" : reviewCta}
           ${a.bio ? `<div class="bio">${esc(a.bio)}</div>` : ""}
-          ${spotlightHtml}
-          ${directionsBtn}
+          ${isMenuOnly ? "" : spotlightHtml}
+          ${isMenuOnly ? "" : directionsBtn}
           ${menuBlock}
-          <div class="card-links">${linksHtml}</div>
+          ${isMenuOnly ? "" : `<div class="card-links">${linksHtml}</div>`}
           ${
-            opts.showVcard !== false
+            !isMenuOnly && opts.showVcard !== false
               ? `<button type="button" class="card-vcard ${btnStyle}" data-action="${
                   opts.isDemo ? "dl-vcard-demo" : "dl-vcard"
                 }" data-track-kind="action" data-track-key="vcard">${
@@ -1566,13 +1939,13 @@
               : ""
           }
           ${
-            !isBiz && opts.showVcard !== false
+            !isMenuOnly && !isBiz && opts.showVcard !== false
               ? `<button type="button" class="card-exchange-btn ${btnStyle}" data-action="open-lead-modal">Share your contact back</button>`
               : ""
           }
-          ${hoursBlock}
+          ${isMenuOnly ? "" : hoursBlock}
         </div>
-        <div class="card-foot">Digital identity by <a href="${esc(
+        <div class="card-foot">${isMenuOnly ? "Digital menu by" : "Digital identity by"} <a href="${esc(
           location.pathname
         )}" data-action="go-home">Lunex NFC</a></div>
       </div>`;
@@ -1582,6 +1955,26 @@
   function closeWifiModal() {
     const el = $("#lunex-wifi-modal");
     if (el) el.remove();
+  }
+
+  function closeMenuPhotoLightbox() {
+    const el = $("#lunex-menu-lightbox");
+    if (el) el.remove();
+  }
+
+  /** @param {string} imgUrl */
+  function openMenuPhotoLightbox(imgUrl) {
+    if (!imgUrl) return;
+    closeMenuPhotoLightbox();
+    const overlay = document.createElement("div");
+    overlay.id = "lunex-menu-lightbox";
+    overlay.className = "modal-overlay menu-lightbox-overlay";
+    overlay.innerHTML = `
+      <div class="menu-lightbox-wrap">
+        <button type="button" class="modal-close-btn menu-lightbox-close" data-action="close-menu-lightbox" aria-label="Close">✕</button>
+        <img src="${esc(imgUrl)}" alt="Menu full view" class="menu-lightbox-img">
+      </div>`;
+    document.body.appendChild(overlay);
   }
 
   /**
@@ -1754,8 +2147,9 @@
           <div class="field">
             <label>What are you creating?</label>
             <div class="auth-tabs" style="margin-bottom:0;">
-              <div class="auth-tab ${s.signupType === "personal" ? "active" : ""}" data-action="set-signup-type" data-type="personal">Personal profile</div>
-              <div class="auth-tab ${s.signupType === "business" ? "active" : ""}" data-action="set-signup-type" data-type="business">Business page</div>
+              <div class="auth-tab ${s.signupType === "personal" ? "active" : ""}" data-action="set-signup-type" data-type="personal">Personal</div>
+              <div class="auth-tab ${s.signupType === "business" ? "active" : ""}" data-action="set-signup-type" data-type="business">Business</div>
+              <div class="auth-tab ${s.signupType === "menu" ? "active" : ""}" data-action="set-signup-type" data-type="menu">Digital Menu</div>
             </div>
           </div>`
               : ""
@@ -1825,7 +2219,11 @@
       <div class="dash-hero-strip">
         <div class="dash-hero-id">
           <div class="dash-hero-badge">${
-            a.accountType === "business" ? "BUSINESS NFC" : "PERSONAL NFC"
+            a.accountType === "menu"
+              ? "DIGITAL MENU"
+              : a.accountType === "business"
+                ? "BUSINESS NFC"
+                : "PERSONAL NFC"
           }</div>
           <div class="dash-hero-user">@${esc(a.username)}</div>
         </div>
@@ -1854,14 +2252,229 @@
       </div>`;
 
     let main = "";
+    const isMenuOnly = a.accountType === "menu";
+    const isBiz = a.accountType === "business";
     if (tab === "profile") {
-      const isBiz = a.accountType === "business";
-      const statusPresets = isBiz
-        ? ["Open now", "Walk-ins welcome", "Tap for menu", "Book a table"]
-        : ["Available for work", "Open to collaborate", "In a meeting", "Let's connect"];
+      const statusPresets = isMenuOnly
+        ? ["Kitchen Open · Table Menu", "Breakfast Menu", "Lunch & Dinner", "24/7 Room Service"]
+        : isBiz
+          ? ["Open now", "Walk-ins welcome", "Tap for menu", "Book a table"]
+          : ["Available for work", "Open to collaborate", "In a meeting", "Let's connect"];
+      const showMenuEditor = isMenuOnly || (isBiz && a.businessCategory);
+      const menuSectionTitle = isMenuOnly
+        ? "DIGITAL MENU ITEMS"
+        : menuLabels(a.businessCategory).section.toUpperCase();
+      const menuItemLabel = isMenuOnly ? "Dish / Item" : menuLabels(a.businessCategory).item;
+      const menuPriceLabel = isMenuOnly ? "Price" : menuLabels(a.businessCategory).price;
+      const menuPh = isMenuOnly ? "Signature Oat Cortado" : menuLabels(a.businessCategory).ph;
+      const menuPricePh = isMenuOnly ? "LKR 1,450" : menuLabels(a.businessCategory).phPrice;
+      const isFoodBiz =
+        isMenuOnly || ["restaurant", "cafe", "bar_club"].includes(a.businessCategory);
+      const isCarWash = !isMenuOnly && a.businessCategory === "carwash";
+      const bizCatLabel =
+        (BUSINESS_CATEGORIES.find((c) => c[0] === a.businessCategory) || [])[1] || "Business";
+      const sampleButtonsHtml = isMenuOnly
+        ? `<button type="button" class="preset-chip" data-action="load-menu-template" data-tpl="cafe">+ Café Sample</button>
+           <button type="button" class="preset-chip" data-action="load-menu-template" data-tpl="restaurant">+ Restaurant Sample</button>
+           <button type="button" class="preset-chip" data-action="load-menu-template" data-tpl="hotel">+ Hotel Sample</button>`
+        : `<button type="button" class="preset-chip" data-action="load-menu-template" data-tpl="${esc(
+            a.businessCategory || "other"
+          )}">+ Load ${esc(bizCatLabel)} Sample</button>`;
+      const photoFieldLabel = isFoodBiz
+        ? `Dish Photo <span style="font-weight:400;color:var(--text-dim);">— recommended for Uber Eats–style cards</span>`
+        : `${esc(menuItemLabel)} Photo <span style="font-weight:400;color:var(--text-dim);">— optional photo shown with this item</span>`;
+      const photoEmptyIcon = isFoodBiz ? "🍽" : isCarWash ? "🚗" : "📷";
+      const photoBtnLabel = state.newMenuPhotoUrl
+        ? isFoodBiz
+          ? "Change dish photo"
+          : "Change photo"
+        : isFoodBiz
+          ? "+ Upload dish photo"
+          : "+ Upload photo";
+      const catPlaceholder = isFoodBiz
+        ? "e.g. Specialty Coffee, Mains"
+        : isCarWash
+          ? "e.g. Exterior Wash, Ceramic Coating"
+          : a.businessCategory === "salon_spa"
+            ? "e.g. Hair Care, Facial, Nails, Spa"
+            : a.businessCategory === "gym"
+              ? "e.g. Monthly Plans, Personal Training"
+              : a.businessCategory === "retail"
+                ? "e.g. New Arrivals, Accessories"
+                : a.businessCategory === "billiards"
+                  ? "e.g. Table Rates, Packages"
+                  : a.businessCategory === "hotel"
+                    ? "e.g. Rooms, Transfers, Dining"
+                    : "e.g. Category / Group";
+      const descPlaceholder = isFoodBiz
+        ? "e.g. Served with garlic herb butter"
+        : isCarWash
+          ? "e.g. Snow foam wash, tire dressing & interior vacuum"
+          : a.businessCategory === "salon_spa"
+            ? "e.g. Wash, cut, blow dry & styling"
+            : a.businessCategory === "gym"
+              ? "e.g. Unlimited gym floor & cardio access"
+              : "e.g. What's included in this service or item";
+      const bulkTitle = isFoodBiz
+        ? "BULK PASTE MENU (ADD MANY ITEMS AT ONCE)"
+        : "BULK PASTE PRICE LIST (ADD MANY ITEMS AT ONCE)";
+      const bulkPlaceholder = isCarWash
+        ? "# Exterior Wash&#10;Body Wash &amp; Vacuum - LKR 2,000 | Foam wash + interior vacuum&#10;Wax &amp; Polish - LKR 6,500&#10;# Detailing&#10;Full Interior Detailing - LKR 12,000"
+        : a.businessCategory === "salon_spa"
+          ? "# Hair Care&#10;Haircut &amp; Blow Dry - LKR 3,500 | Wash, cut &amp; styling&#10;# Spa&#10;60-Min Aromatherapy - LKR 8,500"
+          : a.businessCategory === "gym"
+            ? "# Memberships&#10;Monthly Full Access - LKR 6,500&#10;Personal Training (12 Sessions) - LKR 28,000"
+            : isFoodBiz
+              ? "# Coffee&#10;Cappuccino - LKR 1,200 | Double shot with oat milk&#10;Iced Latte - LKR 1,450&#10;# Desserts&#10;Almond Croissant - LKR 1,100"
+              : "# Services&#10;Standard Package - LKR 2,500 | Short description&#10;Premium Package - LKR 5,000";
+      const pagesTitle = isFoodBiz
+        ? "PRINTED MENU PHOTOS (MULTI-PAGE GALLERY)"
+        : "PRINTED PRICE LIST / BROCHURE PHOTOS";
+      const pagesSub = isFoodBiz
+        ? "Already have a designed menu? Upload 1 or more full-page photos — guests can tap any page to zoom."
+        : "Already have a designed rate card or brochure? Upload 1 or more photos — customers can tap to zoom.";
+      const pagesBtnLabel = isFoodBiz ? "+ Upload Menu Photos" : "+ Upload Rate Card Photos";
+
+      const menuBuilderHtml = showMenuEditor
+        ? `
+          </div>
+          <div class="panel">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+              <label style="font-size:12.5px;color:var(--text-dim);font-family:var(--font-mono);letter-spacing:.02em;margin:0;">${menuSectionTitle}</label>
+              <div class="preset-chips" style="margin:0;">
+                ${sampleButtonsHtml}
+              </div>
+            </div>
+            ${
+              (a.menuItems || [])
+                .map(
+                  /** @param {any} m @param {number} i */
+                  (m, i) => `
+              <div class="link-item menu-editor-row ${m.soldOut ? "is-sold-out-row" : ""}">
+                <div class="menu-thumb" data-action="menu-photo-trigger" data-i="${i}" title="Add/change photo">
+                  ${m.photo ? `<img src="${esc(m.photo)}" alt="">` : `<span>+</span>`}
+                  <input type="file" accept="image/*" data-action="menu-photo-file" data-i="${i}" style="display:none;">
+                </div>
+                <div class="link-meta menu-edit-stack">
+                  <div class="menu-edit-fields">
+                    <input class="menu-edit-input menu-edit-cat" data-menufield="category" data-i="${i}" value="${esc(
+                      m.category || ""
+                    )}" placeholder="${catPlaceholder}">
+                    <input class="menu-edit-input menu-edit-name" data-menufield="name" data-i="${i}" value="${esc(
+                      m.name
+                    )}" placeholder="${menuPh}">
+                    <input class="menu-edit-input menu-edit-price" data-menufield="price" data-i="${i}" value="${esc(
+                      m.price || ""
+                    )}" placeholder="${menuPricePh}">
+                  </div>
+                  <input class="menu-edit-input menu-edit-desc" data-menufield="desc" data-i="${i}" value="${esc(
+                    m.desc || ""
+                  )}" placeholder="Short description (optional)">
+                </div>
+                <div class="link-actions">
+                  <button type="button" class="iconbtn ${m.soldOut ? "is-soldout-toggle" : ""}" data-action="toggle-menu-soldout" data-i="${i}" title="${
+                    m.soldOut ? "Mark available" : "Mark Sold Out"
+                  }">${m.soldOut ? "Out" : "In"}</button>
+                  <button type="button" class="iconbtn" data-action="move-menu-item" data-i="${i}" data-dir="-1" title="Move up">▲</button>
+                  <button type="button" class="iconbtn" data-action="move-menu-item" data-i="${i}" data-dir="1" title="Move down">▼</button>
+                  <button type="button" class="iconbtn" data-action="del-menu-item" data-i="${i}" title="Remove">✕</button>
+                </div>
+              </div>`
+                )
+                .join("") ||
+              `<p class="sub" style="margin:0 0 14px;">No items yet — add one below, bulk paste your list, or load a sample.</p>`
+            }
+            <form data-form="add-menu-item" style="margin-top:${
+              (a.menuItems || []).length ? "14px" : "0"
+            };">
+              <div class="field">
+                <label>${photoFieldLabel}</label>
+                <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                  <div class="new-dish-photo-preview">
+                    ${
+                      state.newMenuPhotoUrl
+                        ? `<img src="${esc(state.newMenuPhotoUrl)}" alt="">`
+                        : `<span>${photoEmptyIcon}</span>`
+                    }
+                  </div>
+                  <label class="btn btn-ghost btn-sm" style="cursor:pointer;">
+                    ${photoBtnLabel}
+                    <input type="file" accept="image/*" data-action="new-menu-photo-file" style="display:none;">
+                  </label>
+                  ${
+                    state.newMenuPhotoUrl
+                      ? `<button type="button" class="btn btn-ghost btn-sm" data-action="clear-new-menu-photo">Remove</button>`
+                      : ""
+                  }
+                  <span id="new-dish-photo-status" style="font-size:12px;color:var(--text-dim);"></span>
+                </div>
+              </div>
+              <div class="row2">
+                <div class="field"><label>Category</label><input name="category" placeholder="${catPlaceholder}"></div>
+                <div class="field"><label>${menuItemLabel}</label><input name="name" placeholder="${menuPh}" required></div>
+              </div>
+              <div class="row2">
+                <div class="field"><label>${menuPriceLabel}</label><input name="price" placeholder="${menuPricePh}"></div>
+                <div class="field"><label>Short description (optional)</label><input name="desc" placeholder="${descPlaceholder}"></div>
+              </div>
+              <button class="btn btn-primary" type="submit">Add ${menuItemLabel.toLowerCase()}</button>
+            </form>
+          </div>
+          <div class="panel">
+            <label class="panel-section-label">${bulkTitle}</label>
+            <p class="sub" style="margin-bottom:10px;">Paste one item per line — use <code># Category</code> for headings, and <code>Name - Price | Description</code>.</p>
+            <form data-form="bulk-add-menu">
+              <div class="field">
+                <textarea name="bulkText" rows="5" placeholder="${bulkPlaceholder}" required></textarea>
+              </div>
+              <button class="btn btn-primary" type="submit">Import All Items</button>
+            </form>
+          </div>
+          <div class="panel">
+            <label class="panel-section-label">${pagesTitle}</label>
+            <p class="sub" style="margin-bottom:12px;">${pagesSub}</p>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:${
+              (a.menuPages || []).length ? "14px" : "0"
+            };">
+              <label class="btn btn-ghost btn-sm" style="cursor:pointer;">
+                ${pagesBtnLabel}
+                <input type="file" accept="image/*" multiple data-action="menu-pages-file" style="display:none;">
+              </label>
+              <span id="menu-pages-status" style="font-size:12.5px;color:var(--text-dim);"></span>
+            </div>
+            ${
+              (a.menuPages || []).length
+                ? `<div class="menu-pages-editor-grid">
+                    ${(a.menuPages || [])
+                      .map(
+                        (url, idx) => `
+                      <div class="menu-page-thumb">
+                        <img src="${esc(url)}" alt="Menu page ${idx + 1}">
+                        <div class="menu-page-thumb-bar">
+                          <span>Page ${idx + 1}</span>
+                          <div>
+                            <button type="button" class="iconbtn" data-action="move-menu-page" data-i="${idx}" data-dir="-1" title="Move left">◀</button>
+                            <button type="button" class="iconbtn" data-action="move-menu-page" data-i="${idx}" data-dir="1" title="Move right">▶</button>
+                            <button type="button" class="iconbtn" data-action="del-menu-page" data-i="${idx}" title="Remove">✕</button>
+                          </div>
+                        </div>
+                      </div>`
+                      )
+                      .join("")}
+                  </div>`
+                : ""
+            }
+          </div>
+          <div class="panel">`
+        : "";
+
       main = `
-        <h2>Profile</h2>
-        <p class="sub">This is what shows at the top of your NFC card.</p>
+        <h2>${isMenuOnly ? "Digital Menu Builder" : "Profile"}</h2>
+        <p class="sub">${
+          isMenuOnly
+            ? "Pure menu-only NFC page for restaurants, cafés, and hotels — no phone numbers, reviews, or links."
+            : "This is what shows at the top of your NFC card."
+        }</p>
         ${
           isBiz
             ? `
@@ -1875,18 +2488,26 @@
             : ""
         }
         <div class="panel">
+          <div class="field">
+            <label>Page Mode</label>
+            <select data-field="accountType">
+              <option value="personal" ${a.accountType === "personal" ? "selected" : ""}>Personal Profile (Contact Card)</option>
+              <option value="business" ${a.accountType === "business" ? "selected" : ""}>Business Page (Reviews, Links &amp; Menu)</option>
+              <option value="menu" ${a.accountType === "menu" ? "selected" : ""}>Digital Menu Only (Restaurants, Cafés &amp; Hotels)</option>
+            </select>
+          </div>
           <div class="row2">
             <div class="field"><label>${
-              isBiz ? "Business name" : "Display name"
+              isMenuOnly ? "Restaurant / Café / Hotel Name" : isBiz ? "Business name" : "Display name"
             }</label><input data-field="displayName" value="${esc(
               a.displayName
-            )}" placeholder="${isBiz ? "Studio Co." : "Alex Rivera"}"></div>
+            )}" placeholder="${isMenuOnly ? "Saffron & Steam" : isBiz ? "Studio Co." : "Alex Rivera"}"></div>
             <div class="field"><label>${
-              isBiz ? "Category / Tagline" : "Title / Business"
+              isMenuOnly ? "Cuisine / Subtitle" : isBiz ? "Category / Tagline" : "Title / Business"
             }</label><input data-field="title" value="${esc(
               a.title
             )}" placeholder="${
-              isBiz ? "Coffee shop · Since 2019" : "Founder, Studio Co."
+              isMenuOnly ? "Specialty Café & All-Day Kitchen" : isBiz ? "Coffee shop · Since 2019" : "Founder, Studio Co."
             }"></div>
           </div>
           ${
@@ -1906,93 +2527,57 @@
           </div>`
               : ""
           }
-          ${
-            isBiz && a.businessCategory
-              ? `
-          </div>
-          <div class="panel">
-            <label style="display:block;font-size:12.5px;color:var(--text-dim);margin-bottom:10px;font-family:var(--font-mono);letter-spacing:.02em;">${menuLabels(
-              a.businessCategory
-            ).section.toUpperCase()}</label>
-            ${
-              (a.menuItems || [])
-                .map(
-                  /** @param {any} m @param {number} i */
-                  (m, i) => `
-              <div class="link-item">
-                <div class="menu-thumb" data-action="menu-photo-trigger" data-i="${i}" title="Add/change photo">
-                  ${m.photo ? `<img src="${esc(m.photo)}" alt="">` : `<span>+</span>`}
-                  <input type="file" accept="image/*" data-action="menu-photo-file" data-i="${i}" style="display:none;">
-                </div>
-                <div class="link-meta menu-edit-fields">
-                  <input class="menu-edit-input menu-edit-name" data-menufield="name" data-i="${i}" value="${esc(
-                    m.name
-                  )}" placeholder="${menuLabels(a.businessCategory).ph}">
-                  <input class="menu-edit-input menu-edit-price" data-menufield="price" data-i="${i}" value="${esc(
-                    m.price || ""
-                  )}" placeholder="${menuLabels(a.businessCategory).phPrice}">
-                </div>
-                <div class="link-actions">
-                  <button type="button" class="iconbtn" data-action="move-menu-item" data-i="${i}" data-dir="-1" title="Move up">▲</button>
-                  <button type="button" class="iconbtn" data-action="move-menu-item" data-i="${i}" data-dir="1" title="Move down">▼</button>
-                  <button type="button" class="iconbtn" data-action="del-menu-item" data-i="${i}" title="Remove">✕</button>
-                </div>
-              </div>`
-                )
-                .join("") ||
-              `<p class="sub" style="margin:0 0 14px;">No items yet — add your first one below.</p>`
-            }
-            <form data-form="add-menu-item" style="margin-top:${
-              (a.menuItems || []).length ? "14px" : "0"
-            };">
-              <div class="row2">
-                <div class="field"><label>${
-                  menuLabels(a.businessCategory).item
-                }</label><input name="name" placeholder="${
-                  menuLabels(a.businessCategory).ph
-                }" required></div>
-                <div class="field"><label>${
-                  menuLabels(a.businessCategory).price
-                }</label><input name="price" placeholder="${
-                  menuLabels(a.businessCategory).phPrice
-                }"></div>
-              </div>
-              <button class="btn btn-primary" type="submit">Add ${menuLabels(
-                a.businessCategory
-              ).item.toLowerCase()}</button>
-            </form>
-          </div>
-          <div class="panel">`
-              : ""
-          }
+          ${menuBuilderHtml}
           <div class="field"><label>${
-            isBiz ? "About" : "Bio"
+            isMenuOnly ? "Menu Welcome Note" : isBiz ? "About" : "Bio"
           }</label><textarea data-field="bio" placeholder="${
-            isBiz
-              ? "A line or two about the business"
-              : "One or two lines about you"
+            isMenuOnly
+              ? "e.g. Freshly prepared daily. Ask your server about allergies."
+              : isBiz
+                ? "A line or two about the business"
+                : "One or two lines about you"
           }">${esc(a.bio)}</textarea></div>
           <div class="field">
-            <label>${isBiz ? "Logo / Photo" : "Profile photo"}</label>
-            <div style="display:flex;align-items:center;gap:14px;">
-              <div id="avatar-preview-wrap" style="width:56px;height:56px;border-radius:50%;overflow:hidden;background:var(--surface-2);border:1px solid var(--hair);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--text-dim);flex:none;">
-                ${
-                  a.avatarUrl
-                    ? `<img src="${esc(
-                        a.avatarUrl
-                      )}" style="width:100%;height:100%;object-fit:cover;">`
-                    : initialsOf(a)
-                }
-              </div>
-              <label class="btn btn-ghost btn-sm" style="cursor:pointer;">
-                Upload photo
-                <input type="file" accept="image/*" data-action="avatar-file" style="display:none;">
-              </label>
-              <span id="avatar-upload-status" style="font-size:12.5px;color:var(--text-dim);"></span>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+              <label style="margin:0;">${isMenuOnly || isBiz ? "Logo / Profile Picture" : "Profile photo"}</label>
+              ${
+                isMenuOnly || isBiz
+                  ? `<button type="button" class="btn btn-ghost btn-sm ${
+                      a.hideAvatar ? "is-avatar-hidden-btn" : ""
+                    }" data-action="toggle-hide-avatar">${
+                      a.hideAvatar ? "+ Show profile picture section" : "Remove profile picture section"
+                    }</button>`
+                  : ""
+              }
             </div>
+            ${
+              (isMenuOnly || isBiz) && a.hideAvatar
+                ? `<div class="sub" style="margin:0;">Profile picture section is hidden on your live page for a clean full-banner layout.</div>`
+                : `<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                    <div id="avatar-preview-wrap" style="width:56px;height:56px;border-radius:50%;overflow:hidden;background:var(--surface-2);border:1px solid var(--hair);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--text-dim);flex:none;">
+                      ${
+                        a.avatarUrl
+                          ? `<img src="${esc(
+                              a.avatarUrl
+                            )}" style="width:100%;height:100%;object-fit:cover;">`
+                          : initialsOf(a)
+                      }
+                    </div>
+                    <label class="btn btn-ghost btn-sm" style="cursor:pointer;">
+                      Upload photo
+                      <input type="file" accept="image/*" data-action="avatar-file" style="display:none;">
+                    </label>
+                    ${
+                      a.avatarUrl
+                        ? `<button type="button" class="btn btn-ghost btn-sm" data-action="clear-avatar">Clear photo</button>`
+                        : ""
+                    }
+                    <span id="avatar-upload-status" style="font-size:12.5px;color:var(--text-dim);"></span>
+                  </div>`
+            }
           </div>
           <div class="field">
-            <label>Cover photo <span style="font-weight:400;color:var(--text-dim);">— shows in your card banner</span></label>
+            <label>Cover photo <span style="font-weight:400;color:var(--text-dim);">— shows in your ${isMenuOnly ? "menu" : "card"} banner</span></label>
             <div id="cover-preview-wrap" style="width:100%;aspect-ratio:16/7;border-radius:12px;overflow:hidden;background:var(--surface-2);border:1px solid var(--hair);margin-bottom:10px;display:flex;align-items:center;justify-content:center;color:var(--text-dim);font-size:13px;">
               ${
                 a.coverPhotoUrl
@@ -2008,6 +2593,9 @@
             </label>
             <span id="cover-upload-status" style="font-size:12.5px;color:var(--text-dim);margin-left:8px;"></span>
           </div>
+          ${
+            !isMenuOnly
+              ? `
           <div class="row2">
             <div class="field"><label>Phone</label><input data-field="phone" value="${esc(
               a.phone
@@ -2018,7 +2606,9 @@
           </div>
           <div class="field"><label>Website</label><input data-field="website" value="${esc(
             a.website
-          )}" placeholder="yourbusiness.com"></div>
+          )}" placeholder="yourbusiness.com"></div>`
+              : ""
+          }
           ${
             isBiz
               ? `
@@ -2035,10 +2625,10 @@
         <div class="panel">
           <label class="panel-section-label">LIVE STATUS BADGE &amp; VERIFIED SEAL</label>
           <div class="field">
-            <label>Pulsing status pill on top of your card</label>
+            <label>Pulsing status pill on top of your ${isMenuOnly ? "menu" : "card"}</label>
             <input data-field="statusText" value="${esc(
               a.statusText || ""
-            )}" placeholder="e.g. Available for projects · Open now">
+            )}" placeholder="e.g. Kitchen Open · Table Menu">
             <div class="preset-chips">
               ${statusPresets
                 .map(
@@ -2064,6 +2654,9 @@
             <span>Show verified checkmark badge next to your name</span>
           </label>
         </div>
+        ${
+          !isMenuOnly
+            ? `
         <div class="panel">
           <label class="panel-section-label">SPOTLIGHT CALL-TO-ACTION</label>
           <p class="sub" style="margin-bottom:14px;">Pin one highlighted action button above your links (booking, calendar, catalog, or reservation).</p>
@@ -2075,7 +2668,9 @@
               a.ctaUrl || ""
             )}" placeholder="https://cal.com/you or WhatsApp link"></div>
           </div>
-        </div>`;
+        </div>`
+            : ""
+        }`;
     } else if (tab === "links") {
       const items =
         (a.links || [])
@@ -2527,8 +3122,8 @@
             <div class="side-user-handle">@${esc(a.username)}</div>
           </div>
         </div>
-        ${nav("profile", "Profile", iconWrap("profile"))}
-        ${nav("links", "Links", iconWrap("links"))}
+        ${nav("profile", isMenuOnly ? "Menu Builder" : "Profile", iconWrap("profile"))}
+        ${isMenuOnly ? "" : nav("links", "Links", iconWrap("links"))}
         ${nav("design", "Theme Studio", iconWrap("design"))}
         ${nav("analytics", "Analytics", iconWrap("analytics"))}
         ${nav("share", "Share", iconWrap("share"))}
@@ -2904,18 +3499,53 @@
 
   /** @param {HTMLFormElement} form */
   async function handleAddMenuItem(form) {
+    const catEl = /** @type {HTMLInputElement | null} */ (
+      form.elements.namedItem("category")
+    );
+    const descEl = /** @type {HTMLInputElement | null} */ (
+      form.elements.namedItem("desc")
+    );
     const name = /** @type {HTMLInputElement} */ (
       form.elements.namedItem("name")
     ).value.trim();
     const price = /** @type {HTMLInputElement} */ (
       form.elements.namedItem("price")
     ).value.trim();
+    const category = catEl ? catEl.value.trim() : "";
+    const desc = descEl ? descEl.value.trim() : "";
     if (!name) return;
     state.account.menuItems = state.account.menuItems || [];
-    state.account.menuItems.push({ id: uid(), name, price });
+    state.account.menuItems.push({
+      id: uid(),
+      category,
+      name,
+      price,
+      desc,
+      photo: state.newMenuPhotoUrl || "",
+    });
+    state.newMenuPhotoUrl = "";
     form.reset();
     renderPortal();
     await persist();
+  }
+
+  /** @param {HTMLFormElement} form */
+  async function handleBulkAddMenu(form) {
+    const textEl = /** @type {HTMLTextAreaElement | null} */ (
+      form.elements.namedItem("bulkText")
+    );
+    if (!textEl) return;
+    const parsed = parseBulkMenuText(textEl.value);
+    if (!parsed.length) {
+      toast("No menu items detected — use one item per line.");
+      return;
+    }
+    state.account.menuItems = state.account.menuItems || [];
+    state.account.menuItems.push(...parsed);
+    form.reset();
+    renderPortal();
+    await persist();
+    toast(`Imported ${parsed.length} menu item${parsed.length === 1 ? "" : "s"}.`);
   }
 
   async function persist() {
@@ -3204,6 +3834,7 @@
   $$("[data-demo]").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.demoKey = btn.getAttribute("data-demo") || "personal";
+      state.activeMenuCategory = "All";
       $$("[data-demo]").forEach((b) =>
         b.classList.toggle("is-active", b === btn)
       );
@@ -3418,6 +4049,7 @@
       if (orderModal && !orderModal.hidden) closeOrderModal();
       closeWifiModal();
       closeLeadModal();
+      closeMenuPhotoLightbox();
       if (state.mobilePreviewOpen) {
         state.mobilePreviewOpen = false;
         renderPortal();
@@ -3495,6 +4127,10 @@
     }
     if (target.id === "lunex-lead-modal") {
       closeLeadModal();
+      return;
+    }
+    if (target.id === "lunex-menu-lightbox") {
+      closeMenuPhotoLightbox();
       return;
     }
 
@@ -3691,6 +4327,95 @@
       return;
     }
     if (action === "close-lead-modal") return closeLeadModal();
+    if (action === "toggle-hide-avatar") {
+      state.account.hideAvatar = !state.account.hideAvatar;
+      renderPortal();
+      await persist();
+      toast(
+        state.account.hideAvatar
+          ? "Profile picture section removed from page."
+          : "Profile picture section restored."
+      );
+      return;
+    }
+    if (action === "clear-avatar") {
+      state.account.avatarUrl = "";
+      renderPortal();
+      await persist();
+      toast("Profile photo cleared.");
+      return;
+    }
+    if (action === "clear-new-menu-photo") {
+      state.newMenuPhotoUrl = "";
+      renderPortal();
+      return;
+    }
+    if (action === "open-menu-lightbox") {
+      const imgUrl = el.getAttribute("data-img") || "";
+      openMenuPhotoLightbox(imgUrl);
+      return;
+    }
+    if (action === "close-menu-lightbox") return closeMenuPhotoLightbox();
+    if (action === "set-menu-cat") {
+      state.activeMenuCategory = el.getAttribute("data-cat") || "All";
+      if (state.route === "landing") {
+        renderDemoShowcase();
+      } else if (state.route === "dashboard") {
+        syncPreviewScreens();
+      } else if (state.route === "public") {
+        renderPortal();
+      }
+      return;
+    }
+    if (action === "load-menu-template") {
+      const tpl = el.getAttribute("data-tpl") || "other";
+      const rows = MENU_STARTER_TEMPLATES[tpl] || MENU_STARTER_TEMPLATES.other || [];
+      if (!rows.length) return;
+      state.account.menuItems = state.account.menuItems || [];
+      for (const r of rows) {
+        state.account.menuItems.push({
+          id: uid(),
+          category: r.category,
+          name: r.name,
+          desc: r.desc,
+          price: r.price,
+          isStarter: true,
+        });
+      }
+      renderPortal();
+      await persist();
+      toast(`Added ${rows.length} starter items.`);
+      return;
+    }
+    if (action === "toggle-menu-soldout") {
+      const idx = parseInt(el.getAttribute("data-i") || "0", 10);
+      if (state.account.menuItems && state.account.menuItems[idx]) {
+        state.account.menuItems[idx].soldOut = !state.account.menuItems[idx].soldOut;
+        renderPortal();
+        await persist();
+      }
+      return;
+    }
+    if (action === "del-menu-page") {
+      const idx = parseInt(el.getAttribute("data-i") || "0", 10);
+      if (Array.isArray(state.account.menuPages)) {
+        state.account.menuPages.splice(idx, 1);
+        renderPortal();
+        await persist();
+      }
+      return;
+    }
+    if (action === "move-menu-page") {
+      const i = parseInt(el.getAttribute("data-i") || "0", 10);
+      const dir = parseInt(el.getAttribute("data-dir") || "0", 10);
+      const arr = state.account.menuPages || [];
+      const j = i + dir;
+      if (j < 0 || j >= arr.length) return;
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+      renderPortal();
+      await persist();
+      return;
+    }
     if (action === "del-lead") {
       const idx = parseInt(el.getAttribute("data-i") || "0", 10);
       if (Array.isArray(state.account.leads)) {
@@ -3848,6 +4573,9 @@
     } else if (form.dataset.form === "add-menu-item") {
       e.preventDefault();
       await handleAddMenuItem(form);
+    } else if (form.dataset.form === "bulk-add-menu") {
+      e.preventDefault();
+      await handleBulkAddMenu(form);
     } else if (form.dataset.form === "change-password") {
       e.preventDefault();
       await handleChangePassword(form);
@@ -3998,6 +4726,57 @@
       target.value = "";
       return;
     }
+    if (target.dataset.action === "new-menu-photo-file") {
+      const file = target.files && target.files[0];
+      if (file) {
+        openCropper(
+          file,
+          (url) => {
+            state.newMenuPhotoUrl = url;
+          },
+          "menu",
+          "#new-dish-photo-status",
+          1,
+          "rect"
+        );
+      }
+      target.value = "";
+      return;
+    }
+    if (target.dataset.action === "menu-pages-file") {
+      const files = Array.from(target.files || []);
+      if (files.length) {
+        const status = $("#menu-pages-status");
+        if (status) status.textContent = `Uploading ${files.length} photo${files.length === 1 ? "" : "s"}…`;
+        state.account.menuPages = Array.isArray(state.account.menuPages)
+          ? state.account.menuPages
+          : [];
+        let uploaded = 0;
+        for (const file of files) {
+          if (file.size > 6 * 1024 * 1024) {
+            toast(`Skipped ${file.name} (over 6MB).`);
+            continue;
+          }
+          try {
+            const url = await uploadBlobToStorage(file, "menupage", "jpg");
+            state.account.menuPages.push(url);
+            uploaded++;
+          } catch (err) {
+            console.error(err);
+          }
+        }
+        if (uploaded > 0) {
+          renderPortal();
+          await persist();
+          toast(`Uploaded ${uploaded} menu page${uploaded === 1 ? "" : "s"}.`);
+        } else if (status) {
+          status.textContent = "";
+          toast("Couldn't upload menu photos.");
+        }
+      }
+      target.value = "";
+      return;
+    }
     if (target.dataset.action === "menu-photo-file") {
       const file = target.files && target.files[0];
       const i = parseInt(target.dataset.i || "0", 10);
@@ -4020,6 +4799,24 @@
     if (f) {
       if (target.tagName === "SELECT") {
         state.account[f] = target.value;
+        if (f === "businessCategory" && target.value) {
+          const existing = Array.isArray(state.account.menuItems)
+            ? state.account.menuItems
+            : [];
+          const onlyStarters =
+            existing.length === 0 || existing.every((m) => Boolean(m && m.isStarter));
+          const tplRows = MENU_STARTER_TEMPLATES[target.value];
+          if (onlyStarters && tplRows && tplRows.length) {
+            state.account.menuItems = tplRows.map((r) => ({
+              id: uid(),
+              category: r.category,
+              name: r.name,
+              desc: r.desc,
+              price: r.price,
+              isStarter: true,
+            }));
+          }
+        }
         await persist();
         return renderPortal();
       }
