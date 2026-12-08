@@ -39,7 +39,7 @@
       src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"
       defer
     ></script>
-    <link rel="stylesheet" href="styles.css?v=20261208c" />
+    <link rel="stylesheet" href="styles.css?v=20261208e" />
   </head>
   <body>
     <div class="bg" aria-hidden="true">
@@ -50,6 +50,7 @@
         />
       </video>
       <div class="bg-scrim"></div>
+      <div class="bg-dim"></div>
     </div>
 
     <div id="landing-root">
@@ -145,6 +146,7 @@
               <button type="button" class="cta" data-action="go-signup">
                 Create Your Page
               </button>
+              <a href="#try" class="btn-outline-light hero-try-link">Design yours first</a>
             </div>
           </main>
 
@@ -379,161 +381,199 @@
                 Order White Board
               </button>
             </article>
+          </div>
 
-            <article class="product-card is-soldout reveal-on-scroll" data-category="cards">
-              <div class="product-visual pv-pvc">
-                <span class="soldout-badge">Sold Out</span>
-                <div class="nfc-mini-card card-pvc">
-                  <span class="mini-chip"></span>
-                  <span class="mini-waves"><i class="fa-solid fa-wifi"></i></span>
-                  <div class="mini-label">LUNEX · PVC</div>
+          <div class="restock" id="restock">
+            <div class="restock-head">
+              <span class="restock-kicker"><span class="restock-dot" aria-hidden="true"></span>Restocking soon</span>
+              <p class="restock-desc">Our cards and team packs are being restocked. Tap <b>Notify me</b> and we'll message you on WhatsApp the day yours is back.</p>
+            </div>
+            <div class="restock-list" id="restock-list">
+              <article class="product-card is-soldout reveal-on-scroll" data-category="cards">
+                <div class="product-visual pv-pvc">
+                  <span class="soldout-badge">Sold Out</span>
+                  <div class="nfc-mini-card card-pvc">
+                    <span class="mini-chip"></span>
+                    <span class="mini-waves"><i class="fa-solid fa-wifi"></i></span>
+                    <div class="mini-label">LUNEX · PVC</div>
+                  </div>
                 </div>
-              </div>
-              <div class="product-meta">Individuals &amp; creators · NTAG215</div>
-              <h3 class="product-name">Matte Black PVC Card</h3>
-              <div class="product-price">
-                <span class="price-amount">LKR 5,700</span>
-                <span class="price-note">one-time · free profile</span>
-              </div>
-              <p class="product-copy">
-                Durable matte black PVC smart card with custom UV print, hybrid QR
-                code backup, and instant iOS and Android tap sharing.
-              </p>
-              <div class="product-specs">
-                <span>Custom name &amp; logo</span>
-                <span aria-hidden="true">·</span>
-                <span>Waterproof</span>
-                <span aria-hidden="true">·</span>
-                <span>QR fallback</span>
-              </div>
-              <button type="button" class="product-btn is-soldout-btn" disabled aria-disabled="true">
-                Sold Out
-              </button>
-            </article>
+                <div class="product-meta">Individuals &amp; creators · NTAG215</div>
+                <h3 class="product-name">Matte Black PVC Card</h3>
+                <div class="product-price">
+                  <span class="price-amount">LKR 5,700</span>
+                  <span class="price-note">one-time · free profile</span>
+                </div>
+                <p class="product-copy">
+                  Durable matte black PVC smart card with custom UV print, hybrid QR
+                  code backup, and instant iOS and Android tap sharing.
+                </p>
+                <div class="product-specs">
+                  <span>Custom name &amp; logo</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Waterproof</span>
+                  <span aria-hidden="true">·</span>
+                  <span>QR fallback</span>
+                </div>
+                <a
+                  class="product-btn restock-btn"
+                  href="https://wa.me/94729999245?text=Hi%20Lunex%20NFC%2C%20please%20let%20me%20know%20when%20the%20Matte%20Black%20PVC%20Card%20is%20back%20in%20stock."
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Notify me when the Matte Black PVC Card is back"
+                >
+                  <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Notify me
+                </a>
+              </article>
 
-            <article class="product-card is-soldout reveal-on-scroll" data-category="cards">
-              <div class="product-visual pv-wood">
-                <span class="soldout-badge">Sold Out</span>
-                <div class="nfc-mini-card card-wood">
-                  <span class="mini-chip"></span>
-                  <span class="mini-waves"><i class="fa-solid fa-wifi"></i></span>
-                  <div class="mini-label">LUNEX · WALNUT</div>
+              <article class="product-card is-soldout reveal-on-scroll" data-category="cards">
+                <div class="product-visual pv-wood">
+                  <span class="soldout-badge">Sold Out</span>
+                  <div class="nfc-mini-card card-wood">
+                    <span class="mini-chip"></span>
+                    <span class="mini-waves"><i class="fa-solid fa-wifi"></i></span>
+                    <div class="mini-label">LUNEX · WALNUT</div>
+                  </div>
                 </div>
-              </div>
-              <div class="product-meta">Studios &amp; eco brands · Laser etched</div>
-              <h3 class="product-name">Natural Walnut &amp; Bamboo Card</h3>
-              <div class="product-price">
-                <span class="price-amount">LKR 8,700</span>
-                <span class="price-note">one-time · laser engraved</span>
-              </div>
-              <p class="product-copy">
-                Sustainably sourced natural timber card with precision laser
-                engraving, high-sensitivity NFC inlay, and lifetime profile edits.
-              </p>
-              <div class="product-specs">
-                <span>Natural grain</span>
-                <span aria-hidden="true">·</span>
-                <span>Precision laser</span>
-                <span aria-hidden="true">·</span>
-                <span>QR fallback</span>
-              </div>
-              <button type="button" class="product-btn is-soldout-btn" disabled aria-disabled="true">
-                Sold Out
-              </button>
-            </article>
+                <div class="product-meta">Studios &amp; eco brands · Laser etched</div>
+                <h3 class="product-name">Natural Walnut &amp; Bamboo Card</h3>
+                <div class="product-price">
+                  <span class="price-amount">LKR 8,700</span>
+                  <span class="price-note">one-time · laser engraved</span>
+                </div>
+                <p class="product-copy">
+                  Sustainably sourced natural timber card with precision laser
+                  engraving, high-sensitivity NFC inlay, and lifetime profile edits.
+                </p>
+                <div class="product-specs">
+                  <span>Natural grain</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Precision laser</span>
+                  <span aria-hidden="true">·</span>
+                  <span>QR fallback</span>
+                </div>
+                <a
+                  class="product-btn restock-btn"
+                  href="https://wa.me/94729999245?text=Hi%20Lunex%20NFC%2C%20please%20let%20me%20know%20when%20the%20Natural%20Walnut%20%26%20Bamboo%20Card%20is%20back%20in%20stock."
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Notify me when the Natural Walnut &amp; Bamboo Card is back"
+                >
+                  <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Notify me
+                </a>
+              </article>
 
-            <article class="product-card is-soldout reveal-on-scroll" data-category="cards">
-              <div class="product-visual pv-metal">
-                <span class="soldout-badge">Sold Out</span>
-                <div class="nfc-mini-card card-metal">
-                  <span class="mini-chip"></span>
-                  <span class="mini-waves"><i class="fa-solid fa-wifi"></i></span>
-                  <div class="mini-label">LUNEX · TITANIUM</div>
+              <article class="product-card is-soldout reveal-on-scroll" data-category="cards">
+                <div class="product-visual pv-metal">
+                  <span class="soldout-badge">Sold Out</span>
+                  <div class="nfc-mini-card card-metal">
+                    <span class="mini-chip"></span>
+                    <span class="mini-waves"><i class="fa-solid fa-wifi"></i></span>
+                    <div class="mini-label">LUNEX · TITANIUM</div>
+                  </div>
                 </div>
-              </div>
-              <div class="product-meta">Signature edition · Founders &amp; executives</div>
-              <h3 class="product-name">Brushed Titanium Metal Card</h3>
-              <div class="product-price">
-                <span class="price-amount">LKR 14,700</span>
-                <span class="price-note">one-time · priority setup</span>
-              </div>
-              <p class="product-copy">
-                Heavyweight CNC-brushed metal card with dual-side laser engraving,
-                anti-interference NFC core, and lifetime profile updates.
-              </p>
-              <div class="product-specs">
-                <span>Titanium / Steel</span>
-                <span aria-hidden="true">·</span>
-                <span>Dual-side laser</span>
-                <span aria-hidden="true">·</span>
-                <span>Lifetime updates</span>
-              </div>
-              <button type="button" class="product-btn is-soldout-btn" disabled aria-disabled="true">
-                Sold Out
-              </button>
-            </article>
+                <div class="product-meta">Signature edition · Founders &amp; executives</div>
+                <h3 class="product-name">Brushed Titanium Metal Card</h3>
+                <div class="product-price">
+                  <span class="price-amount">LKR 14,700</span>
+                  <span class="price-note">one-time · priority setup</span>
+                </div>
+                <p class="product-copy">
+                  Heavyweight CNC-brushed metal card with dual-side laser engraving,
+                  anti-interference NFC core, and lifetime profile updates.
+                </p>
+                <div class="product-specs">
+                  <span>Titanium / Steel</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Dual-side laser</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Lifetime updates</span>
+                </div>
+                <a
+                  class="product-btn restock-btn"
+                  href="https://wa.me/94729999245?text=Hi%20Lunex%20NFC%2C%20please%20let%20me%20know%20when%20the%20Brushed%20Titanium%20Metal%20Card%20is%20back%20in%20stock."
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Notify me when the Brushed Titanium Metal Card is back"
+                >
+                  <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Notify me
+                </a>
+              </article>
 
-            <article class="product-card is-soldout reveal-on-scroll" data-category="packs">
-              <div class="product-visual pv-team">
-                <span class="soldout-badge">Sold Out</span>
-                <div class="nfc-mini-stack">
-                  <div class="stack-layer s1"></div>
-                  <div class="stack-layer s2"></div>
-                  <div class="stack-layer s3">5× TEAM CARDS</div>
+              <article class="product-card is-soldout reveal-on-scroll" data-category="packs">
+                <div class="product-visual pv-team">
+                  <span class="soldout-badge">Sold Out</span>
+                  <div class="nfc-mini-stack">
+                    <div class="stack-layer s1"></div>
+                    <div class="stack-layer s2"></div>
+                    <div class="stack-layer s3">5× TEAM CARDS</div>
+                  </div>
                 </div>
-              </div>
-              <div class="product-meta">Agencies &amp; sales teams · Save 15%</div>
-              <h3 class="product-name">Studio Team Pack (5 Cards)</h3>
-              <div class="product-price">
-                <span class="price-amount">LKR 25,500</span>
-                <span class="price-note">LKR 5,100 / card · 5 profiles</span>
-              </div>
-              <p class="product-copy">
-                Five custom-branded PVC or Walnut NFC cards with individual staff
-                dashboards, unified branding, and instant vCard downloads.
-              </p>
-              <div class="product-specs">
-                <span>5 custom cards</span>
-                <span aria-hidden="true">·</span>
-                <span>Individual logins</span>
-                <span aria-hidden="true">·</span>
-                <span>Free setup</span>
-              </div>
-              <button type="button" class="product-btn is-soldout-btn" disabled aria-disabled="true">
-                Sold Out
-              </button>
-            </article>
+                <div class="product-meta">Agencies &amp; sales teams · Save 15%</div>
+                <h3 class="product-name">Studio Team Pack (5 Cards)</h3>
+                <div class="product-price">
+                  <span class="price-amount">LKR 25,500</span>
+                  <span class="price-note">LKR 5,100 / card · 5 profiles</span>
+                </div>
+                <p class="product-copy">
+                  Five custom-branded PVC or Walnut NFC cards with individual staff
+                  dashboards, unified branding, and instant vCard downloads.
+                </p>
+                <div class="product-specs">
+                  <span>5 custom cards</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Individual logins</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Free setup</span>
+                </div>
+                <a
+                  class="product-btn restock-btn"
+                  href="https://wa.me/94729999245?text=Hi%20Lunex%20NFC%2C%20please%20let%20me%20know%20when%20the%20Studio%20Team%20Pack%20%285%20Cards%29%20is%20back%20in%20stock."
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Notify me when the Studio Team Pack (5 Cards) is back"
+                >
+                  <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Notify me
+                </a>
+              </article>
 
-            <article class="product-card is-soldout reveal-on-scroll" data-category="packs">
-              <div class="product-visual pv-ent">
-                <span class="soldout-badge">Sold Out</span>
-                <div class="nfc-mini-stack">
-                  <div class="stack-layer s1"></div>
-                  <div class="stack-layer s2"></div>
-                  <div class="stack-layer s3">25+ ENTERPRISE</div>
+              <article class="product-card is-soldout reveal-on-scroll" data-category="packs">
+                <div class="product-visual pv-ent">
+                  <span class="soldout-badge">Sold Out</span>
+                  <div class="nfc-mini-stack">
+                    <div class="stack-layer s1"></div>
+                    <div class="stack-layer s2"></div>
+                    <div class="stack-layer s3">25+ ENTERPRISE</div>
+                  </div>
                 </div>
-              </div>
-              <div class="product-meta">Hospitality, real estate &amp; corporate</div>
-              <h3 class="product-name">Enterprise Fleet Bundle (25 Cards)</h3>
-              <div class="product-price">
-                <span class="price-amount">LKR 104,700</span>
-                <span class="price-note">LKR 4,188 / card · custom mix</span>
-              </div>
-              <p class="product-copy">
-                Bulk custom-printed NFC cards and countertop review stands with
-                dedicated onboarding for all team profiles and business locations.
-              </p>
-              <div class="product-specs">
-                <span>25+ custom cards</span>
-                <span aria-hidden="true">·</span>
-                <span>Dedicated support</span>
-                <span aria-hidden="true">·</span>
-                <span>Bulk discount</span>
-              </div>
-              <button type="button" class="product-btn is-soldout-btn" disabled aria-disabled="true">
-                Sold Out
-              </button>
-            </article>
+                <div class="product-meta">Hospitality, real estate &amp; corporate</div>
+                <h3 class="product-name">Enterprise Fleet Bundle (25 Cards)</h3>
+                <div class="product-price">
+                  <span class="price-amount">LKR 104,700</span>
+                  <span class="price-note">LKR 4,188 / card · custom mix</span>
+                </div>
+                <p class="product-copy">
+                  Bulk custom-printed NFC cards and countertop review stands with
+                  dedicated onboarding for all team profiles and business locations.
+                </p>
+                <div class="product-specs">
+                  <span>25+ custom cards</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Dedicated support</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Bulk discount</span>
+                </div>
+                <a
+                  class="product-btn restock-btn"
+                  href="https://wa.me/94729999245?text=Hi%20Lunex%20NFC%2C%20please%20let%20me%20know%20when%20the%20Enterprise%20Fleet%20Bundle%20%2825%20Cards%29%20is%20back%20in%20stock."
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Notify me when the Enterprise Fleet Bundle (25 Cards) is back"
+                >
+                  <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Notify me
+                </a>
+              </article>
+            </div>
           </div>
         </div>
       </section>
@@ -668,6 +708,79 @@
       </section>
 
       <!-- Section 3.5: Frequently Asked Questions -->
+      <!-- Section: Design it before you buy (live editor on a demo phone) -->
+      <section id="try" class="landing-section section-bordered">
+        <div class="section-wrap">
+          <div class="try-grid">
+            <div class="try-copy">
+              <div class="trust-pill section-kicker-pill">
+                <span class="trust-text">Try it free · no sign-up</span>
+              </div>
+              <h2 class="section-title">
+                <span>Design Yours</span>
+                <span>Before You Buy.</span>
+              </h2>
+              <p class="section-desc">
+                Type your details and watch your Lunex page build itself. Like it?
+                Claim it in one step, or order a card with your name on it.
+              </p>
+
+              <form class="try-panel reveal-on-scroll" id="try-form" autocomplete="off" novalidate>
+                <div class="demo-switcher try-type" role="radiogroup" aria-label="Page type">
+                  <button type="button" class="demo-tab is-active" data-try-type="personal" role="radio" aria-checked="true">
+                    Personal Profile
+                  </button>
+                  <button type="button" class="demo-tab" data-try-type="business" role="radio" aria-checked="false">
+                    Business Page
+                  </button>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="field">
+                    <label for="try-name" data-try-label-name>Your name</label>
+                    <input id="try-name" name="displayName" maxlength="40" placeholder="Amaya Perera" />
+                  </div>
+                  <div class="field">
+                    <label for="try-title" data-try-label-title>Role or tagline</label>
+                    <input id="try-title" name="title" maxlength="60" placeholder="Brand Designer · Studio North" />
+                  </div>
+                </div>
+                <div class="form-row-2">
+                  <div class="field">
+                    <label for="try-wa">WhatsApp number</label>
+                    <input id="try-wa" name="whatsapp" inputmode="tel" maxlength="20" placeholder="+94 77 123 4567" />
+                  </div>
+                  <div class="field">
+                    <label for="try-ig">Instagram</label>
+                    <input id="try-ig" name="instagram" maxlength="31" placeholder="@yourhandle" />
+                  </div>
+                </div>
+
+                <div class="try-row">
+                  <span class="try-label" id="try-accent-label">Accent</span>
+                  <div class="try-swatches" id="try-accents" role="radiogroup" aria-labelledby="try-accent-label"></div>
+                </div>
+                <div class="try-row">
+                  <span class="try-label" id="try-style-label">Card style</span>
+                  <div class="try-chips" id="try-styles" role="radiogroup" aria-labelledby="try-style-label"></div>
+                </div>
+
+                <div class="try-actions">
+                  <button type="button" class="cta" data-try-claim>Claim this page</button>
+                  <button type="button" class="btn-outline-light" data-try-order>Order a card with this name</button>
+                </div>
+                <p class="try-note">Nothing is saved until you sign up. Add photos, menus and more links from your dashboard.</p>
+              </form>
+            </div>
+
+            <div class="try-stage reveal-on-scroll">
+              <div id="try-phone"></div>
+              <div class="showcase-caption">Your page updates as you type.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section id="faq" class="landing-section section-bordered">
         <div class="section-wrap">
           <div class="section-head section-head-center">
@@ -1070,6 +1183,6 @@
     <!-- Customer Portal & Public Card Root (Auth / Dashboard / ?u=username) -->
     <div id="portal-root" hidden></div>
 
-    <script src="main.js?v=20261208c" defer></script>
+    <script src="main.js?v=20261208e" defer></script>
   </body>
 </html>
