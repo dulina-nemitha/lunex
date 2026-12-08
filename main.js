@@ -572,9 +572,6 @@
   /* ===================== Icons, Themes, Fonts ===================== */
   let iconUid = 0;
 
-  const LINK_STROKE_ICON =
-    '<path d="M9.5 14.5 14.5 9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M11 7.5 12.4 6a3.3 3.3 0 1 1 4.6 4.6L15.5 12M13 16.5 11.6 18a3.3 3.3 0 1 1-4.6-4.6L8.5 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';
-
   /**
    * Official brand marks (Simple Icons, CC0), each drawn on its own brand colour.
    * @type {Record<string, {bg: string, s: number, d: string}>}
@@ -640,52 +637,6 @@
     return `<svg class="brand-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">${defs}${bg}${marks}</svg>`;
   }
 
-  /** @type {Record<string, string>} */
-  const ICONS = {
-    location:
-      '<rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="#FEE2E2"/><path d="M12 4.8c-3.1 0-5.6 2.48-5.6 5.55 0 3.96 4.78 7.95 5.24 8.32a.56.56 0 0 0 .72 0c.46-.37 5.24-4.36 5.24-8.32 0-3.07-2.5-5.55-5.6-5.55Z" fill="#EA4335"/><circle cx="12" cy="10.3" r="2.2" fill="#FFFFFF"/>',
-  };
-
-  const BRAND_ICON_TYPES = new Set([
-    "phone",
-    "email",
-    "whatsapp",
-    "wifi",
-    "website",
-    "location",
-    "instagram",
-    "linkedin",
-    "facebook",
-    "x",
-    "youtube",
-    "tiktok",
-    "link",
-  ]);
-
-  /**
-   * @param {string} type
-   */
-  function iconSvg(type) {
-    if (type === "phone") {
-      return `<svg class="brand-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="#22C55E"/><g transform="translate(12 12) scale(0.68) translate(-12 -12)"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1.1L6.6 10.8Z" fill="#FFFFFF"/></g></svg>`;
-    }
-    if (type === "email") {
-      return `<svg class="brand-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="#EA4335"/><rect x="5.2" y="6.8" width="13.6" height="10.4" rx="2" fill="none" stroke="#FFFFFF" stroke-width="1.8"/><path d="M5.8 7.6 12 12.4l6.2-4.8" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-    }
-    if (type === "wifi") {
-      return `<svg class="brand-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="#0891B2"/><g transform="translate(0 -1)"><path d="M5.6 10.2a9.1 9.1 0 0 1 12.8 0" fill="none" stroke="#FFFFFF" stroke-width="1.85" stroke-linecap="round"/><path d="M8 13a5.7 5.7 0 0 1 8 0" fill="none" stroke="#FFFFFF" stroke-width="1.85" stroke-linecap="round"/><path d="M10.4 15.7a2.3 2.3 0 0 1 3.2 0" fill="none" stroke="#FFFFFF" stroke-width="1.85" stroke-linecap="round"/><circle cx="12" cy="18.1" r="1.25" fill="#FFFFFF"/></g></svg>`;
-    }
-    if (type === "website") {
-      return `<svg class="brand-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="#2563EB"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#FFFFFF" stroke-width="1.65"/><path d="M5.7 12h12.6M12 5.5c1.8 1.9 2.7 4.1 2.7 6.5s-.9 4.6-2.7 6.5c-1.8-1.9-2.7-4.1-2.7-6.5S10.2 7.4 12 5.5Z" fill="none" stroke="#FFFFFF" stroke-width="1.65"/></svg>`;
-    }
-    if (BRAND_MARK[type]) return brandSvg(type);
-    if (ICONS[type]) {
-      const cls = BRAND_ICON_TYPES.has(type) ? ' class="brand-svg"' : "";
-      return `<svg${cls} viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">${ICONS[type]}</svg>`;
-    }
-    return `<svg class="brand-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="#7C3AED"/><g transform="translate(12 12) scale(0.76) translate(-12 -12)"><path d="M9.5 14.5 14.5 9.5" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round"/><path d="M11 7.5 12.4 6a3.3 3.3 0 1 1 4.6 4.6L15.5 12M13 16.5 11.6 18a3.3 3.3 0 1 1-4.6-4.6L8.5 12" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round"/></g></svg>`;
-  }
-
   const LINK_TYPES = [
     ["phone", "Phone"],
     ["email", "Email"],
@@ -737,46 +688,11 @@
   }
 
   const CARD_THEMES = [
-    {
-      id: "obsidian",
-      label: "Obsidian Glass",
-      desc: "Carbon frosted depth",
-      previewBg: "linear-gradient(155deg, #1a1a1f 0%, #09090b 100%)",
-      previewBorder: "rgba(255,255,255,0.22)",
-      previewText: "#ffffff",
-    },
-    {
-      id: "titanium",
-      label: "Titanium Metal",
-      desc: "Brushed metallic sheen",
-      previewBg: "linear-gradient(135deg, #323338 0%, #17181c 58%, #25262b 100%)",
-      previewBorder: "rgba(255,255,255,0.34)",
-      previewText: "#f4f4f6",
-    },
-    {
-      id: "aurora",
-      label: "Midnight Aurora",
-      desc: "Ambient accent glow",
-      previewBg: "radial-gradient(circle at 25% 15%, rgba(255,255,255,0.18), transparent 55%), linear-gradient(170deg, #131318 0%, #08080a 100%)",
-      previewBorder: "rgba(255,255,255,0.25)",
-      previewText: "#ffffff",
-    },
-    {
-      id: "ivory",
-      label: "Warm Ivory",
-      desc: "Editorial gallery paper",
-      previewBg: "linear-gradient(160deg, #fbf8f1 0%, #ede6d8 100%)",
-      previewBorder: "rgba(0,0,0,0.14)",
-      previewText: "#161513",
-    },
-    {
-      id: "matrix",
-      label: "Dot Matrix",
-      desc: "Signature grid studio",
-      previewBg: "radial-gradient(rgba(255,255,255,0.2) 1px, transparent 1px) 0 0 / 8px 8px, #0b0b0d",
-      previewBorder: "rgba(255,255,255,0.26)",
-      previewText: "#ffffff",
-    },
+    { id: "obsidian", label: "Obsidian", desc: "Neutral near-black", bg: "#0d0d0f", ink: "#ffffff" },
+    { id: "titanium", label: "Titanium", desc: "Cool graphite", bg: "#16171c", ink: "#ffffff" },
+    { id: "aurora", label: "Midnight Aurora", desc: "Deep blue, accent wash", bg: "#0a0c14", ink: "#ffffff" },
+    { id: "ivory", label: "Warm Ivory", desc: "Light paper, dark ink", bg: "#f3f1ea", ink: "#141416" },
+    { id: "matrix", label: "Dot Matrix", desc: "Black with a dot grid", bg: "#08080b", ink: "#ffffff" },
   ];
 
   const TAP_EFFECTS = [
@@ -1421,8 +1337,10 @@
     publicData: null,
     publicMissing: false,
     demoKey: "personal",
-    replayNonce: 0,
+    pendingSplash: false,
     mobilePreviewOpen: false,
+    saveState: "saved",
+    newLinkType: "whatsapp",
     activeMenuCategory: "All",
     menuQuery: "",
     newMenuPhotoUrl: "",
@@ -1584,19 +1502,19 @@
     }
   }
 
-  /** @param {Record<string, any>} a */
+  /** Share of the setup checklist that is done. @param {Record<string, any>} a */
   function calcCompleteness(a) {
-    if (!a) return 0;
-    const checks = [
-      Boolean(a.displayName && a.displayName.trim()),
-      Boolean(a.title && a.title.trim()),
-      Boolean(a.bio && a.bio.trim()),
-      Boolean(a.avatarUrl),
-      Boolean(a.phone || a.email),
-      Boolean((a.links || []).length > 0),
-      Boolean(a.statusText || a.ctaLabel || a.coverPhotoUrl),
-    ];
-    return Math.round((checks.filter(Boolean).length / checks.length) * 100);
+    const steps = setupSteps(a);
+    if (!steps.length) return 0;
+    return Math.round((steps.filter((st) => st.done).length / steps.length) * 100);
+  }
+
+  /** @param {string} raw */
+  function cleanUsername(raw) {
+    return String(raw || "")
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9_.-]/g, "");
   }
 
   /** @param {string} url */
@@ -1641,6 +1559,9 @@
   function currentCardAccount() {
     if (state.route === "public" && state.publicData) return state.publicData;
     if (state.route === "dashboard" && state.account) return state.account;
+    if (state.route === "auth") {
+      return DEMO_PROFILES[state.authMode === "signup" ? state.signupType : "personal"] || DEMO_PROFILES.personal;
+    }
     return DEMO_PROFILES[state.demoKey] || DEMO_PROFILES.personal;
   }
 
@@ -3097,240 +3018,661 @@
   }
 
   /* ===================== Portal Views ===================== */
+  /** Line icons for the portal, drawn on the same 20px grid as the card's glyphs. */
+  const DASH_ICON = {
+    profile: GLYPH.person,
+    menu: glyph(`<path d="M6 3v5.2a1.8 1.8 0 0 0 3.6 0V3M7.8 10v7M13.6 17V3c-1.7.9-2.6 2.7-2.6 5.2v2.300h2.600"/>`),
+    store: glyph(
+      `<path d="M3.6 8.2 4.8 4h10.4l1.200 4.200M4.600 8.800V16h10.800V8.800M3.600 8.200a2.130 2.130 0 0 0 4.270 0 2.130 2.130 0 0 0 4.260 0 2.130 2.130 0 0 0 4.270 0"/>`
+    ),
+    links: GLYPH.link,
+    design: glyph(
+      `<circle cx="10" cy="10" r="6.8"/><path d="M10 3.2v13.6a6.800 6.800 0 0 0 0-13.600Z" fill="currentColor" stroke="none"/>`
+    ),
+    analytics: glyph(`<path d="M4.4 16.400V9.800M10 16.400V3.600M15.600 16.400v-4.600"/>`),
+    share: glyph(
+      `<path d="M10 12.400V3M6.800 6 10 2.800 13.200 6M6 8.800h-.600a1.800 1.800 0 0 0-1.800 1.800v4.800a1.800 1.800 0 0 0 1.800 1.800h9.200a1.800 1.800 0 0 0 1.800-1.800v-4.800a1.800 1.800 0 0 0-1.800-1.800H14"/>`
+    ),
+    account: glyph(`<rect x="4.200" y="9" width="11.600" height="7.800" rx="2.200"/><path d="M6.800 9V6.600a3.200 3.200 0 0 1 6.400 0V9"/>`),
+    up: glyph(`<path d="m5.400 12.200 4.600-4.600 4.600 4.600"/>`),
+    down: glyph(`<path d="m5.400 7.800 4.600 4.600 4.600-4.600"/>`),
+    left: glyph(`<path d="m12.200 5.400-4.600 4.600 4.600 4.600"/>`),
+    right: glyph(`<path d="m7.800 5.400 4.600 4.600-4.600 4.600"/>`),
+    trash: glyph(
+      `<path d="M4.400 6h11.200M8 6V4.400h4V6M5.800 6l.6 9.300a1.400 1.400 0 0 0 1.400 1.300h4.400a1.400 1.400 0 0 0 1.400-1.300L14.200 6"/>`
+    ),
+    plus: glyph(`<path d="M10 4.400v11.200M4.400 10h11.200"/>`),
+    close: glyph(`<path d="m5.400 5.400 9.200 9.200M14.600 5.400l-9.200 9.200"/>`),
+    copy: glyph(
+      `<rect x="7" y="7" width="9.600" height="9.600" rx="2.200"/><path d="M13 4.600v-.2a1.800 1.800 0 0 0-1.800-1.800H5.400a2 2 0 0 0-2 2v5.800a1.800 1.800 0 0 0 1.800 1.800h.2"/>`
+    ),
+    open: GLYPH.arrow,
+    photo: glyph(
+      `<rect x="2.800" y="4.200" width="14.400" height="11.600" rx="2.600"/><circle cx="7.200" cy="8.200" r="1.300"/><path d="m3.600 14.200 3.800-3.800 2.600 2.600 2.200-2.200 4.200 4"/>`
+    ),
+    replay: glyph(`<path d="M4.200 10a5.800 5.800 0 1 0 1.900-4.300"/><path d="M4 3.400v3.200h3.200"/>`),
+    eye: glyph(`<path d="M2.600 10s2.700-5 7.400-5 7.400 5 7.400 5-2.700 5-7.400 5-7.400-5-7.400-5Z"/><circle cx="10" cy="10" r="2.200"/>`),
+    sun: glyph(
+      `<circle cx="10" cy="10" r="3.200"/><path d="M10 2.800v1.800M10 15.400v1.800M2.800 10h1.800M15.400 10h1.800M4.900 4.900l1.300 1.300M13.800 13.800l1.300 1.300M4.900 15.100l1.300-1.300M13.800 6.200l1.300-1.300"/>`
+    ),
+    moon: glyph(`<path d="M16.400 11.800A6.800 6.800 0 1 1 8.200 3.600a5.400 5.400 0 0 0 8.200 8.200Z"/>`),
+    download: glyph(`<path d="M10 3.200v9.200M6.600 9.200 10 12.600l3.400-3.400M4 16.400h12"/>`),
+    home: glyph(`<path d="M3.400 9.400 10 3.800l6.600 5.600M5.200 8.200V16h9.600V8.200"/>`),
+    logout: glyph(
+      `<path d="M8 3.800H5.600A1.600 1.600 0 0 0 4 5.400v9.200a1.600 1.600 0 0 0 1.600 1.600H8M12.400 13.200l3.200-3.200-3.200-3.200M15.400 10H8"/>`
+    ),
+    check: GLYPH.check,
+    star: `<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M10 2.600l2.300 4.800 5.300.7-3.900 3.700 1 5.200L10 14.400 5.300 17l1-5.200-3.900-3.700 5.300-.7L10 2.600Z" fill="currentColor"/></svg>`,
+    phone: GLYPH.phone,
+    mail: GLYPH.mail,
+    chat: GLYPH.chat,
+    pin: GLYPH.pin,
+    lock: UI_ICON.lock,
+    bolt: glyph(`<path d="M10.800 2.800 4.600 11h4.600l-.8 6.200 6.200-8.200h-4.600l.8-6.200Z"/>`),
+  };
+
+  const PAGE_TYPES = [
+    {
+      id: "personal",
+      label: "Personal profile",
+      desc: "Your contact card — photo, links and one-tap save.",
+      icon: DASH_ICON.profile,
+    },
+    {
+      id: "business",
+      label: "Business page",
+      desc: "Reviews, menu or price list, hours, map and links.",
+      icon: DASH_ICON.store,
+    },
+    {
+      id: "menu",
+      label: "Digital menu",
+      desc: "A menu-only page for tables, counters and rooms.",
+      icon: DASH_ICON.menu,
+    },
+  ];
+
+  /** @param {string} type */
+  function pageTypeOf(type) {
+    return PAGE_TYPES.find((t) => t.id === type) || PAGE_TYPES[0];
+  }
+
+  /** Light / dark switch for the portal. */
   function modeToggleBtn() {
-    const sun =
-      '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.6M12 18.9v2.6M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2.5 12h2.6M18.9 12h2.6M4.2 19.8 6 18M18 6l1.8-1.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
-    const moon =
-      '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
-    return `<button type="button" class="mode-toggle" data-action="toggle-mode" title="Toggle light/dark">${
-      state.mode === "light" ? moon : sun
-    }</button>`;
+    const light = state.mode === "light";
+    return `<button type="button" class="dx-ib mode-toggle" data-action="toggle-mode" title="Switch to ${
+      light ? "dark" : "light"
+    } mode" aria-label="Switch to ${light ? "dark" : "light"} mode">${light ? DASH_ICON.moon : DASH_ICON.sun}</button>`;
   }
 
-  /** @param {string} name */
-  function iconWrap(name) {
-    /** @type {Record<string, string>} */
-    const map = {
-      profile:
-        '<circle cx="12" cy="8.5" r="3.3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 20c1.2-3.6 4-5.4 7-5.4s5.8 1.8 7 5.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
-      links: LINK_STROKE_ICON,
-      design:
-        '<path d="M12 3a9 9 0 1 0 0 18c1 0 1.6-.6 1.6-1.5 0-.4-.2-.8-.4-1.1-.2-.3-.4-.6-.4-1 0-.8.6-1.4 1.4-1.4h1.6A4.8 4.8 0 0 0 21 11.2C21 6.7 16.9 3 12 3Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="7.5" cy="11" r="1" fill="currentColor"/><circle cx="9.5" cy="7.5" r="1" fill="currentColor"/><circle cx="14.5" cy="7.5" r="1" fill="currentColor"/>',
-      share:
-        '<circle cx="6" cy="12" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="6" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="18" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.1 10.8 15 6.9M8.1 13.2 15 17.1" fill="none" stroke="currentColor" stroke-width="1.6"/>',
-      analytics:
-        '<path d="M4 19h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><rect x="6" y="11" width="3" height="6" rx="0.8" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="10.8" y="6" width="3" height="11" rx="0.8" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="15.6" y="9" width="3" height="8" rx="0.8" fill="none" stroke="currentColor" stroke-width="1.6"/>',
-      account:
-        '<rect x="5" y="11" width="14" height="9" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="15.2" r="1.3" fill="currentColor"/>',
-    };
-    return `<svg viewBox="0 0 24 24" width="17" height="17" xmlns="http://www.w3.org/2000/svg">${map[name]}</svg>`;
-  }
-
+  /** @param {boolean} visible */
   function eyeIconSvg(visible) {
     return visible
       ? '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 20C7 20 2.73 16.11 1 12c.73-1.74 1.9-3.36 3.39-4.7M9.9 4.24A10.94 10.94 0 0 1 12 4c5 0 9.27 3.89 11 8a11.05 11.05 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>'
       : '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
   }
 
+  /** Same leading icon the card uses for a link of this type. @param {string} type */
+  function dxLinkIcon(type) {
+    return BRAND_MARK[type]
+      ? `<span class="dx-ic is-brand">${brandSvg(type)}</span>`
+      : `<span class="dx-ic">${ROW_GLYPH[type] || GLYPH.link}</span>`;
+  }
+
+  /** What to type for each kind of link. @type {Record<string, {ph: string, hint: string}>} */
+  const LINK_HINTS = {
+    phone: { ph: "+94 77 123 4567", hint: "Opens the dialler with this number." },
+    email: { ph: "you@business.com", hint: "Opens a new email to this address." },
+    whatsapp: { ph: "+94 77 123 4567", hint: "Your WhatsApp number with country code." },
+    wifi: { ph: "Guest_WiFi · Pass: welcome2026", hint: "Network name, then “Pass:” and the password. Guests get a join QR." },
+    website: { ph: "yourbusiness.com", hint: "Any web address." },
+    location: { ph: "42 Flower Road, Colombo 07", hint: "An address or a Google Maps link." },
+    instagram: { ph: "instagram.com/yourname", hint: "Your profile link." },
+    linkedin: { ph: "linkedin.com/in/yourname", hint: "Your profile or company page link." },
+    facebook: { ph: "facebook.com/yourpage", hint: "Your page or profile link." },
+    x: { ph: "x.com/yourname", hint: "Your profile link." },
+    youtube: { ph: "youtube.com/@yourchannel", hint: "Your channel or a video link." },
+    tiktok: { ph: "tiktok.com/@yourname", hint: "Your profile link." },
+    link: { ph: "example.com/page", hint: "Any other link — booking page, catalogue, portfolio." },
+  };
+
+  /**
+   * The setup checklist for an account: what a finished page of this type needs.
+   * @param {Record<string, any>} a
+   * @returns {Array<{label: string, done: boolean, tab: string, focus: string}>}
+   */
+  function setupSteps(a) {
+    if (!a) return [];
+    const has = (/** @type {any} */ v) => Boolean(v && String(v).trim());
+    const field = (/** @type {string} */ name) => `[data-field="${name}"]`;
+    const hasLinks = (a.links || []).length > 0;
+    const hasItems = (a.menuItems || []).length > 0;
+    if (a.accountType === "menu") {
+      return [
+        { label: "Name your restaurant", done: has(a.displayName), tab: "profile", focus: field("displayName") },
+        { label: "Add a cuisine or subtitle", done: has(a.title), tab: "profile", focus: field("title") },
+        { label: "Write a welcome note", done: has(a.bio), tab: "profile", focus: field("bio") },
+        { label: "Upload a cover photo", done: has(a.coverPhotoUrl), tab: "profile", focus: '[data-step="cover"]' },
+        { label: "Add your first menu items", done: hasItems, tab: "menu", focus: '[data-step="add-item"] [name="name"]' },
+        { label: "Set a status line", done: has(a.statusText), tab: "profile", focus: field("statusText") },
+      ];
+    }
+    if (a.accountType === "business") {
+      return [
+        { label: "Add your business name", done: has(a.displayName), tab: "profile", focus: field("displayName") },
+        { label: "Add a category or tagline", done: has(a.title), tab: "profile", focus: field("title") },
+        { label: "Write a short About", done: has(a.bio), tab: "profile", focus: field("bio") },
+        {
+          label: "Upload your logo",
+          done: has(a.avatarUrl) || Boolean(a.hideAvatar),
+          tab: "profile",
+          focus: '[data-step="avatar"]',
+        },
+        { label: "Upload a cover photo", done: has(a.coverPhotoUrl), tab: "profile", focus: '[data-step="cover"]' },
+        { label: "Add a phone number or email", done: has(a.phone) || has(a.email), tab: "profile", focus: field("phone") },
+        { label: "Paste your Google review link", done: has(a.googleReviewUrl), tab: "profile", focus: field("googleReviewUrl") },
+        { label: "Add your address or opening hours", done: has(a.address) || has(a.openingHours), tab: "profile", focus: field("address") },
+        { label: "Add your first link", done: hasLinks, tab: "links", focus: '#add-link-form [name="url"]' },
+      ];
+    }
+    return [
+      { label: "Add your name", done: has(a.displayName), tab: "profile", focus: field("displayName") },
+      { label: "Add your title or company", done: has(a.title), tab: "profile", focus: field("title") },
+      { label: "Write a short bio", done: has(a.bio), tab: "profile", focus: field("bio") },
+      { label: "Upload a profile photo", done: has(a.avatarUrl), tab: "profile", focus: '[data-step="avatar"]' },
+      { label: "Add a phone number or email", done: has(a.phone) || has(a.email), tab: "profile", focus: field("phone") },
+      { label: "Add your first link", done: hasLinks, tab: "links", focus: '#add-link-form [name="url"]' },
+      {
+        label: "Add a status line or featured button",
+        done: has(a.statusText) || has(a.ctaLabel) || has(a.coverPhotoUrl),
+        tab: "profile",
+        focus: field("statusText"),
+      },
+    ];
+  }
+
+  /** Plain-language reading of the opening hours box. @param {string} text */
+  function hoursHintHtml(text) {
+    if (!text || !text.trim()) return "One line per day or range, like <b>Mon–Fri: 9am–6pm</b>.";
+    const parsed = parseOpeningHours(text);
+    const status = openStatusFor(parsed);
+    if (!parsed.ok || !status) {
+      return `<span class="dx-hint-warn">We couldn’t read these as times, so they’ll show exactly as typed.</span> Try one line per day, like <b>Mon–Fri: 9am–6pm</b>.`;
+    }
+    return `<span class="dx-hint-ok"><i class="dx-dot ${status.open ? "is-ok" : "is-off"}"></i>Reads as: ${esc(
+      status.label
+    )}</span> Your card shows this automatically.`;
+  }
+
+  /** The tabs this kind of account can use. @param {Record<string, any>} a */
+  function dashTabsFor(a) {
+    const isMenuOnly = a.accountType === "menu";
+    const isBiz = a.accountType === "business";
+    const isFood = isMenuOnly || ["", "restaurant", "cafe", "bar_club"].includes(a.businessCategory || "");
+    const taps = a.views || 0;
+    return [
+      { id: "profile", label: isMenuOnly ? "Page details" : "Profile", icon: DASH_ICON.profile, value: "" },
+      isMenuOnly || isBiz
+        ? {
+            id: "menu",
+            label: isFood ? "Menu" : "Price list",
+            icon: DASH_ICON.menu,
+            value: String((a.menuItems || []).length || ""),
+          }
+        : null,
+      isMenuOnly ? null : { id: "links", label: "Links", icon: DASH_ICON.links, value: String((a.links || []).length || "") },
+      { id: "design", label: "Design", icon: DASH_ICON.design, value: "" },
+      {
+        id: "analytics",
+        label: "Analytics",
+        icon: DASH_ICON.analytics,
+        value: taps ? taps.toLocaleString() : "",
+      },
+      { id: "share", label: "Share", icon: DASH_ICON.share, value: "" },
+      { id: "account", label: "Account", icon: DASH_ICON.account, value: "" },
+    ].filter(Boolean);
+  }
+
+  const SAVE_STATES = {
+    saved: "All changes saved",
+    saving: "Saving…",
+    dirty: "Unsaved changes",
+    error: "Couldn’t save",
+  };
+
+  /** Updates the save indicator in place. @param {"saved" | "saving" | "dirty" | "error"} next */
+  function setSaveState(next) {
+    state.saveState = next;
+    $$("[data-save-state]").forEach((el) => {
+      el.className = `dx-save is-${next}`;
+      const text = $("span", el);
+      if (text) text.textContent = SAVE_STATES[next];
+    });
+  }
+
   function viewAuth() {
     const s = state;
     const isSignup = s.authMode === "signup";
+    const demo = DEMO_PROFILES[isSignup ? s.signupType : "personal"] || DEMO_PROFILES.personal;
+    const handle = cleanUsername(s.authUsername);
+    const urlHost = displayUrlFor("");
     return `
-    <div class="auth-shell">
-      <div class="auth-card">
-        <div class="brand" style="margin-bottom:20px;justify-content:space-between;">
-          <div style="display:flex;align-items:center;gap:10px;">
-            <span class="brand-mark"><img src="assets/lunex-icon-dark.webp" alt=""></span>
-            <img class="brand-logo" style="height:22px;" src="${currentBrandLogo()}" alt="Lunex NFC">
-          </div>
+    <div class="auth">
+      <div class="auth-pane">
+        <div class="auth-bar">
+          <a class="dash-logo" href="/" data-action="go-home" aria-label="Lunex NFC home"><img src="${currentBrandLogo()}" alt="Lunex NFC"></a>
           ${modeToggleBtn()}
         </div>
-        <h1 class="auth-heading">${
-          isSignup ? "Create Account" : "Welcome Back"
-        }</h1>
-        <div class="auth-tabs">
-          <div class="auth-tab ${isSignup ? "active" : ""}" data-action="set-auth-mode" data-mode="signup">Sign up</div>
-          <div class="auth-tab ${!isSignup ? "active" : ""}" data-action="set-auth-mode" data-mode="login">Log in</div>
+        <div class="auth-box">
+          <h1 class="auth-heading">${isSignup ? "Create your page" : "Welcome back"}</h1>
+          <p class="auth-sub">${
+            isSignup
+              ? "Pick a page type and a username. You can change everything else later."
+              : "Log in to edit your card. Changes go live the moment you save."
+          }</p>
+          <div class="dx-seg auth-seg">
+            <button type="button" class="dx-seg-opt ${isSignup ? "is-on" : ""}" data-action="set-auth-mode" data-mode="signup" aria-pressed="${isSignup}">Sign up</button>
+            <button type="button" class="dx-seg-opt ${!isSignup ? "is-on" : ""}" data-action="set-auth-mode" data-mode="login" aria-pressed="${!isSignup}">Log in</button>
+          </div>
+          <form data-form="auth" class="auth-form">
+            ${
+              isSignup
+                ? `
+            <div class="dx-label"><span>What are you creating?</span></div>
+            <div class="dx-tile dx-choices">
+              ${PAGE_TYPES.map(
+                (t) => `
+              <button type="button" class="dx-row dx-choice ${
+                s.signupType === t.id ? "is-on" : ""
+              }" data-action="set-signup-type" data-type="${t.id}" aria-pressed="${s.signupType === t.id}">
+                <span class="dx-ic">${t.icon}</span>
+                <span class="dx-row-text"><b>${t.label}</b><span>${t.desc}</span></span>
+                <span class="dx-radio" aria-hidden="true">${DASH_ICON.check}</span>
+              </button>`
+              ).join("")}
+            </div>
+            <div class="dx-label"><span>Your login</span></div>`
+                : ""
+            }
+            <div class="dx-tile">
+              <label class="dx-row dx-field">
+                <span class="dx-key">Username</span>
+                <span class="dx-affix">${esc(urlHost)}</span>
+                <input class="dx-input" id="auth-username" name="username" value="${esc(
+                  s.authUsername || ""
+                )}" placeholder="yourname" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+              </label>
+              <div class="dx-row dx-field">
+                <label class="dx-key" for="auth-password">Password</label>
+                <input class="dx-input" id="auth-password" name="password" type="password" value="${esc(
+                  s.authPassword || ""
+                )}" placeholder="At least 4 characters" autocomplete="${
+                  isSignup ? "new-password" : "current-password"
+                }" required minlength="4">
+                <button type="button" class="pw-toggle-btn" data-action="toggle-password" data-target="auth-password" aria-label="Show password" aria-pressed="false" title="Show password">
+                  ${eyeIconSvg(false)}
+                </button>
+              </div>
+              ${
+                isSignup
+                  ? `
+              <div class="dx-row dx-field">
+                <label class="dx-key" for="auth-confirm-password">Confirm</label>
+                <input class="dx-input" id="auth-confirm-password" name="confirmPassword" type="password" value="${esc(
+                  s.authConfirmPassword || ""
+                )}" placeholder="Type it again" autocomplete="new-password" required minlength="4">
+                <button type="button" class="pw-toggle-btn" data-action="toggle-password" data-target="auth-confirm-password" aria-label="Show confirm password" aria-pressed="false" title="Show confirm password">
+                  ${eyeIconSvg(false)}
+                </button>
+              </div>`
+                  : ""
+              }
+            </div>
+            ${isSignup ? `<div id="pw-match-hint" class="pw-match-hint" aria-live="polite"></div>` : ""}
+            ${s.authError ? `<div class="err-msg" role="alert">${esc(s.authError)}</div>` : ""}
+            <button class="btn btn-primary btn-lg btn-block" type="submit">${
+              isSignup ? "Create my page" : "Log in"
+            }</button>
+          </form>
+          <button type="button" class="auth-back" data-action="go-home">${DASH_ICON.left}<span>Back to the Lunex NFC website</span></button>
         </div>
-        <form data-form="auth">
-          ${
-            isSignup
-              ? `
-          <div class="field">
-            <label>What are you creating?</label>
-            <div class="auth-tabs" style="margin-bottom:0;">
-              <div class="auth-tab ${s.signupType === "personal" ? "active" : ""}" data-action="set-signup-type" data-type="personal">Personal</div>
-              <div class="auth-tab ${s.signupType === "business" ? "active" : ""}" data-action="set-signup-type" data-type="business">Business</div>
-              <div class="auth-tab ${s.signupType === "menu" ? "active" : ""}" data-action="set-signup-type" data-type="menu">Digital Menu</div>
-            </div>
-          </div>`
-              : ""
-          }
-          <div class="field">
-            <label for="auth-username">Username</label>
-            <input id="auth-username" name="username" value="${esc(s.authUsername || "")}" placeholder="e.g. alexrivera" autocomplete="username" required>
-          </div>
-          <div class="field">
-            <label for="auth-password">Password</label>
-            <div class="password-wrap">
-              <input id="auth-password" name="password" type="password" value="${esc(s.authPassword || "")}" placeholder="••••••••" autocomplete="${
-                isSignup ? "new-password" : "current-password"
-              }" required minlength="4">
-              <button type="button" class="pw-toggle-btn" data-action="toggle-password" data-target="auth-password" aria-label="Show password" aria-pressed="false" title="Show password">
-                ${eyeIconSvg(false)}
-              </button>
-            </div>
-          </div>
-          ${
-            isSignup
-              ? `
-          <div class="field">
-            <label for="auth-confirm-password">Confirm Password</label>
-            <div class="password-wrap">
-              <input id="auth-confirm-password" name="confirmPassword" type="password" value="${esc(s.authConfirmPassword || "")}" placeholder="••••••••" autocomplete="new-password" required minlength="4">
-              <button type="button" class="pw-toggle-btn" data-action="toggle-password" data-target="auth-confirm-password" aria-label="Show confirm password" aria-pressed="false" title="Show confirm password">
-                ${eyeIconSvg(false)}
-              </button>
-            </div>
-            <div id="pw-match-hint" class="pw-match-hint" aria-live="polite"></div>
-          </div>`
-              : ""
-          }
-          ${s.authError ? `<div class="err-msg">${esc(s.authError)}</div>` : ""}
-          <button class="btn btn-primary btn-block" type="submit">${
-            isSignup ? "Create my page" : "Log in"
-          }</button>
-        </form>
       </div>
-      <button type="button" class="auth-back" data-action="go-home">← Back to Lunex NFC website</button>
+      <div class="auth-stage">
+        <div class="auth-stage-cap">
+          <b>${isSignup ? `This is a ${pageTypeOf(s.signupType).label.toLowerCase()}` : "Your card, always editable"}</b>
+          <span>${
+            isSignup
+              ? "A sample, so you can see where you’re headed. Scroll it and tap around."
+              : "A sample card. Yours opens the same way on every tap."
+          }</span>
+        </div>
+        ${phoneFrameHtml("auth-demo-screen", renderCardInner(demo, { isDemo: true }), {
+          url: displayUrlFor(handle || demo.username),
+          cls: "auth-phone",
+        })}
+      </div>
     </div>`;
   }
 
   function viewDashboard() {
     const a = state.account;
-    const tab = state.dashTab;
     const publicUrl = publicUrlFor(a.username);
-
-    /**
-     * @param {string} id
-     * @param {string} label
-     * @param {string} icon
-     */
-    const nav = (id, label, icon) =>
-      `<a class="side-link ${
-        tab === id ? "active" : ""
-      }" data-action="set-tab" data-tab="${id}" href="#">${icon}<span class="label-text">${label}</span></a>`;
-
-    const readiness = calcCompleteness(a);
-    const activeThemeLabel = (
-      CARD_THEMES.find((t) => t.id === (a.cardStyle || "obsidian")) ||
-      CARD_THEMES[0]
-    ).label;
-
-    const overviewStrip = `
-      <div class="dash-hero-strip">
-        <div class="dash-hero-id">
-          <div class="dash-hero-badge">${
-            a.accountType === "menu"
-              ? "DIGITAL MENU"
-              : a.accountType === "business"
-                ? "BUSINESS NFC"
-                : "PERSONAL NFC"
-          }</div>
-          <div class="dash-hero-user">@${esc(a.username)}</div>
-        </div>
-        <div class="dash-kpis">
-          <div class="dash-kpi">
-            <span class="dash-kpi-val">${a.views || 0}</span>
-            <span class="dash-kpi-lab">Card Taps</span>
-          </div>
-          <div class="dash-kpi">
-            <span class="dash-kpi-val">${readiness}%</span>
-            <span class="dash-kpi-lab">Ready</span>
-          </div>
-          <div class="dash-kpi">
-            <span class="dash-kpi-val">${esc(activeThemeLabel)}</span>
-            <span class="dash-kpi-lab">Theme</span>
-          </div>
-        </div>
-        <div class="dash-hero-actions">
-          <button type="button" class="btn btn-primary btn-sm mobile-preview-trigger" data-action="open-mobile-preview">Preview Card</button>
-          <button type="button" class="btn btn-ghost btn-sm" data-action="copy-link">Copy Link</button>
-          <a class="btn btn-ghost btn-sm" href="${esc(
-            publicUrl
-          )}" target="_blank" rel="noopener">Open Live Card ↗</a>
-          <button type="button" class="btn btn-ghost btn-sm" data-action="logout">Log out</button>
-        </div>
-      </div>`;
-
-    let main = "";
     const isMenuOnly = a.accountType === "menu";
     const isBiz = a.accountType === "business";
+    const tabs = /** @type {Array<{id: string, label: string, icon: string, value: string}>} */ (dashTabsFor(a));
+    if (!tabs.some((t) => t.id === state.dashTab)) state.dashTab = "profile";
+    const tab = state.dashTab;
+    const accentHex = accentOf(a);
+    const playSplash = Boolean(state.pendingSplash);
+    state.pendingSplash = false;
+    // The tab only fades in when it is new, not on every edit.
+    const freshTab = state.shownTab !== tab;
+    state.shownTab = tab;
+
+    const steps = setupSteps(a);
+    const doneCount = steps.filter((s) => s.done).length;
+    const readiness = calcCompleteness(a);
+    const nextStep = steps.find((s) => !s.done);
+
+    /* ---------- Small builders: every block is a label over a tile ---------- */
+    /**
+     * @param {string} label
+     * @param {string} body
+     * @param {{aside?: string, hint?: string, spot?: string, step?: string, cls?: string}} [o]
+     */
+    const sec = (label, body, o = {}) => `
+      <section class="dx-sec ${o.cls || ""}" ${o.spot ? `data-spot="${o.spot}"` : ""} ${o.step ? `data-step="${o.step}"` : ""}>
+        ${label ? `<div class="dx-label"><span>${label}</span>${o.aside || ""}</div>` : ""}
+        ${body}
+        ${o.hint ? `<p class="dx-hint">${o.hint}</p>` : ""}
+      </section>`;
+
+    /**
+     * A settings row: what it is on the left, the value on the right.
+     * @param {string} key @param {string} name @param {string} ph
+     * @param {{type?: string, attrs?: string}} [o]
+     */
+    const fieldRow = (key, name, ph, o = {}) => `
+      <label class="dx-row dx-field">
+        <span class="dx-key">${key}</span>
+        <input class="dx-input" ${o.type ? `type="${o.type}"` : ""} data-field="${name}" value="${esc(
+          a[name] || ""
+        )}" placeholder="${esc(ph)}" ${o.attrs || ""}>
+      </label>`;
+
+    /** @param {string} key @param {string} name @param {string} ph @param {number} [rows] */
+    const areaRow = (key, name, ph, rows = 3) => `
+      <label class="dx-row dx-field is-stack">
+        <span class="dx-key">${key}</span>
+        <textarea class="dx-input" rows="${rows}" data-field="${name}" placeholder="${esc(ph)}">${esc(a[name] || "")}</textarea>
+      </label>`;
+
+    /** @param {string} icon @param {string} action @param {string} title @param {string} [attrs] */
+    const iconBtn = (icon, action, title, attrs = "") =>
+      `<button type="button" class="dx-ib" data-action="${action}" ${attrs} title="${title}" aria-label="${title}">${icon}</button>`;
+
+    const check = `<span class="dx-check" aria-hidden="true">${DASH_ICON.check}</span>`;
+
+    let title = "";
+    let sub = "";
+    let main = "";
+
+    /* ============================ Profile ============================ */
     if (tab === "profile") {
+      title = isMenuOnly ? "Page details" : "Profile";
+      sub = isMenuOnly
+        ? "The name, photo and welcome note at the top of your menu."
+        : "Everything people see at the top of your card.";
+
       const statusPresets = isMenuOnly
         ? ["Kitchen Open · Table Menu", "Breakfast Menu", "Lunch & Dinner", "24/7 Room Service"]
         : isBiz
           ? ["Open now", "Walk-ins welcome", "Tap for menu", "Book a table"]
           : ["Available for work", "Open to collaborate", "In a meeting", "Let's connect"];
-      const showMenuEditor = isMenuOnly || (isBiz && a.businessCategory);
-      const menuSectionTitle = isMenuOnly
-        ? "DIGITAL MENU ITEMS"
-        : menuLabels(a.businessCategory).section.toUpperCase();
-      const menuItemLabel = isMenuOnly ? "Dish / Item" : menuLabels(a.businessCategory).item;
-      const menuPriceLabel = isMenuOnly ? "Price" : menuLabels(a.businessCategory).price;
-      const menuPh = isMenuOnly ? "Signature Oat Cortado" : menuLabels(a.businessCategory).ph;
-      const menuPricePh = isMenuOnly ? "LKR 1,450" : menuLabels(a.businessCategory).phPrice;
-      const isFoodBiz =
-        isMenuOnly || ["restaurant", "cafe", "bar_club"].includes(a.businessCategory);
+
+      const todo = steps.filter((s) => !s.done);
+      const setupBlock = todo.length
+        ? sec(
+            "Finish setting up",
+            `<div class="dx-tile">
+              <div class="dx-row dx-setup-head">
+                <span class="dx-row-text"><b>${doneCount} of ${steps.length} done</b><span>A complete page gets saved and tapped more.</span></span>
+                <span class="dx-pct">${readiness}%</span>
+              </div>
+              <div class="dx-meter is-inset" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${readiness}"><i style="width:${readiness}%"></i></div>
+              ${todo
+                .slice(0, 3)
+                .map(
+                  (s) => `
+              <button type="button" class="dx-row dx-step" data-action="goto-step" data-tab="${s.tab}" data-focus='${s.focus}'>
+                <span class="dx-step-dot" aria-hidden="true"></span>
+                <span class="dx-row-text"><b>${s.label}</b></span>
+                <span class="dx-row-end">${GLYPH.chev}</span>
+              </button>`
+                )
+                .join("")}
+            </div>`,
+            { aside: todo.length > 3 ? `<span class="dx-aside">${todo.length - 3} more after these</span>` : "" }
+          )
+        : "";
+
+      const typeBlock = sec(
+        "Page type",
+        `<div class="dx-opts dx-opts-3">
+          ${PAGE_TYPES.map(
+            (t) => `
+          <button type="button" class="dx-opt dx-opt-type ${a.accountType === t.id ? "is-on" : ""}" data-action="set-account-type" data-type="${t.id}" aria-pressed="${a.accountType === t.id}">
+            <span class="dx-ic">${t.icon}</span>
+            <b>${t.label}</b>
+            <span>${t.desc}</span>
+            ${check}
+          </button>`
+          ).join("")}
+        </div>`
+      );
+
+      const avatarOn = !((isMenuOnly || isBiz) && a.hideAvatar);
+      const headerBlock = sec(
+        "Header",
+        `<div class="dx-tile">
+          <div class="dx-row dx-media" data-step="cover">
+            <div class="dx-media-thumb is-cover" id="cover-preview-wrap">${
+              a.coverPhotoUrl ? `<img src="${esc(a.coverPhotoUrl)}" alt="">` : DASH_ICON.photo
+            }</div>
+            <span class="dx-row-text"><b>Cover photo</b><span>${
+              a.coverPhotoUrl ? "Fills the top of your page." : "A wide photo of your space, work or product."
+            }</span><span class="dx-status" id="cover-upload-status"></span></span>
+            <span class="dx-row-btns">
+              <label class="btn btn-ghost btn-sm">${a.coverPhotoUrl ? "Replace" : "Upload"}<input type="file" accept="image/*" data-action="cover-file" hidden></label>
+              ${a.coverPhotoUrl ? `<button type="button" class="btn btn-quiet btn-sm" data-action="clear-cover">Remove</button>` : ""}
+            </span>
+          </div>
+          ${
+            avatarOn
+              ? `
+          <div class="dx-row dx-media" data-step="avatar">
+            <div class="dx-media-thumb is-avatar ${a.avatarShape === "squircle" ? "is-squircle" : ""}" id="avatar-preview-wrap">${
+              a.avatarUrl ? `<img src="${esc(a.avatarUrl)}" alt="">` : `<em>${esc(initialsOf(a))}</em>`
+            }</div>
+            <span class="dx-row-text"><b>${isMenuOnly || isBiz ? "Logo" : "Profile photo"}</b><span>${
+              a.avatarUrl ? "Shown beside your name." : "A square image works best."
+            }</span><span class="dx-status" id="avatar-upload-status"></span></span>
+            <span class="dx-row-btns">
+              <label class="btn btn-ghost btn-sm">${a.avatarUrl ? "Replace" : "Upload"}<input type="file" accept="image/*" data-action="avatar-file" hidden></label>
+              ${a.avatarUrl ? `<button type="button" class="btn btn-quiet btn-sm" data-action="clear-avatar">Remove</button>` : ""}
+            </span>
+          </div>`
+              : ""
+          }
+          ${
+            isMenuOnly || isBiz
+              ? `
+          <label class="dx-row dx-switch-row" data-step="${avatarOn ? "" : "avatar"}">
+            <span class="dx-row-text"><b>Show logo on the page</b><span>Turn off for a clean, full-photo header.</span></span>
+            <input type="checkbox" class="dx-switch" data-action="toggle-hide-avatar" ${a.hideAvatar ? "" : "checked"}>
+          </label>`
+              : ""
+          }
+          ${fieldRow(
+            isMenuOnly ? "Name" : isBiz ? "Business name" : "Name",
+            "displayName",
+            isMenuOnly ? "Saffron & Steam" : isBiz ? "Studio Co." : "Alex Rivera"
+          )}
+          ${fieldRow(
+            isMenuOnly ? "Subtitle" : isBiz ? "Tagline" : "Title",
+            "title",
+            isMenuOnly ? "Specialty café & all-day kitchen" : isBiz ? "Coffee shop · Since 2019" : "Founder, Studio Co."
+          )}
+          ${areaRow(
+            isMenuOnly ? "Welcome note" : isBiz ? "About" : "Bio",
+            "bio",
+            isMenuOnly
+              ? "Freshly prepared daily. Ask your server about allergies."
+              : isBiz
+                ? "A line or two about the business"
+                : "One or two lines about you"
+          )}
+        </div>`,
+        { spot: "top" }
+      );
+
+      const bizBlock = isBiz
+        ? sec(
+            "Business",
+            `<div class="dx-tile">
+              <label class="dx-row dx-field">
+                <span class="dx-key">Business type</span>
+                <select class="dx-input" data-field="businessCategory">
+                  ${BUSINESS_CATEGORIES.map(
+                    ([id, label]) => `<option value="${id}" ${a.businessCategory === id ? "selected" : ""}>${label}</option>`
+                  ).join("")}
+                </select>
+              </label>
+              <label class="dx-row dx-field">
+                <span class="dx-key dx-key-g">${GOOGLE_G}<span>Review link</span></span>
+                <input class="dx-input" data-field="googleReviewUrl" value="${esc(a.googleReviewUrl)}" placeholder="https://g.page/r/.../review" inputmode="url">
+              </label>
+            </div>`,
+            {
+              spot: "review",
+              hint: "The business type sets up the right menu or price list. For the review link: find your business on Google Maps → Share → “Write a review”. It becomes the star prompt at the top of your card.",
+            }
+          )
+        : "";
+
+      const contactBlock = !isMenuOnly
+        ? sec(
+            "Contact",
+            `<div class="dx-tile">
+              ${fieldRow("Phone", "phone", "+94 72 999 9245", { type: "tel" })}
+              ${fieldRow("Email", "email", "you@business.com", { type: "email" })}
+              ${fieldRow("Website", "website", "yourbusiness.com", { attrs: 'inputmode="url"' })}
+            </div>`,
+            {
+              spot: "contact",
+              hint: isBiz
+                ? "Shown as tappable rows, and used for the call button in the bottom bar."
+                : "Shown as tappable rows, saved with your contact, and used for the call and email shortcuts.",
+            }
+          )
+        : "";
+
+      const visitBlock = isBiz
+        ? sec(
+            "Location & hours",
+            `<div class="dx-tile">
+              ${fieldRow("Address", "address", "123 Main St, Your City")}
+              ${areaRow("Opening hours", "openingHours", "Mon–Fri: 9am–6pm\nSat: 10am–4pm\nSun: Closed", 3)}
+            </div>`,
+            { spot: "visit", hint: `<span data-hours-hint>${hoursHintHtml(a.openingHours)}</span>` }
+          )
+        : "";
+
+      const statusBlock = sec(
+        "Status & badge",
+        `<div class="dx-tile">
+          ${fieldRow("Status line", "statusText", isMenuOnly ? "Kitchen Open · Table Menu" : isBiz ? "Walk-ins welcome" : "Available for work")}
+          <div class="dx-row dx-chiprow">
+            ${statusPresets
+              .map(
+                (txt) =>
+                  `<button type="button" class="dx-chip ${a.statusText === txt ? "is-on" : ""}" data-action="set-status-preset" data-status="${esc(
+                    txt
+                  )}">${esc(txt)}</button>`
+              )
+              .join("")}
+            ${a.statusText ? `<button type="button" class="dx-chip is-quiet" data-action="set-status-preset" data-status="">Clear</button>` : ""}
+          </div>
+          <label class="dx-row dx-switch-row">
+            <span class="dx-row-text"><b>Verified badge</b><span>A blue tick beside your name.</span></span>
+            <input type="checkbox" class="dx-switch" data-action="toggle-verified" ${a.verifiedBadge ? "checked" : ""}>
+          </label>
+        </div>`,
+        { spot: "top", hint: "The status line sits under your name with a green dot." }
+      );
+
+      const ctaBlock = !isMenuOnly
+        ? sec(
+            "Featured button",
+            `<div class="dx-tile">
+              ${fieldRow("Label", "ctaLabel", isBiz ? "Reserve a table" : "Book a 15-min call")}
+              ${fieldRow("Opens", "ctaUrl", "https://cal.com/you or a WhatsApp link", { attrs: 'inputmode="url"' })}
+            </div>`,
+            {
+              spot: "cta",
+              hint: isBiz
+                ? "One highlighted action — bookings, orders, a catalogue. It becomes the main button in the bottom bar."
+                : "One highlighted action — a booking page, portfolio or calendar. It sits above your links.",
+            }
+          )
+        : "";
+
+      main = `${setupBlock}${typeBlock}${headerBlock}${bizBlock}${contactBlock}${visitBlock}${statusBlock}${ctaBlock}`;
+    } else if (tab === "menu") {
+      /* ============================ Menu / price list ============================ */
+      const labels = menuLabels(a.businessCategory);
+      const isFoodBiz = isMenuOnly || ["restaurant", "cafe", "bar_club"].includes(a.businessCategory);
       const isCarWash = !isMenuOnly && a.businessCategory === "carwash";
-      const bizCatLabel =
-        (BUSINESS_CATEGORIES.find((c) => c[0] === a.businessCategory) || [])[1] || "Business";
-      const sampleButtonsHtml = isMenuOnly
-        ? `<button type="button" class="preset-chip" data-action="load-menu-template" data-tpl="cafe">+ Café Sample</button>
-           <button type="button" class="preset-chip" data-action="load-menu-template" data-tpl="restaurant">+ Restaurant Sample</button>
-           <button type="button" class="preset-chip" data-action="load-menu-template" data-tpl="hotel">+ Hotel Sample</button>`
-        : `<button type="button" class="preset-chip" data-action="load-menu-template" data-tpl="${esc(
-            a.businessCategory || "other"
-          )}">+ Load ${esc(bizCatLabel)} Sample</button>`;
-      const photoFieldLabel = isFoodBiz
-        ? `Dish Photo <span style="font-weight:400;color:var(--text-dim);">— recommended for Uber Eats–style cards</span>`
-        : `${esc(menuItemLabel)} Photo <span style="font-weight:400;color:var(--text-dim);">— optional photo shown with this item</span>`;
-      const photoEmptyIcon = isFoodBiz ? "🍽" : isCarWash ? "🚗" : "📷";
-      const photoBtnLabel = state.newMenuPhotoUrl
-        ? isFoodBiz
-          ? "Change dish photo"
-          : "Change photo"
-        : isFoodBiz
-          ? "+ Upload dish photo"
-          : "+ Upload photo";
-      const catPlaceholder = isFoodBiz
-        ? "e.g. Specialty Coffee, Mains"
+      const needsType = isBiz && !a.businessCategory;
+      const itemLabel = isMenuOnly ? "Dish / item" : labels.item;
+      const priceLabel = isMenuOnly ? "Price" : labels.price;
+      const namePh = isMenuOnly ? "Signature Oat Cortado" : labels.ph;
+      const pricePh = isMenuOnly ? "LKR 1,450" : labels.phPrice;
+      const bizCatLabel = (BUSINESS_CATEGORIES.find((c) => c[0] === a.businessCategory) || [])[1] || "Business";
+      const items = Array.isArray(a.menuItems) ? a.menuItems : [];
+      const pages = Array.isArray(a.menuPages) ? a.menuPages : [];
+      const soldOut = items.filter((/** @type {any} */ m) => m && m.soldOut).length;
+
+      title = isMenuOnly ? "Menu" : labels.section;
+      sub = isFoodBiz
+        ? "Dishes, prices and photos. Edit anything in place — the card updates as you type."
+        : "Items, prices and photos. Edit anything in place — the card updates as you type.";
+
+      const catPh = isFoodBiz
+        ? "Specialty Coffee, Mains"
         : isCarWash
-          ? "e.g. Exterior Wash, Ceramic Coating"
+          ? "Exterior Wash, Ceramic Coating"
           : a.businessCategory === "salon_spa"
-            ? "e.g. Hair Care, Facial, Nails, Spa"
+            ? "Hair Care, Facial, Nails, Spa"
             : a.businessCategory === "gym"
-              ? "e.g. Monthly Plans, Personal Training"
+              ? "Monthly Plans, Personal Training"
               : a.businessCategory === "retail"
-                ? "e.g. New Arrivals, Accessories"
+                ? "New Arrivals, Accessories"
                 : a.businessCategory === "billiards"
-                  ? "e.g. Table Rates, Packages"
+                  ? "Table Rates, Packages"
                   : a.businessCategory === "hotel"
-                    ? "e.g. Rooms, Transfers, Dining"
-                    : "e.g. Category / Group";
-      const descPlaceholder = isFoodBiz
-        ? "e.g. Served with garlic herb butter"
+                    ? "Rooms, Transfers, Dining"
+                    : "Category / group";
+      const descPh = isFoodBiz
+        ? "Served with garlic herb butter"
         : isCarWash
-          ? "e.g. Snow foam wash, tire dressing & interior vacuum"
+          ? "Snow foam wash, tire dressing & interior vacuum"
           : a.businessCategory === "salon_spa"
-            ? "e.g. Wash, cut, blow dry & styling"
+            ? "Wash, cut, blow dry & styling"
             : a.businessCategory === "gym"
-              ? "e.g. Unlimited gym floor & cardio access"
-              : "e.g. What's included in this service or item";
-      const bulkTitle = isFoodBiz
-        ? "BULK PASTE MENU (ADD MANY ITEMS AT ONCE)"
-        : "BULK PASTE PRICE LIST (ADD MANY ITEMS AT ONCE)";
-      const bulkPlaceholder = isCarWash
+              ? "Unlimited gym floor & cardio access"
+              : "What's included in this service or item";
+      const bulkPh = isCarWash
         ? "# Exterior Wash&#10;Body Wash &amp; Vacuum - LKR 2,000 | Foam wash + interior vacuum&#10;Wax &amp; Polish - LKR 6,500&#10;# Detailing&#10;Full Interior Detailing - LKR 12,000"
         : a.businessCategory === "salon_spa"
           ? "# Hair Care&#10;Haircut &amp; Blow Dry - LKR 3,500 | Wash, cut &amp; styling&#10;# Spa&#10;60-Min Aromatherapy - LKR 8,500"
@@ -3339,825 +3681,802 @@
             : isFoodBiz
               ? "# Coffee&#10;Cappuccino - LKR 1,200 | Double shot with oat milk&#10;Iced Latte - LKR 1,450&#10;# Desserts&#10;Almond Croissant - LKR 1,100"
               : "# Services&#10;Standard Package - LKR 2,500 | Short description&#10;Premium Package - LKR 5,000";
-      const pagesTitle = isFoodBiz
-        ? "PRINTED MENU PHOTOS (MULTI-PAGE GALLERY)"
-        : "PRINTED PRICE LIST / BROCHURE PHOTOS";
-      const pagesSub = isFoodBiz
-        ? "Already have a designed menu? Upload 1 or more full-page photos — guests can tap any page to zoom."
-        : "Already have a designed rate card or brochure? Upload 1 or more photos — customers can tap to zoom.";
-      const pagesBtnLabel = isFoodBiz ? "+ Upload Menu Photos" : "+ Upload Rate Card Photos";
 
-      const menuBuilderHtml = showMenuEditor
-        ? `
-          </div>
-          <div class="panel">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
-              <label style="font-size:12.5px;color:var(--text-dim);font-family:var(--font-mono);letter-spacing:.02em;margin:0;">${menuSectionTitle}</label>
-              <div class="preset-chips" style="margin:0;">
-                ${sampleButtonsHtml}
-              </div>
+      const sampleChips = isMenuOnly
+        ? `<button type="button" class="dx-chip" data-action="load-menu-template" data-tpl="cafe">${DASH_ICON.plus}Café sample</button>
+           <button type="button" class="dx-chip" data-action="load-menu-template" data-tpl="restaurant">${DASH_ICON.plus}Restaurant sample</button>
+           <button type="button" class="dx-chip" data-action="load-menu-template" data-tpl="hotel">${DASH_ICON.plus}Hotel sample</button>`
+        : `<button type="button" class="dx-chip" data-action="load-menu-template" data-tpl="${esc(
+            a.businessCategory || "other"
+          )}">${DASH_ICON.plus}${esc(bizCatLabel)} sample</button>`;
+
+      if (needsType) {
+        main = sec(
+          "Start here",
+          `<div class="dx-tile">
+            <div class="dx-row dx-empty">
+              <span class="dx-ic">${DASH_ICON.store}</span>
+              <span class="dx-row-text"><b>Choose your business type</b><span>It sets up the right section — a menu, treatments, plans or a price list — with a starter you can edit.</span></span>
             </div>
+            <label class="dx-row dx-field">
+              <span class="dx-key">Business type</span>
+              <select class="dx-input" data-field="businessCategory">
+                ${BUSINESS_CATEGORIES.map(
+                  ([id, label]) => `<option value="${id}" ${a.businessCategory === id ? "selected" : ""}>${label}</option>`
+                ).join("")}
+              </select>
+            </label>
+          </div>`
+        );
+      } else {
+        const itemRows = items
+          .map(
+            /** @param {any} m @param {number} i */
+            (m, i) => `
+            <div class="dx-row dx-item ${m.soldOut ? "is-out" : ""}">
+              <div class="dx-thumb" role="button" tabindex="0" data-action="menu-photo-trigger" data-i="${i}" title="${
+                m.photo ? "Change photo" : "Add a photo"
+              }" aria-label="${m.photo ? "Change photo" : "Add a photo"}">
+                ${m.photo ? `<img src="${esc(m.photo)}" alt="">` : DASH_ICON.photo}
+                <input type="file" accept="image/*" data-action="menu-photo-file" data-i="${i}" hidden>
+              </div>
+              <div class="dx-item-fields">
+                <div class="dx-item-top">
+                  <input class="dx-inline is-name" data-menufield="name" data-i="${i}" value="${esc(m.name)}" placeholder="${esc(namePh)}" aria-label="${esc(itemLabel)} name">
+                  <input class="dx-inline is-price" data-menufield="price" data-i="${i}" value="${esc(m.price || "")}" placeholder="${esc(pricePh)}" aria-label="${esc(priceLabel)}">
+                </div>
+                <input class="dx-inline is-desc" data-menufield="desc" data-i="${i}" value="${esc(m.desc || "")}" placeholder="Short description (optional)" aria-label="Description">
+                <input class="dx-inline is-cat" data-menufield="category" data-i="${i}" value="${esc(m.category || "")}" placeholder="Category — ${esc(catPh)}" aria-label="Category">
+              </div>
+              <div class="dx-item-actions">
+                <button type="button" class="dx-chip dx-stock ${m.soldOut ? "is-out" : ""}" data-action="toggle-menu-soldout" data-i="${i}" aria-pressed="${Boolean(
+                  m.soldOut
+                )}" title="${m.soldOut ? "Mark available" : "Mark sold out"}"><i class="dx-dot ${m.soldOut ? "is-off" : "is-ok"}"></i>${
+                  m.soldOut ? "Sold out" : "Available"
+                }</button>
+                <span class="dx-ib-group">
+                  ${iconBtn(DASH_ICON.up, "move-menu-item", "Move up", `data-i="${i}" data-dir="-1" ${i === 0 ? "disabled" : ""}`)}
+                  ${iconBtn(DASH_ICON.down, "move-menu-item", "Move down", `data-i="${i}" data-dir="1" ${i === items.length - 1 ? "disabled" : ""}`)}
+                  ${iconBtn(DASH_ICON.trash, "del-menu-item", "Remove", `data-i="${i}"`)}
+                </span>
+              </div>
+            </div>`
+          )
+          .join("");
+
+        const listBlock = sec(
+          "Items",
+          `<div class="dx-tile">
             ${
-              (a.menuItems || [])
-                .map(
-                  /** @param {any} m @param {number} i */
-                  (m, i) => `
-              <div class="link-item menu-editor-row ${m.soldOut ? "is-sold-out-row" : ""}">
-                <div class="menu-thumb" data-action="menu-photo-trigger" data-i="${i}" title="Add/change photo">
-                  ${m.photo ? `<img src="${esc(m.photo)}" alt="">` : `<span>+</span>`}
-                  <input type="file" accept="image/*" data-action="menu-photo-file" data-i="${i}" style="display:none;">
-                </div>
-                <div class="link-meta menu-edit-stack">
-                  <div class="menu-edit-fields">
-                    <input class="menu-edit-input menu-edit-cat" data-menufield="category" data-i="${i}" value="${esc(
-                      m.category || ""
-                    )}" placeholder="${catPlaceholder}">
-                    <input class="menu-edit-input menu-edit-name" data-menufield="name" data-i="${i}" value="${esc(
-                      m.name
-                    )}" placeholder="${menuPh}">
-                    <input class="menu-edit-input menu-edit-price" data-menufield="price" data-i="${i}" value="${esc(
-                      m.price || ""
-                    )}" placeholder="${menuPricePh}">
-                  </div>
-                  <input class="menu-edit-input menu-edit-desc" data-menufield="desc" data-i="${i}" value="${esc(
-                    m.desc || ""
-                  )}" placeholder="Short description (optional)">
-                </div>
-                <div class="link-actions">
-                  <button type="button" class="iconbtn ${m.soldOut ? "is-soldout-toggle" : ""}" data-action="toggle-menu-soldout" data-i="${i}" title="${
-                    m.soldOut ? "Mark available" : "Mark Sold Out"
-                  }">${m.soldOut ? "Out" : "In"}</button>
-                  <button type="button" class="iconbtn" data-action="move-menu-item" data-i="${i}" data-dir="-1" title="Move up">▲</button>
-                  <button type="button" class="iconbtn" data-action="move-menu-item" data-i="${i}" data-dir="1" title="Move down">▼</button>
-                  <button type="button" class="iconbtn" data-action="del-menu-item" data-i="${i}" title="Remove">✕</button>
-                </div>
+              itemRows ||
+              `<div class="dx-row dx-empty">
+                <span class="dx-ic">${DASH_ICON.menu}</span>
+                <span class="dx-row-text"><b>Nothing here yet</b><span>Add an item below, paste your whole list, or start from a sample.</span></span>
               </div>`
-                )
-                .join("") ||
-              `<p class="sub" style="margin:0 0 14px;">No items yet — add one below, bulk paste your list, or load a sample.</p>`
             }
-            <form data-form="add-menu-item" style="margin-top:${
-              (a.menuItems || []).length ? "14px" : "0"
-            };">
-              <div class="field">
-                <label>${photoFieldLabel}</label>
-                <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-                  <div class="new-dish-photo-preview">
-                    ${
-                      state.newMenuPhotoUrl
-                        ? `<img src="${esc(state.newMenuPhotoUrl)}" alt="">`
-                        : `<span>${photoEmptyIcon}</span>`
-                    }
-                  </div>
-                  <label class="btn btn-ghost btn-sm" style="cursor:pointer;">
-                    ${photoBtnLabel}
-                    <input type="file" accept="image/*" data-action="new-menu-photo-file" style="display:none;">
-                  </label>
-                  ${
-                    state.newMenuPhotoUrl
-                      ? `<button type="button" class="btn btn-ghost btn-sm" data-action="clear-new-menu-photo">Remove</button>`
-                      : ""
-                  }
-                  <span id="new-dish-photo-status" style="font-size:12px;color:var(--text-dim);"></span>
-                </div>
-              </div>
-              <div class="row2">
-                <div class="field"><label>Category</label><input name="category" placeholder="${catPlaceholder}"></div>
-                <div class="field"><label>${menuItemLabel}</label><input name="name" placeholder="${menuPh}" required></div>
-              </div>
-              <div class="row2">
-                <div class="field"><label>${menuPriceLabel}</label><input name="price" placeholder="${menuPricePh}"></div>
-                <div class="field"><label>Short description (optional)</label><input name="desc" placeholder="${descPlaceholder}"></div>
-              </div>
-              <button class="btn btn-primary" type="submit">Add ${menuItemLabel.toLowerCase()}</button>
-            </form>
-          </div>
-          <div class="panel">
-            <label class="panel-section-label">${bulkTitle}</label>
-            <p class="sub" style="margin-bottom:10px;">Paste one item per line — use <code># Category</code> for headings, and <code>Name - Price | Description</code>.</p>
-            <form data-form="bulk-add-menu">
-              <div class="field">
-                <textarea name="bulkText" rows="5" placeholder="${bulkPlaceholder}" required></textarea>
-              </div>
-              <button class="btn btn-primary" type="submit">Import All Items</button>
-            </form>
-          </div>
-          <div class="panel">
-            <label class="panel-section-label">${pagesTitle}</label>
-            <p class="sub" style="margin-bottom:12px;">${pagesSub}</p>
-            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:${
-              (a.menuPages || []).length ? "14px" : "0"
-            };">
-              <label class="btn btn-ghost btn-sm" style="cursor:pointer;">
-                ${pagesBtnLabel}
-                <input type="file" accept="image/*" multiple data-action="menu-pages-file" style="display:none;">
-              </label>
-              <span id="menu-pages-status" style="font-size:12.5px;color:var(--text-dim);"></span>
+            <div class="dx-row dx-chiprow"><span class="dx-chiprow-label">Start from</span>${sampleChips}</div>
+          </div>`,
+          {
+            spot: "menu",
+            aside: items.length
+              ? `<span class="dx-aside">${items.length} item${items.length === 1 ? "" : "s"}${soldOut ? ` · ${soldOut} sold out` : ""}</span>`
+              : "",
+          }
+        );
+
+        const addBlock = sec(
+          `Add ${itemLabel.toLowerCase().startsWith("i") ? "an" : "a"} ${itemLabel.toLowerCase()}`,
+          `<form data-form="add-menu-item" class="dx-tile">
+            <div class="dx-row dx-media">
+              <div class="dx-media-thumb is-dish new-dish-photo-preview">${
+                state.newMenuPhotoUrl ? `<img src="${esc(state.newMenuPhotoUrl)}" alt="">` : DASH_ICON.photo
+              }</div>
+              <span class="dx-row-text"><b>Photo</b><span>${
+                isFoodBiz ? "Dishes with a photo get picked more." : "Optional — shown beside this item."
+              }</span><span class="dx-status" id="new-dish-photo-status"></span></span>
+              <span class="dx-row-btns">
+                <label class="btn btn-ghost btn-sm">${state.newMenuPhotoUrl ? "Replace" : "Upload"}<input type="file" accept="image/*" data-action="new-menu-photo-file" hidden></label>
+                ${state.newMenuPhotoUrl ? `<button type="button" class="btn btn-quiet btn-sm" data-action="clear-new-menu-photo">Remove</button>` : ""}
+              </span>
+            </div>
+            <label class="dx-row dx-field"><span class="dx-key">${esc(itemLabel)}</span><input class="dx-input" name="name" placeholder="${esc(namePh)}" required></label>
+            <label class="dx-row dx-field"><span class="dx-key">${esc(priceLabel)}</span><input class="dx-input" name="price" placeholder="${esc(pricePh)}"></label>
+            <label class="dx-row dx-field"><span class="dx-key">Category</span><input class="dx-input" name="category" placeholder="${esc(catPh)}"></label>
+            <label class="dx-row dx-field"><span class="dx-key">Description</span><input class="dx-input" name="desc" placeholder="${esc(descPh)}"></label>
+            <div class="dx-row dx-row-foot"><button class="btn btn-primary" type="submit">Add ${esc(itemLabel.toLowerCase())}</button></div>
+          </form>`,
+          { step: "add-item", spot: "menu" }
+        );
+
+        const bulkBlock = sec(
+          "Paste a whole list",
+          `<form data-form="bulk-add-menu" class="dx-tile">
+            <label class="dx-row dx-field is-stack">
+              <span class="dx-key">One item per line</span>
+              <textarea class="dx-input is-code" name="bulkText" rows="6" placeholder="${bulkPh}" required></textarea>
+            </label>
+            <div class="dx-row dx-row-foot"><button class="btn btn-ghost" type="submit">Import all items</button></div>
+          </form>`,
+          {
+            spot: "menu",
+            hint: "Start a line with <code>#</code> for a category heading, then write items as <code>Name - Price | Description</code>.",
+          }
+        );
+
+        const pagesBlock = sec(
+          isFoodBiz ? "Printed menu photos" : "Rate card & brochure photos",
+          `<div class="dx-tile">
+            <div class="dx-row dx-media">
+              <span class="dx-ic">${DASH_ICON.photo}</span>
+              <span class="dx-row-text"><b>${pages.length ? `${pages.length} page${pages.length === 1 ? "" : "s"}` : "No pages yet"}</b><span>${
+                isFoodBiz
+                  ? "Already have a designed menu? Add full-page photos — guests tap to zoom."
+                  : "Already have a designed rate card? Add photos — customers tap to zoom."
+              }</span><span class="dx-status" id="menu-pages-status"></span></span>
+              <span class="dx-row-btns">
+                <label class="btn btn-ghost btn-sm">Upload photos<input type="file" accept="image/*" multiple data-action="menu-pages-file" hidden></label>
+              </span>
             </div>
             ${
-              (a.menuPages || []).length
-                ? `<div class="menu-pages-editor-grid">
-                    ${(a.menuPages || [])
+              pages.length
+                ? `<div class="dx-row dx-pages">
+                    ${pages
                       .map(
-                        (url, idx) => `
-                      <div class="menu-page-thumb">
-                        <img src="${esc(url)}" alt="Menu page ${idx + 1}">
-                        <div class="menu-page-thumb-bar">
-                          <span>Page ${idx + 1}</span>
-                          <div>
-                            <button type="button" class="iconbtn" data-action="move-menu-page" data-i="${idx}" data-dir="-1" title="Move left">◀</button>
-                            <button type="button" class="iconbtn" data-action="move-menu-page" data-i="${idx}" data-dir="1" title="Move right">▶</button>
-                            <button type="button" class="iconbtn" data-action="del-menu-page" data-i="${idx}" title="Remove">✕</button>
-                          </div>
-                        </div>
-                      </div>`
+                        (/** @type {string} */ url, /** @type {number} */ idx) => `
+                    <div class="dx-page">
+                      <img src="${esc(url)}" alt="Page ${idx + 1}">
+                      <div class="dx-page-bar">
+                        <span>Page ${idx + 1}</span>
+                        <span class="dx-ib-group">
+                          ${iconBtn(DASH_ICON.left, "move-menu-page", "Move left", `data-i="${idx}" data-dir="-1" ${idx === 0 ? "disabled" : ""}`)}
+                          ${iconBtn(DASH_ICON.right, "move-menu-page", "Move right", `data-i="${idx}" data-dir="1" ${idx === pages.length - 1 ? "disabled" : ""}`)}
+                          ${iconBtn(DASH_ICON.trash, "del-menu-page", "Remove", `data-i="${idx}"`)}
+                        </span>
+                      </div>
+                    </div>`
                       )
                       .join("")}
                   </div>`
                 : ""
             }
-          </div>
-          <div class="panel">`
-        : "";
+          </div>`,
+          { spot: "menu" }
+        );
 
-      main = `
-        <h2>${isMenuOnly ? "Digital Menu Builder" : "Profile"}</h2>
-        <p class="sub">${
-          isMenuOnly
-            ? "Pure menu-only NFC page for restaurants, cafés, and hotels — no phone numbers, reviews, or links."
-            : "This is what shows at the top of your NFC card."
-        }</p>
-        ${
-          isBiz
-            ? `
-        <div class="panel review-highlight">
-          <label class="review-highlight-label">★ Google review link <span>— the first thing shown on your card</span></label>
-          <input data-field="googleReviewUrl" value="${esc(
-            a.googleReviewUrl
-          )}" placeholder="https://g.page/r/.../review">
-          <div class="sub" style="margin:8px 0 0;">Find yours: search your business on Google Maps → Share → "Write a review" link.</div>
-        </div>`
-            : ""
-        }
-        <div class="panel">
-          <div class="field">
-            <label>Page Mode</label>
-            <select data-field="accountType">
-              <option value="personal" ${a.accountType === "personal" ? "selected" : ""}>Personal Profile (Contact Card)</option>
-              <option value="business" ${a.accountType === "business" ? "selected" : ""}>Business Page (Reviews, Links &amp; Menu)</option>
-              <option value="menu" ${a.accountType === "menu" ? "selected" : ""}>Digital Menu Only (Restaurants, Cafés &amp; Hotels)</option>
-            </select>
-          </div>
-          <div class="row2">
-            <div class="field"><label>${
-              isMenuOnly ? "Restaurant / Café / Hotel Name" : isBiz ? "Business name" : "Display name"
-            }</label><input data-field="displayName" value="${esc(
-              a.displayName
-            )}" placeholder="${isMenuOnly ? "Saffron & Steam" : isBiz ? "Studio Co." : "Alex Rivera"}"></div>
-            <div class="field"><label>${
-              isMenuOnly ? "Cuisine / Subtitle" : isBiz ? "Category / Tagline" : "Title / Business"
-            }</label><input data-field="title" value="${esc(
-              a.title
-            )}" placeholder="${
-              isMenuOnly ? "Specialty Café & All-Day Kitchen" : isBiz ? "Coffee shop · Since 2019" : "Founder, Studio Co."
-            }"></div>
-          </div>
-          ${
-            isBiz
-              ? `
-          <div class="field">
-            <label>Business type</label>
-            <select data-field="businessCategory">
-              ${BUSINESS_CATEGORIES.map(
-                ([id, label]) =>
-                  `<option value="${id}" ${
-                    a.businessCategory === id ? "selected" : ""
-                  }>${label}</option>`
-              ).join("")}
-            </select>
-            <div class="sub" style="margin:6px 0 0;">Sets up the right pricing/menu section for your type of business.</div>
-          </div>`
-              : ""
-          }
-          ${menuBuilderHtml}
-          <div class="field"><label>${
-            isMenuOnly ? "Menu Welcome Note" : isBiz ? "About" : "Bio"
-          }</label><textarea data-field="bio" placeholder="${
-            isMenuOnly
-              ? "e.g. Freshly prepared daily. Ask your server about allergies."
-              : isBiz
-                ? "A line or two about the business"
-                : "One or two lines about you"
-          }">${esc(a.bio)}</textarea></div>
-          <div class="field">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
-              <label style="margin:0;">${isMenuOnly || isBiz ? "Logo / Profile Picture" : "Profile photo"}</label>
-              ${
-                isMenuOnly || isBiz
-                  ? `<button type="button" class="btn btn-ghost btn-sm ${
-                      a.hideAvatar ? "is-avatar-hidden-btn" : ""
-                    }" data-action="toggle-hide-avatar">${
-                      a.hideAvatar ? "+ Show profile picture section" : "Remove profile picture section"
-                    }</button>`
-                  : ""
-              }
-            </div>
-            ${
-              (isMenuOnly || isBiz) && a.hideAvatar
-                ? `<div class="sub" style="margin:0;">Profile picture section is hidden on your live page for a clean full-banner layout.</div>`
-                : `<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-                    <div id="avatar-preview-wrap" style="width:56px;height:56px;border-radius:50%;overflow:hidden;background:var(--surface-2);border:1px solid var(--hair);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--text-dim);flex:none;">
-                      ${
-                        a.avatarUrl
-                          ? `<img src="${esc(
-                              a.avatarUrl
-                            )}" style="width:100%;height:100%;object-fit:cover;">`
-                          : initialsOf(a)
-                      }
-                    </div>
-                    <label class="btn btn-ghost btn-sm" style="cursor:pointer;">
-                      Upload photo
-                      <input type="file" accept="image/*" data-action="avatar-file" style="display:none;">
-                    </label>
-                    ${
-                      a.avatarUrl
-                        ? `<button type="button" class="btn btn-ghost btn-sm" data-action="clear-avatar">Clear photo</button>`
-                        : ""
-                    }
-                    <span id="avatar-upload-status" style="font-size:12.5px;color:var(--text-dim);"></span>
-                  </div>`
-            }
-          </div>
-          <div class="field">
-            <label>Cover photo <span style="font-weight:400;color:var(--text-dim);">— shows in your ${isMenuOnly ? "menu" : "card"} banner</span></label>
-            <div id="cover-preview-wrap" style="width:100%;aspect-ratio:16/7;border-radius:12px;overflow:hidden;background:var(--surface-2);border:1px solid var(--hair);margin-bottom:10px;display:flex;align-items:center;justify-content:center;color:var(--text-dim);font-size:13px;">
-              ${
-                a.coverPhotoUrl
-                  ? `<img src="${esc(
-                      a.coverPhotoUrl
-                    )}" style="width:100%;height:100%;object-fit:cover;">`
-                  : "No cover photo yet"
-              }
-            </div>
-            <label class="btn btn-ghost btn-sm" style="cursor:pointer;">
-              Upload cover photo
-              <input type="file" accept="image/*" data-action="cover-file" style="display:none;">
-            </label>
-            <span id="cover-upload-status" style="font-size:12.5px;color:var(--text-dim);margin-left:8px;"></span>
-          </div>
-          ${
-            !isMenuOnly
-              ? `
-          <div class="row2">
-            <div class="field"><label>Phone</label><input data-field="phone" value="${esc(
-              a.phone
-            )}" placeholder="+94 729999245"></div>
-            <div class="field"><label>Email</label><input data-field="email" value="${esc(
-              a.email
-            )}" placeholder="you@business.com"></div>
-          </div>
-          <div class="field"><label>Website</label><input data-field="website" value="${esc(
-            a.website
-          )}" placeholder="yourbusiness.com"></div>`
-              : ""
-          }
-          ${
-            isBiz
-              ? `
-          <div class="field"><label>Address</label><input data-field="address" value="${esc(
-            a.address
-          )}" placeholder="123 Main St, Your City"></div>
-          <div class="field"><label>Opening hours</label><textarea data-field="openingHours" placeholder="Mon–Fri: 9am–6pm&#10;Sat: 10am–4pm&#10;Sun: Closed">${esc(
-            a.openingHours
-          )}</textarea><div class="sub" style="margin:6px 0 0;">One line per day — shown at the bottom of your card.</div></div>
-          `
-              : ""
-          }
-        </div>
-        <div class="panel">
-          <label class="panel-section-label">LIVE STATUS BADGE &amp; VERIFIED SEAL</label>
-          <div class="field">
-            <label>Pulsing status pill on top of your ${isMenuOnly ? "menu" : "card"}</label>
-            <input data-field="statusText" value="${esc(
-              a.statusText || ""
-            )}" placeholder="e.g. Kitchen Open · Table Menu">
-            <div class="preset-chips">
-              ${statusPresets
-                .map(
-                  (txt) =>
-                    `<button type="button" class="preset-chip ${
-                      a.statusText === txt ? "is-active" : ""
-                    }" data-action="set-status-preset" data-status="${esc(
-                      txt
-                    )}">${esc(txt)}</button>`
-                )
-                .join("")}
-              ${
-                a.statusText
-                  ? `<button type="button" class="preset-chip" data-action="set-status-preset" data-status="">Clear</button>`
-                  : ""
-              }
-            </div>
-          </div>
-          <label class="toggle-row">
-            <input type="checkbox" data-action="toggle-verified" ${
-              a.verifiedBadge ? "checked" : ""
-            }>
-            <span>Show verified checkmark badge next to your name</span>
-          </label>
-        </div>
-        ${
-          !isMenuOnly
-            ? `
-        <div class="panel">
-          <label class="panel-section-label">SPOTLIGHT CALL-TO-ACTION</label>
-          <p class="sub" style="margin-bottom:14px;">Pin one highlighted action button above your links (booking, calendar, catalog, or reservation).</p>
-          <div class="row2">
-            <div class="field"><label>Button label</label><input data-field="ctaLabel" value="${esc(
-              a.ctaLabel || ""
-            )}" placeholder="${isBiz ? "Reserve a Table" : "Book a 15-min Call"}"></div>
-            <div class="field"><label>Destination URL</label><input data-field="ctaUrl" value="${esc(
-              a.ctaUrl || ""
-            )}" placeholder="https://cal.com/you or WhatsApp link"></div>
-          </div>
-        </div>`
-            : ""
-        }`;
+        main = `${listBlock}${addBlock}${bulkBlock}${pagesBlock}`;
+      }
     } else if (tab === "links") {
-      const items =
-        (a.links || [])
-          .map(
-            /** @param {any} l @param {number} i */
-            (l, i) => `
-        <div class="link-item">
-          <div class="link-ic">${iconSvg(l.type)}</div>
-          <div class="link-meta"><div class="l1">${esc(
-            l.label || (LINK_TYPES.find((t) => t[0] === l.type) || [])[1] || "Link"
-          )}</div><div class="l2">${esc(l.url)}</div></div>
-          <div class="link-actions">
-            <button type="button" class="iconbtn" data-action="move-link" data-i="${i}" data-dir="-1" title="Move up">▲</button>
-            <button type="button" class="iconbtn" data-action="move-link" data-i="${i}" data-dir="1" title="Move down">▼</button>
-            <button type="button" class="iconbtn" data-action="del-link" data-i="${i}" title="Remove">✕</button>
-          </div>
-        </div>`
-          )
-          .join("") ||
-        `<p class="sub" style="margin:0;">No links yet — add your first one below.</p>`;
-      const quickTypes = [
-        ["whatsapp", "WhatsApp"],
-        ["wifi", "Guest Wi-Fi"],
-        ["instagram", "Instagram"],
-        ["linkedin", "LinkedIn"],
-        ["website", "Website"],
-        ["phone", "Phone"],
-        ["email", "Email"],
-      ];
-      main = `
-        <h2>Links</h2>
-        <p class="sub">Add as many links as you want and reorder them anytime. Your phone, email, WhatsApp, and website also power your Quick-Tap Dock.</p>
-        <div class="panel">${items}</div>
-        <div class="panel">
-          <label class="panel-section-label">QUICK-ADD PLATFORM</label>
-          <div class="preset-chips" style="margin-bottom:16px;">
-            ${quickTypes
-              .map(
-                ([id, label]) =>
-                  `<button type="button" class="preset-chip" data-action="quick-link-type" data-linktype="${id}" data-linklabel="${label}">+ ${label}</button>`
-              )
-              .join("")}
-          </div>
-          <form data-form="add-link" id="add-link-form">
-            <div class="row2">
-              <div class="field"><label>Type</label>
-                <select name="type">${LINK_TYPES.map(
-                  (t) => `<option value="${t[0]}">${t[1]}</option>`
-                ).join("")}</select>
-              </div>
-              <div class="field"><label>Label</label><input name="label" placeholder="e.g. Call me"></div>
+      /* ============================ Links ============================ */
+      title = "Links";
+      sub = "Every link is a row on your card. Add as many as you like and put the important ones first.";
+      const links = a.links || [];
+      const newType = LINK_TYPES.some((t) => t[0] === state.newLinkType) ? state.newLinkType : "whatsapp";
+      const typeName = (/** @type {string} */ id) => (LINK_TYPES.find((t) => t[0] === id) || [])[1] || "Link";
+
+      const rows = links
+        .map(
+          /** @param {any} l @param {number} i */
+          (l, i) => `
+          <div class="dx-row dx-item dx-linkrow">
+            ${dxLinkIcon(l.type)}
+            <div class="dx-item-fields">
+              <input class="dx-inline is-name" data-linkfield="label" data-i="${i}" value="${esc(l.label || "")}" placeholder="${esc(
+                typeName(l.type)
+              )}" aria-label="Link label">
+              <input class="dx-inline is-desc" data-linkfield="url" data-i="${i}" value="${esc(l.url || "")}" placeholder="${esc(
+                (LINK_HINTS[l.type] || LINK_HINTS.link).ph
+              )}" aria-label="${esc(typeName(l.type))} link" spellcheck="false">
             </div>
-            <div class="field"><label>Value (number, email, or URL)</label><input name="url" placeholder="+94 729999245 / yourprofile" required></div>
+            <div class="dx-item-actions">
+              <span class="dx-ib-group">
+                ${iconBtn(DASH_ICON.up, "move-link", "Move up", `data-i="${i}" data-dir="-1" ${i === 0 ? "disabled" : ""}`)}
+                ${iconBtn(DASH_ICON.down, "move-link", "Move down", `data-i="${i}" data-dir="1" ${i === links.length - 1 ? "disabled" : ""}`)}
+                ${iconBtn(DASH_ICON.trash, "del-link", "Remove", `data-i="${i}"`)}
+              </span>
+            </div>
+          </div>`
+        )
+        .join("");
+
+      const listBlock = sec(
+        "Your links",
+        `<div class="dx-tile">${
+          rows ||
+          `<div class="dx-row dx-empty">
+            <span class="dx-ic">${DASH_ICON.links}</span>
+            <span class="dx-row-text"><b>No links yet</b><span>Pick a platform below to add your first one.</span></span>
+          </div>`
+        }</div>`,
+        {
+          spot: "links",
+          aside: links.length ? `<span class="dx-aside">${links.length} link${links.length === 1 ? "" : "s"} · edit in place</span>` : "",
+        }
+      );
+
+      const addBlock = sec(
+        "Add a link",
+        `<form data-form="add-link" id="add-link-form" class="dx-tile">
+          <div class="dx-row dx-platforms" role="group" aria-label="Link type">
+            ${LINK_TYPES.map(
+              ([id, label]) => `
+            <button type="button" class="dx-platform ${newType === id ? "is-on" : ""}" data-action="quick-link-type" data-linktype="${id}" aria-pressed="${
+              newType === id
+            }" title="${esc(label)}">
+              ${dxLinkIcon(id)}<span>${esc(label)}</span>
+            </button>`
+            ).join("")}
+            <input type="hidden" name="type" value="${newType}">
+          </div>
+          <label class="dx-row dx-field"><span class="dx-key">Label</span><input class="dx-input" name="label" placeholder="${esc(
+            typeName(newType)
+          )}" data-link-label></label>
+          <label class="dx-row dx-field"><span class="dx-key" data-link-key>${esc(typeName(newType))}</span><input class="dx-input" name="url" placeholder="${esc(
+            LINK_HINTS[newType].ph
+          )}" required spellcheck="false" autocapitalize="none"></label>
+          <div class="dx-row dx-row-foot">
+            <span class="dx-foot-note" data-link-hint>${esc(LINK_HINTS[newType].hint)}</span>
             <button class="btn btn-primary" type="submit">Add link</button>
-          </form>
-        </div>`;
+          </div>
+        </form>`,
+        {
+          spot: "links",
+          hint: "A WhatsApp link also adds a WhatsApp shortcut to the bar at the bottom of your card. Write a label like “Instagram · @you” to show a second line.",
+        }
+      );
+
+      main = `${listBlock}${addBlock}`;
     } else if (tab === "design") {
-      const accentHex = accentOf(a);
+      /* ============================ Design ============================ */
+      title = "Design";
+      sub = "Finish, colour and type. Every choice shows on the phone straight away.";
       const curStyle = a.cardStyle || "obsidian";
       const curTap = a.tapEffect || "pulse";
       const curShape = a.avatarShape || "circle";
-      main = `
-        <h2>Theme Studio</h2>
-        <p class="sub">Craft how your card looks and animates the moment someone taps your NFC card.</p>
-        <div class="panel">
-          <label class="panel-section-label">CARD FINISH &amp; THEME</label>
-          <div class="theme-cards-grid">
-            ${CARD_THEMES.map(
-              (t) => `
-              <div class="theme-card-opt ${
-                curStyle === t.id ? "active" : ""
-              }" data-action="set-cardstyle" data-cardstyle="${t.id}">
-                <div class="theme-card-preview" style="background:${
-                  t.previewBg
-                };border-color:${t.previewBorder};color:${t.previewText}">
-                  <span class="tcp-dot" style="background:${accentHex}"></span>
-                  <span class="tcp-lines"><i></i><i></i></span>
-                </div>
-                <div class="theme-card-name">${t.label}</div>
-                <div class="theme-card-desc">${t.desc}</div>
-              </div>`
-            ).join("")}
-          </div>
-        </div>
-        <div class="panel">
-          <label class="panel-section-label">NFC TAP OPENING ANIMATION</label>
-          <div class="tap-effects-grid">
-            ${TAP_EFFECTS.map(
-              (eff) => `
-              <div class="tap-eff-opt ${
-                curTap === eff.id ? "active" : ""
-              }" data-action="set-tapeffect" data-tapeffect="${eff.id}">
-                <div class="tap-eff-name">${eff.label}</div>
-                <div class="tap-eff-desc">${eff.desc}</div>
-              </div>`
-            ).join("")}
-          </div>
-          <div class="sub" style="margin:10px 0 0;">Click <b>Replay NFC Tap</b> above the phone preview to test your opening animation.</div>
-        </div>
-        <div class="panel">
-          <label class="panel-section-label">ACCENT COLOUR</label>
-          <div class="swatches">
+      const customAccent = Boolean(a.theme && a.theme[0] === "#");
+      const bgPresets = ["#FFFFFF", "#0B0B0D", "#F4EFE6", "#101820"];
+      const customBg = Boolean(a.cardBg && !bgPresets.includes(a.cardBg));
+      const shapes = AVATAR_SHAPES.filter((sh) => sh.id !== "poster" || (!isBiz && !isMenuOnly));
+
+      const finishBlock = sec(
+        "Finish",
+        `<div class="dx-opts dx-opts-5">
+          ${CARD_THEMES.map(
+            (t) => `
+          <button type="button" class="dx-opt ${curStyle === t.id ? "is-on" : ""}" data-action="set-cardstyle" data-cardstyle="${t.id}" aria-pressed="${
+            curStyle === t.id
+          }">
+            <span class="dx-mini mini-${t.id}" style="--mini-bg:${t.bg};--mini-ink:${t.ink};--accent:${accentHex}">
+              <i class="m-av"></i><i class="m-l1"></i><i class="m-l2"></i><i class="m-row"></i><i class="m-btn"></i>
+            </span>
+            <b>${t.label}</b>
+            <span>${t.desc}</span>
+            ${check}
+          </button>`
+          ).join("")}
+        </div>`,
+        { hint: a.cardBg ? "A custom background is on, so the finish only changes the texture. Reset the background below to see the finish colours." : "" }
+      );
+
+      const accentBlock = sec(
+        "Accent colour",
+        `<div class="dx-tile dx-pad">
+          <div class="dx-swatches">
             ${THEMES.map(
               (t) =>
-                `<div class="swatch ${
-                  a.theme === t.id ? "active" : ""
-                }" style="background:${
+                `<button type="button" class="dx-swatch ${a.theme === t.id ? "is-on" : ""}" style="--sw:${t.hex};--sw-ink:${onAccentFor(
                   t.hex
-                }" data-action="set-theme" data-theme="${t.id}"></div>`
+                )}" data-action="set-theme" data-theme="${t.id}" title="${t.id}" aria-label="${t.id}" aria-pressed="${a.theme === t.id}">${DASH_ICON.check}</button>`
             ).join("")}
-            <label class="swatch custom-swatch ${
-              a.theme && a.theme[0] === "#" ? "active" : ""
-            }" style="background:${
-              a.theme && a.theme[0] === "#"
-                ? a.theme
-                : "conic-gradient(red,yellow,lime,cyan,blue,magenta,red)"
+            <label class="dx-swatch is-custom ${customAccent ? "is-on" : ""}" style="${
+              customAccent ? `--sw:${esc(a.theme)};--sw-ink:${onAccentFor(a.theme)}` : ""
             }" title="Custom colour">
-              <input type="color" data-action="set-custom-theme" value="${
-                a.theme && a.theme[0] === "#" ? a.theme : "#C68B59"
-              }" style="opacity:0;width:100%;height:100%;cursor:pointer;">
+              ${customAccent ? DASH_ICON.check : DASH_ICON.plus}
+              <input type="color" data-action="set-custom-theme" value="${customAccent ? esc(a.theme) : "#C68B59"}" aria-label="Custom accent colour">
             </label>
           </div>
-        </div>
-        <div class="panel">
-          <label class="panel-section-label">BUTTON STYLE &amp; AVATAR FRAME</label>
-          <div class="style-options-grid">
-            ${BUTTON_STYLES.map(
-              (bs) => `
-              <div class="style-opt ${
-                (a.buttonStyle || "outline") === bs.id ? "active" : ""
-              }" data-action="set-btnstyle" data-style="${bs.id}">
-                <div class="style-opt-preview"><span class="mini-btn ${
-                  bs.id
-                }" style="--accent:${accentHex}">Link</span></div>
-                <div class="style-opt-label">${bs.label}</div>
-              </div>`
-            ).join("")}
-          </div>
-          <div class="style-options" style="margin-top:14px;">
-            ${AVATAR_SHAPES.map(
+        </div>`,
+        { hint: "Used for the main button, highlights and your banner art." }
+      );
+
+      const fontBlock = sec(
+        "Typeface",
+        `<div class="dx-opts dx-opts-7">
+          ${CARD_FONTS.map(
+            (f) => `
+          <button type="button" class="dx-opt dx-opt-font ${(a.cardFont || "system") === f.id ? "is-on" : ""}" data-action="set-cardfont" data-font="${f.id}" aria-pressed="${
+            (a.cardFont || "system") === f.id
+          }">
+            <span class="dx-aa" style='${f.preview}'>Aa</span>
+            <b>${f.label}</b>
+            ${check}
+          </button>`
+          ).join("")}
+        </div>`,
+        { hint: "Serif, mono and dot-matrix style the headlines; small text stays easy to read." }
+      );
+
+      const headerBlock = sec(
+        "Header",
+        `<div class="dx-sublabel">${isBiz || isMenuOnly ? "Logo shape" : "Photo style"}</div>
+        <div class="dx-opts dx-opts-3">
+          ${shapes
+            .map(
               (sh) => `
-              <div class="style-opt ${
-                curShape === sh.id ? "active" : ""
-              }" data-action="set-avatarshape" data-shape="${sh.id}">
-                <div class="style-opt-preview"><span class="mini-avatar-shape shape-${
-                  sh.id
-                }" style="border-color:${accentHex}"></span></div>
-                <div class="style-opt-label">${sh.label} Avatar</div>
-              </div>`
-            ).join("")}
-          </div>
+          <button type="button" class="dx-opt dx-opt-row ${curShape === sh.id ? "is-on" : ""}" data-action="set-avatarshape" data-shape="${sh.id}" aria-pressed="${
+            curShape === sh.id
+          }">
+            <span class="dx-shape shape-${sh.id}"></span>
+            <b>${sh.id === "poster" ? "Full poster" : sh.label}</b>
+            ${check}
+          </button>`
+            )
+            .join("")}
         </div>
-        <div class="panel">
-          <label class="panel-section-label">BANNER VECTOR ART</label>
-          <div class="lineart-options">
-            ${LINE_ART_OPTIONS.map(
-              ([id, label]) => `
-              <div class="lineart-opt ${
-                (a.lineArt || "none") === id ? "active" : ""
-              }" data-action="set-lineart" data-lineart="${id}">
-                <div class="lineart-opt-preview" style="color:${accentHex}">${
-                  id === "none"
-                    ? '<span class="lineart-none">—</span>'
-                    : lineArtSvg(id)
-                }</div>
-                <div class="lineart-opt-label">${label}</div>
-              </div>`
-            ).join("")}
-          </div>
-          <div class="sub" style="margin:10px 0 0;">Shows in the banner area — hidden automatically if you've uploaded a cover photo.</div>
-        </div>
-        <div class="panel">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
-            <label class="panel-section-label" style="margin:0;">CARD BACKGROUND OVERRIDE</label>
-            ${
-              a.cardBg
-                ? `<button type="button" class="preset-chip" data-action="set-cardbg" data-bg="">Reset to Theme</button>`
-                : ""
-            }
-          </div>
-          <div class="swatches">
-            <div class="swatch ${
-              !a.cardBg ? "active" : ""
-            }" style="background:#16181D;border:1px solid var(--hair);" data-action="set-cardbg" data-bg="" title="Theme default"></div>
-            <div class="swatch ${
-              a.cardBg === "#FFFFFF" ? "active" : ""
-            }" style="background:#FFFFFF;" data-action="set-cardbg" data-bg="#FFFFFF"></div>
-            <div class="swatch ${
-              a.cardBg === "#0B0B0D" ? "active" : ""
-            }" style="background:#0B0B0D;" data-action="set-cardbg" data-bg="#0B0B0D"></div>
-            <div class="swatch ${
-              a.cardBg === "#F4EFE6" ? "active" : ""
-            }" style="background:#F4EFE6;" data-action="set-cardbg" data-bg="#F4EFE6"></div>
-            <div class="swatch ${
-              a.cardBg === "#101820" ? "active" : ""
-            }" style="background:#101820;" data-action="set-cardbg" data-bg="#101820"></div>
-            <label class="swatch custom-swatch ${
-              a.cardBg &&
-              !["", "#FFFFFF", "#0B0B0D", "#F4EFE6", "#101820"].includes(a.cardBg)
-                ? "active"
-                : ""
-            }" style="background:${
-              a.cardBg &&
-              !["", "#FFFFFF", "#0B0B0D", "#F4EFE6", "#101820"].includes(a.cardBg)
-                ? a.cardBg
-                : "conic-gradient(red,yellow,lime,cyan,blue,magenta,red)"
+        <div class="dx-sublabel">Banner art</div>
+        <div class="dx-opts dx-opts-4">
+          ${LINE_ART_OPTIONS.map(
+            ([id, label]) => `
+          <button type="button" class="dx-opt dx-opt-art ${(a.lineArt || "none") === id ? "is-on" : ""}" data-action="set-lineart" data-lineart="${id}" aria-pressed="${
+            (a.lineArt || "none") === id
+          }">
+            <span class="dx-art" style="color:${accentHex}">${id === "none" ? "" : lineArtSvg(id)}</span>
+            <b>${label}</b>
+            ${check}
+          </button>`
+          ).join("")}
+        </div>`,
+        {
+          spot: "top",
+          hint: a.coverPhotoUrl
+            ? "Banner art is hidden while a cover photo is set — remove the cover in Profile to see it."
+            : curShape === "poster" && !a.avatarUrl
+              ? "Full poster needs a profile photo — upload one in Profile."
+              : "Banner art draws behind your name when there’s no cover photo.",
+        }
+      );
+
+      const linkStyleBlock = !isMenuOnly
+        ? sec(
+            "Links style",
+            `<div class="dx-opts dx-opts-4">
+              ${BUTTON_STYLES.map(
+                (bs) => `
+              <button type="button" class="dx-opt dx-opt-links ${(a.buttonStyle || "outline") === bs.id ? "is-on" : ""}" data-action="set-btnstyle" data-style="${bs.id}" aria-pressed="${
+                (a.buttonStyle || "outline") === bs.id
+              }">
+                <span class="dx-linkmini is-${bs.id}" style="--accent:${accentHex}"><i></i><i></i></span>
+                <b>${bs.id === "outline" ? "Grouped" : bs.id === "filled" ? "Tinted" : bs.id === "glass" ? "Frosted" : "Pills"}</b>
+                ${check}
+              </button>`
+              ).join("")}
+            </div>`,
+            { spot: "links" }
+          )
+        : "";
+
+      const bgSwatch = (/** @type {string} */ hex, /** @type {string} */ label) =>
+        `<button type="button" class="dx-swatch ${(a.cardBg || "") === hex ? "is-on" : ""}" style="--sw:${hex || "#0d0d0f"};--sw-ink:${
+          contrastTextFor(hex || "#0d0d0f").text
+        }" data-action="set-cardbg" data-bg="${hex}" title="${label}" aria-label="${label}" aria-pressed="${(a.cardBg || "") === hex}">${
+          DASH_ICON.check
+        }</button>`;
+      const bgBlock = sec(
+        "Background",
+        `<div class="dx-tile dx-pad">
+          <div class="dx-swatches">
+            ${bgSwatch("", "Use the finish colour")}
+            ${bgSwatch("#FFFFFF", "White")}
+            ${bgSwatch("#0B0B0D", "Black")}
+            ${bgSwatch("#F4EFE6", "Paper")}
+            ${bgSwatch("#101820", "Midnight")}
+            <label class="dx-swatch is-custom ${customBg ? "is-on" : ""}" style="${
+              customBg ? `--sw:${esc(a.cardBg)};--sw-ink:${contrastTextFor(a.cardBg).text}` : ""
             }" title="Custom background">
-              <input type="color" data-action="set-custom-cardbg" value="${
-                a.cardBg && a.cardBg[0] === "#" ? a.cardBg : "#16181D"
-              }" style="opacity:0;width:100%;height:100%;cursor:pointer;">
+              ${customBg ? DASH_ICON.check : DASH_ICON.plus}
+              <input type="color" data-action="set-custom-cardbg" value="${a.cardBg && a.cardBg[0] === "#" ? esc(a.cardBg) : "#16181D"}" aria-label="Custom background colour">
             </label>
           </div>
-          <div class="sub" style="margin:10px 0 0;">Text colour adjusts automatically so it stays readable.</div>
-        </div>
-        <div class="panel">
-          <label class="panel-section-label">CARD TYPOGRAPHY</label>
-          <div class="font-options">
-            ${CARD_FONTS.map(
-              (f) => `
-              <div class="font-opt ${
-                (a.cardFont || "system") === f.id ? "active" : ""
-              }" data-action="set-cardfont" data-font="${f.id}">
-                <div class="font-opt-preview" style='${f.preview}'>Aa</div>
-                <div class="font-opt-label">${f.label}</div>
-              </div>`
-            ).join("")}
-          </div>
-        </div>`;
+        </div>`,
+        {
+          aside: a.cardBg ? `<button type="button" class="dx-aside-btn" data-action="set-cardbg" data-bg="">Reset to finish</button>` : "",
+          hint: "Overrides the finish colour. Text switches between light and dark so it stays readable.",
+        }
+      );
+
+      const tapBlock = sec(
+        "Opening animation",
+        `<div class="dx-tile">
+          ${TAP_EFFECTS.map(
+            (eff) => `
+          <button type="button" class="dx-row dx-choice ${curTap === eff.id ? "is-on" : ""}" data-action="set-tapeffect" data-tapeffect="${eff.id}" aria-pressed="${
+            curTap === eff.id
+          }">
+            <span class="dx-row-text"><b>${eff.label}</b><span>${eff.desc}</span></span>
+            <span class="dx-radio" aria-hidden="true">${DASH_ICON.check}</span>
+          </button>`
+          ).join("")}
+        </div>`,
+        { hint: "How the page arrives after an NFC tap. Choosing one replays it on the phone." }
+      );
+
+      main = `${finishBlock}${accentBlock}${fontBlock}${headerBlock}${linkStyleBlock}${bgBlock}${tapBlock}`;
     } else if (tab === "share") {
+      /* ============================ Share ============================ */
+      title = "Share";
+      sub = "One permanent link. Write it to your NFC card once — every edit after that shows up automatically.";
+      const waText = encodeURIComponent(`${a.displayName || "My card"} — ${publicUrl}`);
       main = `
-        <h2>Share &amp; NFC Setup</h2>
-        <p class="sub">This is the permanent link to program onto your Lunex NFC card or print as a QR code.</p>
-        <div class="panel share-box" style="align-items:stretch;text-align:left;">
-          <div class="link-copy"><span>${esc(
-            publicUrl
-          )}</span><button type="button" class="iconbtn" data-action="copy-link" title="Copy">⧉</button></div>
-          <div style="text-align:center;"><div id="qr-holder"></div></div>
-          <div class="share-btn-row" style="margin-top:16px;">
-            <a class="btn btn-primary btn-block" href="${esc(
-              publicUrl
-            )}" target="_blank" rel="noopener">Open live card</a>
-            <button type="button" class="btn btn-ghost btn-block" data-action="download-qr">Download QR PNG</button>
-            <button type="button" class="btn btn-ghost btn-block" data-action="dl-vcard-dash">Download vCard</button>
-          </div>
-        </div>
-        <div class="panel">
-          <label class="panel-section-label">HOW TO WRITE TO YOUR NFC CARD</label>
-          <div class="nfc-guide-steps">
-            <div class="nfc-guide-step"><span>01</span><div>Open <b>NFC Tools</b> on iPhone or Android and tap <b>Write → Add a record → URL / URI</b>.</div></div>
-            <div class="nfc-guide-step"><span>02</span><div>Paste your live link above, tap <b>Write</b>, and hold your Lunex NFC card to the back of your phone.</div></div>
-            <div class="nfc-guide-step"><span>03</span><div>Every future profile edit, theme change, or menu update syncs instantly without rewriting.</div></div>
-          </div>
-        </div>`;
+        ${sec(
+          "Your link",
+          `<div class="dx-tile">
+            <div class="dx-row dx-linkbar">
+              <span class="dx-ic">${DASH_ICON.lock}</span>
+              <span class="dx-url" title="${esc(publicUrl)}">${esc(publicUrl)}</span>
+              <button type="button" class="btn btn-primary btn-sm" data-action="copy-link">${DASH_ICON.copy}Copy</button>
+            </div>
+            <a class="dx-row dx-nav-row" href="${esc(publicUrl)}" target="_blank" rel="noopener">
+              <span class="dx-ic">${DASH_ICON.open}</span>
+              <span class="dx-row-text"><b>Open live card</b><span>See exactly what people get when they tap.</span></span>
+              <span class="dx-row-end">${GLYPH.chev}</span>
+            </a>
+            <button type="button" class="dx-row dx-nav-row" data-action="share-my-link">
+              <span class="dx-ic">${DASH_ICON.share}</span>
+              <span class="dx-row-text"><b>Share…</b><span>Send the link from this device.</span></span>
+              <span class="dx-row-end">${GLYPH.chev}</span>
+            </button>
+            <a class="dx-row dx-nav-row" href="https://wa.me/?text=${waText}" target="_blank" rel="noopener">
+              <span class="dx-ic is-brand">${brandSvg("whatsapp")}</span>
+              <span class="dx-row-text"><b>Send on WhatsApp</b><span>Opens a chat with your link ready.</span></span>
+              <span class="dx-row-end">${GLYPH.chev}</span>
+            </a>
+          </div>`
+        )}
+        ${sec(
+          "QR code & contact file",
+          `<div class="dx-tile">
+            <div class="dx-row dx-qr">
+              <div class="dx-qr-box"><div id="qr-holder"></div></div>
+              <div class="dx-qr-side">
+                <span class="dx-row-text"><b>Scan to open</b><span>Print it on a table tent, a receipt or a poster. It points to the same link.</span></span>
+                <span class="dx-row-btns">
+                  <button type="button" class="btn btn-ghost btn-sm" data-action="download-qr">${DASH_ICON.download}QR as PNG</button>
+                  ${
+                    isMenuOnly
+                      ? ""
+                      : `<button type="button" class="btn btn-ghost btn-sm" data-action="dl-vcard-dash">${DASH_ICON.download}vCard (.vcf)</button>`
+                  }
+                </span>
+              </div>
+            </div>
+          </div>`
+        )}
+        ${sec(
+          "Write it to your NFC card",
+          `<div class="dx-tile">
+            ${[
+              ["Open <b>NFC Tools</b> on iPhone or Android", "Tap Write → Add a record → URL / URI."],
+              ["Paste your link and tap <b>Write</b>", "Hold your Lunex card to the back of the phone until it confirms."],
+              ["That’s it — you never rewrite it", "Profile, menu and design changes sync on their own."],
+            ]
+              .map(
+                ([head, detail], i) => `
+            <div class="dx-row">
+              <span class="dx-ic dx-num">${i + 1}</span>
+              <span class="dx-row-text"><b>${head}</b><span>${detail}</span></span>
+            </div>`
+              )
+              .join("")}
+          </div>`,
+          { hint: "Cards ordered from Lunex arrive already written with this link." }
+        )}`;
     } else if (tab === "analytics") {
+      /* ============================ Analytics ============================ */
+      title = "Analytics";
+      sub = isMenuOnly ? "How often your menu is opened." : "What people tap, and who shared their details with you.";
       const an = a.analytics || { actions: {}, links: {} };
       const act = an.actions || {};
       const lnk = an.links || {};
       const leads = Array.isArray(a.leads) ? a.leads : [];
+      const views = a.views || 0;
+      const num = (/** @type {any} */ n) => Number(n) || 0;
 
-      const actionRows = [
-        { label: "Save Contact (.vcf)", count: act.vcard || 0 },
-        { label: "Quick Dock · Call", count: act.quick_phone || 0 },
-        { label: "Quick Dock · Email", count: act.quick_email || 0 },
-        { label: "Quick Dock · WhatsApp", count: act.quick_whatsapp || 0 },
-        { label: "Quick Dock · Website", count: act.quick_website || 0 },
+      /** @type {Array<[string, string, string]>} */
+      const actionDefs = [
+        ["review", "Google review prompt", DASH_ICON.star],
+        ["spotlight", a.ctaLabel ? `Featured · ${a.ctaLabel}` : "Featured button", DASH_ICON.bolt],
+        ["vcard", "Save contact", DASH_ICON.profile],
+        ["directions", "Directions", DASH_ICON.pin],
+        ["quick_phone", "Call shortcut", DASH_ICON.phone],
+        ["quick_whatsapp", "WhatsApp shortcut", DASH_ICON.chat],
+        ["quick_email", "Email shortcut", DASH_ICON.mail],
+        ["quick_website", "Website shortcut", GLYPH.globe],
+        ["info_phone", "Contact row · Phone", DASH_ICON.phone],
+        ["info_email", "Contact row · Email", DASH_ICON.mail],
+        ["info_website", "Contact row · Website", GLYPH.globe],
       ];
-      if (a.accountType === "business") {
-        actionRows.unshift({ label: "Google Review Button", count: act.review || 0 });
-        actionRows.push({ label: "Get Directions", count: act.directions || 0 });
-      }
-      if (a.ctaLabel) {
-        actionRows.push({ label: `Spotlight · ${a.ctaLabel}`, count: act.spotlight || 0 });
-      }
+      const always = new Set(["vcard", "quick_phone"]);
+      if (isBiz) ["review", "directions"].forEach((k) => always.add(k));
+      if (a.ctaLabel) always.add("spotlight");
+      const actionRows = actionDefs
+        .filter(([key]) => always.has(key) || num(act[key]) > 0)
+        .map(([key, label, icon]) => ({ label, count: num(act[key]), icon: `<span class="dx-ic">${icon}</span>`, badge: "" }));
 
-      const linkRows = (a.links || []).map((l) => {
+      const linkRows = (a.links || []).map((/** @type {any} */ l) => {
         const key = l.id || l.label || l.type;
         const typeLab = (LINK_TYPES.find((t) => t[0] === l.type) || [])[1] || "Link";
         return {
-          label: l.label || typeLab,
-          type: typeLab,
-          count: lnk[key] || 0,
+          label: String(l.label || typeLab).split(" · ")[0],
+          badge: l.label && String(l.label).split(" · ")[0] !== typeLab ? typeLab : "",
+          count: num(lnk[key]),
+          icon: dxLinkIcon(l.type),
         };
       });
 
-      const totalButtonTaps =
-        Object.values(act).reduce((s, n) => s + (Number(n) || 0), 0) +
-        Object.values(lnk).reduce((s, n) => s + (Number(n) || 0), 0);
-      const maxCount = Math.max(
-        1,
-        ...actionRows.map((r) => r.count),
-        ...linkRows.map((r) => r.count)
-      );
+      const byCount = (/** @type {{count: number}} */ x, /** @type {{count: number}} */ y) => y.count - x.count;
+      linkRows.sort(byCount);
+      actionRows.sort(byCount);
 
-      const renderBarRow = (label, count, badge = "") => {
-        const pct = Math.round((count / maxCount) * 100);
-        return `
-          <div class="an-row">
-            <div class="an-row-head">
-              <span class="an-row-label">${esc(label)}${
-                badge ? ` <span class="an-type-badge">${esc(badge)}</span>` : ""
-              }</span>
-              <span class="an-row-count">${count}</span>
+      const totalButtonTaps =
+        Object.values(act).reduce((s, n) => s + num(n), 0) + Object.values(lnk).reduce((s, n) => s + num(n), 0);
+      const maxCount = Math.max(1, ...actionRows.map((r) => r.count), ...linkRows.map((r) => r.count));
+      const rate = views ? Math.round((totalButtonTaps / views) * 100) : null;
+      const showLeads = a.accountType === "personal" || leads.length > 0;
+
+      /** @param {{label: string, count: number, icon: string, badge: string}} r */
+      const barRow = (r) => `
+        <div class="dx-row dx-bar-row" title="${esc(r.label)}: ${r.count.toLocaleString()} tap${r.count === 1 ? "" : "s"}">
+          ${r.icon}
+          <div class="dx-bar-main">
+            <div class="dx-bar-head">
+              <span class="dx-bar-label">${esc(r.label)}${r.badge ? `<em>${esc(r.badge)}</em>` : ""}</span>
+              <span class="dx-bar-count">${r.count.toLocaleString()}</span>
             </div>
-            <div class="an-bar-track"><div class="an-bar-fill" style="width:${pct}%"></div></div>
-          </div>`;
-      };
+            <div class="dx-meter"><i style="width:${r.count ? Math.max(1.5, (r.count / maxCount) * 100).toFixed(1) : 0}%"></i></div>
+          </div>
+        </div>`;
+
+      /** @param {string} value @param {string} label @param {string} note */
+      const stat = (value, label, note) => `
+        <div class="dx-tile dx-stat">
+          <span class="dx-stat-label">${label}</span>
+          <b class="dx-stat-val">${value}</b>
+          <span class="dx-stat-note">${note}</span>
+        </div>`;
 
       const leadsHtml = leads.length
         ? leads
             .slice()
             .reverse()
             .map(
-              (ld, revIdx) => {
+              (/** @type {any} */ ld, /** @type {number} */ revIdx) => {
                 const origIdx = leads.length - 1 - revIdx;
                 const dateStr = ld.createdAt
-                  ? new Date(ld.createdAt).toLocaleDateString(undefined, {
-                      month: "short",
-                      day: "numeric",
-                    })
+                  ? new Date(ld.createdAt).toLocaleDateString(undefined, { month: "short", day: "numeric" })
                   : "";
+                const tel = (ld.phone || "").replace(/[^\d+]/g, "");
                 return `
-              <div class="lead-row">
-                <div class="lead-row-main">
-                  <div class="lead-row-name">${esc(ld.name || "Visitor")} ${
-                  dateStr ? `<span class="lead-date">${esc(dateStr)}</span>` : ""
-                }</div>
-                  <div class="lead-row-meta">
-                    <a href="tel:${esc((ld.phone || "").replace(/[^\d+]/g, ""))}">${esc(
-                  ld.phone || ""
-                )}</a>
-                    ${
-                      ld.email
-                        ? ` · <a href="mailto:${esc(ld.email)}">${esc(ld.email)}</a>`
-                        : ""
-                    }
-                  </div>
-                  ${ld.note ? `<div class="lead-row-note">${esc(ld.note)}</div>` : ""}
+              <div class="dx-row dx-lead">
+                <span class="dx-ic is-round">${esc(initialsOf({ displayName: ld.name || "Visitor" }))}</span>
+                <div class="dx-row-text">
+                  <b>${esc(ld.name || "Visitor")}${dateStr ? `<em>${esc(dateStr)}</em>` : ""}</b>
+                  <span>${ld.phone ? `<a href="tel:${esc(tel)}">${esc(ld.phone)}</a>` : ""}${
+                    ld.phone && ld.email ? " · " : ""
+                  }${ld.email ? `<a href="mailto:${esc(ld.email)}">${esc(ld.email)}</a>` : ""}</span>
+                  ${ld.note ? `<p class="dx-lead-note">${esc(ld.note)}</p>` : ""}
                 </div>
-                <div class="link-actions">
+                <span class="dx-ib-group">
+                  ${ld.phone ? `<a class="dx-ib" href="tel:${esc(tel)}" title="Call" aria-label="Call">${DASH_ICON.phone}</a>` : ""}
                   ${
                     ld.phone
-                      ? `<a class="iconbtn" href="https://wa.me/${esc(
-                          ld.phone.replace(/[^\d]/g, "")
-                        )}" target="_blank" rel="noopener" title="Message on WhatsApp">💬</a>`
+                      ? `<a class="dx-ib" href="https://wa.me/${esc(ld.phone.replace(/[^\d]/g, ""))}" target="_blank" rel="noopener" title="Message on WhatsApp" aria-label="Message on WhatsApp">${GLYPH.whatsapp}</a>`
                       : ""
                   }
-                  <button type="button" class="iconbtn" data-action="del-lead" data-i="${origIdx}" title="Delete contact">✕</button>
-                </div>
+                  ${iconBtn(DASH_ICON.trash, "del-lead", "Delete contact", `data-i="${origIdx}"`)}
+                </span>
               </div>`;
               }
             )
             .join("")
-        : `<p class="sub" style="margin:0;">No contacts captured yet. Visitors on Personal cards can tap <b>Share your contact back</b> to send you their details.</p>`;
+        : `<div class="dx-row dx-empty">
+            <span class="dx-ic">${GLYPH.swap}</span>
+            <span class="dx-row-text"><b>No contacts yet</b><span>${
+"When someone taps the swap button on your card and sends their details, they land here."
+            }</span></span>
+          </div>`;
 
       main = `
-        <h2>Analytics &amp; Leads</h2>
-        <p class="sub">See which buttons visitors tap most and manage contacts shared with you.</p>
-        <div class="an-kpi-grid">
-          <div class="panel an-kpi-card">
-            <div class="an-kpi-val">${a.views || 0}</div>
-            <div class="an-kpi-lab">Total Card Taps</div>
-          </div>
-          <div class="panel an-kpi-card">
-            <div class="an-kpi-val">${totalButtonTaps}</div>
-            <div class="an-kpi-lab">Button &amp; Link Taps</div>
-          </div>
-          <div class="panel an-kpi-card">
-            <div class="an-kpi-val">${leads.length}</div>
-            <div class="an-kpi-lab">Captured Contacts</div>
-          </div>
-        </div>
-        <div class="panel">
-          <label class="panel-section-label">LINK CLICKS</label>
+        <div class="dx-stats">
+          ${stat(views.toLocaleString(), "Card taps", "Times your page was opened")}
           ${
-            linkRows.length
-              ? linkRows.map((r) => renderBarRow(r.label, r.count, r.type)).join("")
-              : `<p class="sub" style="margin:0;">Add links in the Links tab to track clicks here.</p>`
+            isMenuOnly
+              ? stat(String((a.menuItems || []).length), "Menu items", `${(a.menuItems || []).filter((/** @type {any} */ m) => m && m.soldOut).length} marked sold out`)
+              : `${stat(totalButtonTaps.toLocaleString(), "Button & link taps", "Everything tapped on the page")}
+                 ${stat(rate === null ? "—" : rate + "%", "Tap-through", rate === null ? "Shows after your first tap" : "Button taps per 100 opens")}
+                 ${showLeads ? stat(leads.length.toLocaleString(), "Contacts", "People who shared their details") : ""}`
           }
         </div>
-        <div class="panel">
-          <label class="panel-section-label">CARD ACTIONS &amp; QUICK DOCK</label>
-          ${actionRows.map((r) => renderBarRow(r.label, r.count)).join("")}
-        </div>
-        <div class="panel">
-          <label class="panel-section-label">CAPTURED CONTACTS (${leads.length})</label>
-          ${leadsHtml}
-        </div>`;
+        ${
+          isMenuOnly
+            ? ""
+            : `${sec(
+                "Links",
+                `<div class="dx-tile">${
+                  linkRows.length
+                    ? linkRows.map(barRow).join("")
+                    : `<div class="dx-row dx-empty"><span class="dx-ic">${DASH_ICON.links}</span><span class="dx-row-text"><b>No links to track</b><span>Add links in the Links tab and their taps show here.</span></span></div>`
+                }</div>`,
+                { aside: `<span class="dx-aside">Taps, most first</span>` }
+              )}
+              ${sec("Buttons & shortcuts", `<div class="dx-tile">${actionRows.map(barRow).join("")}</div>`, {
+                aside: `<span class="dx-aside">Taps, most first</span>`,
+              })}
+              ${
+                showLeads
+                  ? sec("Contacts shared with you", `<div class="dx-tile">${leadsHtml}</div>`, {
+                      aside: leads.length
+                        ? `<button type="button" class="dx-aside-btn" data-action="export-leads">${DASH_ICON.download}Export CSV</button>`
+                        : "",
+                    })
+                  : ""
+              }`
+        }`;
     } else if (tab === "account") {
+      /* ============================ Account ============================ */
+      title = "Account";
+      sub = "Your login and how this editor looks.";
       main = `
-        <h2>Account</h2>
-        <p class="sub">Manage your login for <b style="color:var(--text);font-weight:600;">${esc(
-          a.username
-        )}</b>.</p>
-        <div class="panel">
-          <form data-form="change-password">
-            <div class="field"><label>Current password</label><input type="password" name="current" autocomplete="current-password" required></div>
-            <div class="field"><label>New password</label><input type="password" name="new1" autocomplete="new-password" minlength="4" required></div>
-            <div class="field"><label>Confirm new password</label><input type="password" name="new2" autocomplete="new-password" minlength="4" required></div>
-            ${
-              state.accountError
-                ? `<div class="err-msg">${esc(state.accountError)}</div>`
-                : ""
-            }
-            <button class="btn btn-primary" type="submit">Update password</button>
-          </form>
-        </div>
-        <div class="panel" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
-          <div>
-            <div style="font-weight:600;color:var(--text);">Signed in as @${esc(a.username)}</div>
-            <div class="sub" style="margin:4px 0 0;">Sign out of this browser session and return to the Lunex website.</div>
-          </div>
-          <button type="button" class="btn btn-ghost" data-action="logout">Log out</button>
-        </div>`;
+        ${sec(
+          "Signed in",
+          `<div class="dx-tile">
+            <div class="dx-row">
+              <span class="dx-ic is-round">${a.avatarUrl ? `<img src="${esc(a.avatarUrl)}" alt="">` : esc(initialsOf(a))}</span>
+              <span class="dx-row-text"><b>@${esc(a.username)}</b><span>${pageTypeOf(a.accountType).label} · ${esc(displayUrlFor(a.username))}</span></span>
+              <button type="button" class="btn btn-ghost btn-sm" data-action="logout">${DASH_ICON.logout}Log out</button>
+            </div>
+          </div>`
+        )}
+        ${sec(
+          "Change password",
+          `<form data-form="change-password" class="dx-tile">
+            <label class="dx-row dx-field"><span class="dx-key">Current</span><input class="dx-input" type="password" name="current" autocomplete="current-password" placeholder="Your current password" required></label>
+            <label class="dx-row dx-field"><span class="dx-key">New</span><input class="dx-input" type="password" name="new1" autocomplete="new-password" minlength="4" placeholder="At least 4 characters" required></label>
+            <label class="dx-row dx-field"><span class="dx-key">Confirm</span><input class="dx-input" type="password" name="new2" autocomplete="new-password" minlength="4" placeholder="Type it again" required></label>
+            <div class="dx-row dx-row-foot">
+              ${state.accountError ? `<span class="dx-foot-note err-msg" role="alert">${esc(state.accountError)}</span>` : `<span class="dx-foot-note"></span>`}
+              <button class="btn btn-primary" type="submit">Update password</button>
+            </div>
+          </form>`
+        )}
+        ${sec(
+          "Editor",
+          `<div class="dx-tile">
+            <div class="dx-row">
+              <span class="dx-ic">${state.mode === "light" ? DASH_ICON.sun : DASH_ICON.moon}</span>
+              <span class="dx-row-text"><b>Appearance</b><span>Only changes this editor, not your card.</span></span>
+              <span class="dx-seg is-sm">
+                <button type="button" class="dx-seg-opt ${state.mode !== "light" ? "is-on" : ""}" data-action="set-mode" data-mode="dark" aria-pressed="${state.mode !== "light"}">Dark</button>
+                <button type="button" class="dx-seg-opt ${state.mode === "light" ? "is-on" : ""}" data-action="set-mode" data-mode="light" aria-pressed="${state.mode === "light"}">Light</button>
+              </span>
+            </div>
+            <button type="button" class="dx-row dx-nav-row" data-action="go-home">
+              <span class="dx-ic">${DASH_ICON.home}</span>
+              <span class="dx-row-text"><b>Lunex website</b><span>Order cards and stands, or get help.</span></span>
+              <span class="dx-row-end">${GLYPH.chev}</span>
+            </button>
+          </div>`
+        )}`;
     }
 
+    /* ---------- Shell: side list, editor, phone ---------- */
+    const saveChip = `<span class="dx-save is-${state.saveState}" data-save-state role="status"><i class="dx-dot"></i><span>${
+      SAVE_STATES[state.saveState] || SAVE_STATES.saved
+    }</span></span>`;
+
+    const navRow = (/** @type {{id: string, label: string, icon: string, value: string}} */ t) => `
+      <a class="dx-row dx-nav-row ${tab === t.id ? "is-on" : ""}" data-action="set-tab" data-tab="${t.id}" href="#" ${
+        tab === t.id ? 'aria-current="page"' : ""
+      }>
+        <span class="dx-ic">${t.icon}</span>
+        <span class="dx-row-text"><b>${t.label}</b></span>
+        <span class="dx-row-end">${t.value ? `<span class="dx-nav-val">${esc(t.value)}</span>` : ""}${GLYPH.chev}</span>
+      </a>`;
+
+    const userAvatar = a.avatarUrl ? `<img src="${esc(a.avatarUrl)}" alt="">` : esc(initialsOf(a));
+
+    const readyTile = nextStep
+      ? `<button type="button" class="dx-tile ds-ready" data-action="goto-step" data-tab="${nextStep.tab}" data-focus='${nextStep.focus}'>
+          <span class="ds-ready-top"><b>Setup</b><span>${doneCount} of ${steps.length}</span></span>
+          <span class="dx-meter"><i style="width:${readiness}%"></i></span>
+          <span class="ds-ready-next"><span>Next: ${nextStep.label}</span>${GLYPH.chev}</span>
+        </button>`
+      : `<button type="button" class="dx-tile ds-ready is-done" data-action="set-tab" data-tab="share">
+          <span class="ds-ready-top"><b>Your page is ready</b><span class="dx-dot is-ok"></span></span>
+          <span class="ds-ready-next"><span>Share it or write it to your card</span>${GLYPH.chev}</span>
+        </button>`;
+
+    /** @param {string} screenId @param {string} cls */
+    const phone = (screenId, cls) =>
+      phoneFrameHtml(screenId, renderCardInner(a, { animateSplash: playSplash }), {
+        url: displayUrlFor(a.username),
+        cls,
+      });
+
     const mobilePreviewHtml = state.mobilePreviewOpen
-      ? `<div class="modal-overlay" data-action="close-mobile-preview-backdrop">
+      ? `<div class="modal-overlay dash-preview-modal" data-action="close-mobile-preview-backdrop">
           <div class="mobile-preview-wrap">
             <div class="mobile-preview-head">
-              <span class="preview-label" style="margin:0;">Live NFC Card Preview</span>
-              <div style="display:flex;gap:8px;align-items:center;">
-                <button type="button" class="btn btn-ghost btn-sm" data-action="replay-tap">Replay Tap</button>
-                <button type="button" class="modal-close-btn" data-action="close-mobile-preview" aria-label="Close preview">✕</button>
-              </div>
+              <span class="dx-label"><span>Live preview</span></span>
+              <span class="dx-ib-group">
+                <button type="button" class="dx-chip" data-action="replay-tap">${DASH_ICON.replay}Replay tap</button>
+                ${iconBtn(DASH_ICON.close, "close-mobile-preview", "Close preview")}
+              </span>
             </div>
-            ${phoneFrameHtml(
-              "mobile-preview-screen",
-              renderCardInner(a, { animateSplash: state.replayNonce > 0 }),
-              { url: displayUrlFor(a.username), cls: "dash-phone" }
-            )}
+            ${phone("mobile-preview-screen", "dash-phone is-modal")}
           </div>
         </div>`
       : "";
 
     return `
     <div class="dash">
-      <div class="side">
-        <div class="brand">
-          <span class="brand-mark"><img src="assets/lunex-icon-dark.webp" alt=""></span>
-          <img class="brand-logo brand-logo-wide" style="height:20px;" src="${currentBrandLogo()}" alt="Lunex NFC">
+      <aside class="dash-side">
+        <a class="dash-logo" href="/" data-action="go-home" aria-label="Lunex NFC home"><img src="${currentBrandLogo()}" alt="Lunex NFC"></a>
+        <div class="dx-tile ds-user">
+          <span class="dx-ic is-round">${userAvatar}</span>
+          <span class="dx-row-text"><b>${esc(a.displayName || a.username)}</b><span>@${esc(a.username)} · ${
+            a.accountType === "menu" ? "Menu" : a.accountType === "business" ? "Business" : "Personal"
+          }</span></span>
         </div>
-        <div class="side-user-chip">
-          <span class="side-user-av">${
-            a.avatarUrl
-              ? `<img src="${esc(a.avatarUrl)}" alt="">`
-              : esc(initialsOf(a))
-          }</span>
-          <div class="side-user-meta">
-            <div class="side-user-name">${esc(a.displayName || a.username)}</div>
-            <div class="side-user-handle">@${esc(a.username)}</div>
+        <nav class="dx-tile ds-nav" aria-label="Editor sections">${tabs.map(navRow).join("")}</nav>
+        ${readyTile}
+        <div class="ds-spacer"></div>
+        <div class="ds-foot">
+          ${modeToggleBtn()}
+          <button type="button" class="btn btn-quiet btn-sm" data-action="go-home">Main website</button>
+          <button type="button" class="btn btn-quiet btn-sm" data-action="logout">Log out</button>
+        </div>
+      </aside>
+      <main class="dash-main">
+        <header class="dash-top">
+          <a class="dash-logo is-compact" href="/" data-action="go-home" aria-label="Lunex NFC home"><img src="${currentBrandLogo()}" alt="Lunex NFC"></a>
+          <div class="dash-top-status">${saveChip}</div>
+          <button type="button" class="btn btn-primary btn-sm" data-action="save">Save changes</button>
+        </header>
+        <nav class="dash-tabs" aria-label="Editor sections">
+          ${tabs
+            .map(
+              (t) =>
+                `<a class="dx-chip ${tab === t.id ? "is-on" : ""}" data-action="set-tab" data-tab="${t.id}" href="#" ${
+                  tab === t.id ? 'aria-current="page"' : ""
+                }>${t.label}</a>`
+            )
+            .join("")}
+        </nav>
+        <div class="dash-body ${freshTab ? "is-fresh" : ""}" data-tab="${tab}">
+          <div class="dash-title">
+            <h1>${esc(title)}</h1>
+            <p>${sub}</p>
           </div>
+          ${main}
         </div>
-        ${nav("profile", isMenuOnly ? "Menu Builder" : "Profile", iconWrap("profile"))}
-        ${isMenuOnly ? "" : nav("links", "Links", iconWrap("links"))}
-        ${nav("design", "Theme Studio", iconWrap("design"))}
-        ${nav("analytics", "Analytics", iconWrap("analytics"))}
-        ${nav("share", "Share", iconWrap("share"))}
-        ${nav("account", "Account", iconWrap("account"))}
-        <div class="side-spacer"></div>
-        <div style="display:flex;justify-content:center;margin-bottom:10px;">${modeToggleBtn()}</div>
-        <button type="button" class="btn btn-ghost btn-sm" data-action="save">Save changes</button>
-        <button type="button" class="btn btn-ghost btn-sm" style="margin-top:8px;" data-action="go-home">Main website</button>
-        <button type="button" class="btn btn-ghost btn-sm" style="margin-top:8px;" data-action="logout">Log out</button>
-      </div>
-      <div class="main-col">${overviewStrip}<div class="dash-tab-body">${main}</div></div>
-      <div class="preview-col">
-        <div class="preview-head">
-          <div class="preview-label" style="margin:0;">Live preview</div>
-          <button type="button" class="replay-tap-btn" data-action="replay-tap" title="Replay NFC tap animation">↻ Replay Tap</button>
+      </main>
+      <aside class="dash-preview">
+        <div class="dp-head">
+          <span class="dx-label"><span>Live preview</span></span>
+          <button type="button" class="dx-chip" data-action="replay-tap" title="Replay the NFC tap animation">${DASH_ICON.replay}Replay tap</button>
         </div>
-        ${phoneFrameHtml(
-          "preview-screen",
-          renderCardInner(a, { animateSplash: state.replayNonce > 0 }),
-          { url: displayUrlFor(a.username), cls: "dash-phone" }
-        )}
+        ${phone("preview-screen", "dash-phone")}
+        <div class="dx-tile dp-link">
+          <span class="dp-url">${DASH_ICON.lock}<span>${esc(displayUrlFor(a.username))}</span></span>
+          ${iconBtn(DASH_ICON.copy, "copy-link", "Copy link")}
+          <a class="dx-ib" href="${esc(publicUrl)}" target="_blank" rel="noopener" title="Open live card" aria-label="Open live card">${DASH_ICON.open}</a>
+        </div>
+      </aside>
+      <div class="dash-dock">
+        <button type="button" class="btn btn-primary btn-lg" data-action="open-mobile-preview">${DASH_ICON.eye}Preview card</button>
+        <span class="dash-dock-group">
+          ${iconBtn(DASH_ICON.copy, "copy-link", "Copy link")}
+          <a class="dx-ib" href="${esc(publicUrl)}" target="_blank" rel="noopener" title="Open live card" aria-label="Open live card">${DASH_ICON.open}</a>
+        </span>
       </div>
       ${mobilePreviewHtml}
     </div>`;
@@ -4179,7 +4498,7 @@
   }
 
   function viewLoading() {
-    return `<div class="skeleton-loading">Loading your Lunex NFC card…</div>`;
+    return `<div class="skeleton-loading"><span class="dx-spinner" aria-hidden="true"></span>Opening your Lunex card…</div>`;
   }
 
   /* ===================== Master View Switcher ===================== */
@@ -4196,10 +4515,35 @@
     if (!landingRoot || !portalRoot) return;
 
     const isLanding = state.route === "landing";
+    const isEditor = state.route === "auth" || state.route === "dashboard" || state.route === "loading";
     document.body.classList.toggle(
       "light-mode",
       !isLanding && state.mode === "light" && state.route !== "public"
     );
+    // The editor is a flat page: no video behind it.
+    document.body.classList.toggle("portal-flat", isEditor);
+    document.body.classList.toggle("modal-open", state.route === "dashboard" && state.mobilePreviewOpen);
+
+    // Re-rendering keeps the phone where the customer left it.
+    const keepScroll =
+      state.route === "dashboard" && !state.pendingSplash
+        ? ["#preview-screen", "#mobile-preview-screen"].map((sel) => {
+            const el = $(sel);
+            return el ? el.scrollTop : 0;
+          })
+        : [0, 0];
+
+    // Half-filled "add" forms survive a re-render (a photo upload re-renders the page).
+    /** @type {Record<string, string>} */
+    const drafts = {};
+    if (state.route === "dashboard") {
+      $$("form[data-form] [name]", portalRoot).forEach((el) => {
+        const field = /** @type {HTMLInputElement} */ (el);
+        const form = field.closest("form");
+        if (!form || field.type === "file" || field.type === "password" || field.type === "hidden") return;
+        if (field.value) drafts[`${form.dataset.form}/${field.name}`] = field.value;
+      });
+    }
 
     if (isLanding) {
       landingRoot.hidden = false;
@@ -4217,6 +4561,21 @@
     else if (state.route === "dashboard") portalRoot.innerHTML = viewDashboard();
     else if (state.route === "public") portalRoot.innerHTML = viewPublic();
 
+    if (state.route === "dashboard") {
+      Object.keys(drafts).forEach((key) => {
+        const [formName, fieldName] = key.split("/");
+        const field = /** @type {HTMLInputElement | null} */ (
+          $(`form[data-form="${formName}"] [name="${fieldName}"]`, portalRoot)
+        );
+        if (field && !field.value) field.value = drafts[key];
+      });
+      ["#preview-screen", "#mobile-preview-screen"].forEach((sel, i) => {
+        const el = $(sel);
+        if (el && keepScroll[i]) el.scrollTop = keepScroll[i];
+      });
+    }
+    fitPhones();
+
     if (state.route === "dashboard" && state.dashTab === "share") {
       const holder = $("#qr-holder");
       const QRCtor = /** @type {any} */ (window).QRCode;
@@ -4226,8 +4585,8 @@
         try {
           new QRCtor(holder, {
             text: publicUrl,
-            width: 164,
-            height: 164,
+            width: 168,
+            height: 168,
             colorDark: "#0E0F13",
             colorLight: "#ffffff",
           });
@@ -4236,6 +4595,74 @@
     }
 
     syncCardScrollState();
+  }
+
+  /** Sizes the preview phones to the space they have, so the whole device is always visible. */
+  function fitPhones() {
+    const root = /** @type {HTMLElement | null} */ ($("#portal-root"));
+    if (!root || root.hidden) return;
+    const fit = (/** @type {number} */ h, /** @type {number} */ w, /** @type {number} */ min, /** @type {number} */ max) =>
+      Math.max(min, Math.min(max, h / 876, w / 417)).toFixed(3);
+    const col = $(".dash-preview");
+    const colW = col && col.clientWidth ? col.clientWidth - 48 : 320;
+    root.style.setProperty("--dash-phone-zoom", fit(window.innerHeight - 178, colW, 0.46, 0.82));
+    root.style.setProperty("--modal-phone-zoom", fit(window.innerHeight - 124, window.innerWidth - 40, 0.4, 0.86));
+    const stage = $(".auth-stage");
+    const stageW = stage && stage.clientWidth ? stage.clientWidth - 64 : 360;
+    root.style.setProperty("--auth-phone-zoom", fit(window.innerHeight - 190, stageW, 0.46, 0.84));
+  }
+  window.addEventListener("resize", fitPhones);
+
+  /**
+   * Scrolls the preview phones to the part of the card being edited.
+   * @param {string} spot
+   */
+  function followInPreview(spot) {
+    /** @type {Record<string, string>} */
+    const targets = {
+      review: ".cx-review",
+      menu: ".cx-menu, .menu-section, .menu-pills",
+      contact: ".cx-kv",
+      visit: ".cx-map, .cx-hours",
+      links: ".cx-links",
+      cta: ".cx-row.is-feature",
+    };
+    ["#preview-screen", "#mobile-preview-screen"].forEach((sel) => {
+      const screen = /** @type {HTMLElement | null} */ ($(sel));
+      if (!screen) return;
+      let top = 0;
+      if (spot !== "top") {
+        const el = targets[spot] ? $(targets[spot], screen) : null;
+        if (!el) return;
+        const phone = /** @type {HTMLElement | null} */ (screen.closest(".phone"));
+        const zoom = (phone && parseFloat(getComputedStyle(phone).zoom)) || 1;
+        const delta = (el.getBoundingClientRect().top - screen.getBoundingClientRect().top) / zoom;
+        top = Math.max(0, screen.scrollTop + delta - 150);
+      }
+      if (Math.abs(screen.scrollTop - top) < 24) return;
+      screen.scrollTo({ top, behavior: reducedMotion ? "auto" : "smooth" });
+    });
+  }
+
+  /**
+   * Opens a tab and brings one of its fields into view.
+   * @param {string} tab
+   * @param {string} selector
+   */
+  function goToStep(tab, selector) {
+    state.dashTab = tab;
+    state.accountError = "";
+    renderPortal();
+    const el = /** @type {HTMLElement | null} */ (selector ? $(selector, $(".dash-body") || document) : null);
+    if (!el) {
+      window.scrollTo(0, 0);
+      return;
+    }
+    const block = /** @type {HTMLElement} */ (el.closest(".dx-row") || el);
+    block.scrollIntoView({ block: "center", behavior: reducedMotion ? "auto" : "smooth" });
+    block.classList.add("is-flash");
+    window.setTimeout(() => block.classList.remove("is-flash"), 1600);
+    if (el.matches("input, textarea, select")) el.focus({ preventScroll: true });
   }
 
   /* ===================== Auth & Data Mutations ===================== */
@@ -4534,8 +4961,14 @@
     toast(`Imported ${parsed.length} menu item${parsed.length === 1 ? "" : "s"}.`);
   }
 
+  let saveSeq = 0;
   async function persist() {
+    if (!state.account) return;
+    const seq = ++saveSeq;
+    setSaveState("saving");
     const result = await updateAccount(state.account);
+    // A newer save is already on its way; let that one report.
+    if (seq === saveSeq) setSaveState(result.ok ? "saved" : "error");
     if (!result.ok) {
       toast(
         "Couldn't save: " +
@@ -4572,6 +5005,8 @@
     state.authError = "";
     state.accountError = "";
     state.mobilePreviewOpen = false;
+    state.saveState = "saved";
+    state.shownTab = "";
     state.dashTab = "profile";
     state.route = "landing";
     if (location.search) {
@@ -5241,8 +5676,15 @@
       closeMenu();
       return goLogin();
     }
-    if (action === "toggle-mode") {
-      state.mode = state.mode === "light" ? "dark" : "light";
+    if (action === "toggle-mode" || action === "set-mode") {
+      state.mode =
+        action === "set-mode"
+          ? el.getAttribute("data-mode") === "light"
+            ? "light"
+            : "dark"
+          : state.mode === "light"
+            ? "dark"
+            : "light";
       try {
         localStorage.setItem("lunex_mode", state.mode);
       } catch (_e) {}
@@ -5278,7 +5720,9 @@
       e.preventDefault();
       state.dashTab = el.getAttribute("data-tab") || "profile";
       state.accountError = "";
-      return renderPortal();
+      renderPortal();
+      window.scrollTo(0, 0);
+      return;
     }
     if (action === "logout") return logout();
     if (action === "save") {
@@ -5287,14 +5731,13 @@
     }
     if (action === "set-cardstyle") {
       state.account.cardStyle = el.getAttribute("data-cardstyle") || "obsidian";
-      state.replayNonce++;
       await persist();
       return renderPortal();
     }
     if (action === "set-tapeffect") {
       state.account.tapEffect = el.getAttribute("data-tapeffect") || "pulse";
-      state.replayNonce++;
       await persist();
+      state.pendingSplash = true;
       return renderPortal();
     }
     if (action === "set-avatarshape") {
@@ -5303,7 +5746,7 @@
       return renderPortal();
     }
     if (action === "replay-tap") {
-      state.replayNonce++;
+      state.pendingSplash = true;
       renderPortal();
       const desktopScreen = $("#preview-screen");
       if (desktopScreen) desktopScreen.scrollTop = 0;
@@ -5334,28 +5777,93 @@
     }
     if (action === "quick-link-type") {
       const ltype = el.getAttribute("data-linktype") || "website";
-      const llabel = el.getAttribute("data-linklabel") || "";
+      const lname = (LINK_TYPES.find((t) => t[0] === ltype) || [])[1] || "Link";
+      const hint = LINK_HINTS[ltype] || LINK_HINTS.link;
+      state.newLinkType = ltype;
       const form = /** @type {HTMLFormElement | null} */ ($("#add-link-form"));
       if (form) {
-        const typeEl = /** @type {HTMLSelectElement | null} */ (
-          form.elements.namedItem("type")
-        );
-        const labelEl = /** @type {HTMLInputElement | null} */ (
-          form.elements.namedItem("label")
-        );
-        const urlEl = /** @type {HTMLInputElement | null} */ (
-          form.elements.namedItem("url")
-        );
+        $$(".dx-platform", form).forEach((btn) => {
+          const on = btn === el;
+          btn.classList.toggle("is-on", on);
+          btn.setAttribute("aria-pressed", String(on));
+        });
+        const typeEl = /** @type {HTMLInputElement | null} */ (form.elements.namedItem("type"));
+        const labelEl = /** @type {HTMLInputElement | null} */ (form.elements.namedItem("label"));
+        const urlEl = /** @type {HTMLInputElement | null} */ (form.elements.namedItem("url"));
         if (typeEl) typeEl.value = ltype;
-        if (labelEl) labelEl.value = llabel;
+        if (labelEl) labelEl.placeholder = lname;
+        const keyEl = $("[data-link-key]", form);
+        if (keyEl) keyEl.textContent = lname;
+        const hintEl = $("[data-link-hint]", form);
+        if (hintEl) hintEl.textContent = hint.hint;
         if (urlEl) {
-          urlEl.placeholder =
-            ltype === "wifi"
-              ? "Guest_WiFi · Pass: welcome2026"
-              : "+94 729999245 / yourprofile";
+          urlEl.placeholder = hint.ph;
           urlEl.focus();
         }
       }
+      return;
+    }
+    if (action === "set-account-type") {
+      const next = el.getAttribute("data-type") || "personal";
+      if (next === state.account.accountType) return;
+      state.account.accountType = next;
+      renderPortal();
+      await persist();
+      toast(`Page type set to ${pageTypeOf(next).label.toLowerCase()}.`);
+      return;
+    }
+    if (action === "goto-step") {
+      goToStep(el.getAttribute("data-tab") || "profile", el.getAttribute("data-focus") || "");
+      return;
+    }
+    if (action === "clear-cover") {
+      state.account.coverPhotoUrl = "";
+      renderPortal();
+      await persist();
+      toast("Cover photo removed.");
+      return;
+    }
+    if (action === "share-my-link") {
+      const url = publicUrlFor(state.account.username);
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: state.account.displayName || "Lunex NFC Card", url });
+          return;
+        } catch (_err) {}
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        toast("Link copied.");
+      } catch (_e) {
+        toast(url);
+      }
+      return;
+    }
+    if (action === "export-leads") {
+      const leads = Array.isArray(state.account.leads) ? state.account.leads : [];
+      if (!leads.length) {
+        toast("No contacts to export yet.");
+        return;
+      }
+      // Visitors type these values, so anything a spreadsheet would run as a formula is quoted.
+      const cell = (/** @type {any} */ v) => {
+        let text = String(v == null ? "" : v);
+        if (/^[=+\-@\t\r]/.test(text) && !/^\+?[\d\s().-]+$/.test(text)) text = "'" + text;
+        return `"${text.replace(/"/g, '""')}"`;
+      };
+      const csv = [
+        ["Name", "Phone", "Email", "Note", "Shared on"].join(","),
+        ...leads.map((/** @type {any} */ l) => [l.name, l.phone, l.email, l.note, l.createdAt].map(cell).join(",")),
+      ].join("\r\n");
+      const url = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" }));
+      const dl = document.createElement("a");
+      dl.href = url;
+      dl.download = `lunex-contacts-${state.account.username}.csv`;
+      document.body.appendChild(dl);
+      dl.click();
+      dl.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 4000);
+      toast(`Exported ${leads.length} contact${leads.length === 1 ? "" : "s"}.`);
       return;
     }
     if (action === "toggle-card-qr") {
@@ -5655,7 +6163,7 @@
       return downloadVCard(data);
     }
     if (action === "dl-vcard-demo") {
-      const data = DEMO_PROFILES[state.demoKey] || DEMO_PROFILES.personal;
+      const data = currentCardAccount();
       markContactSaved(el);
       return downloadVCard(data);
     }
@@ -5778,6 +6286,9 @@
     if (!target) return;
     if (target.id === "auth-username") {
       state.authUsername = target.value;
+      // The sample phone shows the address this username would get.
+      const urlEl = $(".auth-phone [data-phone-url]");
+      if (urlEl) urlEl.textContent = displayUrlFor(cleanUsername(target.value) || currentCardAccount().username);
       return;
     }
     if (target.id === "auth-password" || target.id === "auth-confirm-password") {
@@ -5810,11 +6321,36 @@
     if (target.dataset.menufield) {
       const i = parseInt(target.dataset.i || "0", 10);
       state.account.menuItems[i][target.dataset.menufield] = target.value;
+      setSaveState("dirty");
       syncPreviewScreens();
       return;
     }
+    if (target.dataset.linkfield) {
+      const i = parseInt(target.dataset.i || "0", 10);
+      if (state.account.links && state.account.links[i]) {
+        state.account.links[i][target.dataset.linkfield] = target.value;
+        setSaveState("dirty");
+        syncPreviewScreens();
+      }
+      return;
+    }
     const f = target.dataset.field;
-    if (f) setField(f, target.value);
+    if (f) {
+      setField(f, target.value);
+      setSaveState("dirty");
+      if (f === "openingHours") {
+        const hint = $("[data-hours-hint]");
+        if (hint) hint.innerHTML = hoursHintHtml(target.value);
+      }
+    }
+  });
+
+  // Editing a block scrolls the phone to the matching part of the card.
+  document.addEventListener("focusin", (e) => {
+    if (state.route !== "dashboard") return;
+    const target = /** @type {HTMLElement | null} */ (e.target);
+    const spot = target && target.closest ? target.closest("[data-spot]") : null;
+    if (spot) followInPreview(spot.getAttribute("data-spot") || "");
   });
 
   document.addEventListener("change", async (e) => {
@@ -5830,6 +6366,14 @@
       const i = parseInt(target.dataset.i || "0", 10);
       state.account.menuItems[i][target.dataset.menufield] = target.value;
       await persist();
+      return;
+    }
+    if (target.dataset.linkfield) {
+      const i = parseInt(target.dataset.i || "0", 10);
+      if (state.account.links && state.account.links[i]) {
+        state.account.links[i][target.dataset.linkfield] = target.value.trim();
+        await persist();
+      }
       return;
     }
     if (target.dataset.action === "set-custom-theme") {
@@ -5865,7 +6409,7 @@
           "coverPhotoUrl",
           "cover",
           "#cover-upload-status",
-          3.8,
+          1,
           "rect"
         );
       }
