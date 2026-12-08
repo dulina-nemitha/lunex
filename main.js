@@ -1329,6 +1329,8 @@
     authConfirmPassword: "",
     publicError: false,
     signupType: "personal",
+    /** Page designed in the home-page "Design yours" editor, carried into sign-up. */
+    tryDraft: /** @type {Record<string, any> | null} */ (null),
     authError: "",
     username: null,
     account: null,
@@ -1555,13 +1557,21 @@
 
   const SAVED_CAT = "__saved";
 
+  /** The card shown beside the sign-up / log-in form: the visitor's own draft
+   *  from the home-page editor when they made one, otherwise a sample page. */
+  function authPreviewAccount() {
+    const isSignup = state.authMode === "signup";
+    if (isSignup && state.tryDraft) {
+      return { ...state.tryDraft, accountType: state.signupType, username: cleanUsername(state.authUsername) || state.tryDraft.username };
+    }
+    return DEMO_PROFILES[isSignup ? state.signupType : "personal"] || DEMO_PROFILES.personal;
+  }
+
   /** The account whose card the visitor is currently looking at. */
   function currentCardAccount() {
     if (state.route === "public" && state.publicData) return state.publicData;
     if (state.route === "dashboard" && state.account) return state.account;
-    if (state.route === "auth") {
-      return DEMO_PROFILES[state.authMode === "signup" ? state.signupType : "personal"] || DEMO_PROFILES.personal;
-    }
+    if (state.route === "auth") return authPreviewAccount();
     return DEMO_PROFILES[state.demoKey] || DEMO_PROFILES.personal;
   }
 
@@ -3253,7 +3263,7 @@
   function viewAuth() {
     const s = state;
     const isSignup = s.authMode === "signup";
-    const demo = DEMO_PROFILES[isSignup ? s.signupType : "personal"] || DEMO_PROFILES.personal;
+    const demo = authPreviewAccount();
     const handle = cleanUsername(s.authUsername);
     const urlHost = displayUrlFor("");
     return `
@@ -3339,11 +3349,19 @@
       </div>
       <div class="auth-stage">
         <div class="auth-stage-cap">
-          <b>${isSignup ? `This is a ${pageTypeOf(s.signupType).label.toLowerCase()}` : "Your card, always editable"}</b>
+          <b>${
+            isSignup && s.tryDraft
+              ? "The page you designed"
+              : isSignup
+                ? `This is a ${pageTypeOf(s.signupType).label.toLowerCase()}`
+                : "Your card, always editable"
+          }</b>
           <span>${
-            isSignup
-              ? "A sample, so you can see where you’re headed. Scroll it and tap around."
-              : "A sample card. Yours opens the same way on every tap."
+            isSignup && s.tryDraft
+              ? "Create your login and it goes live exactly like this. Add a photo and more links next."
+              : isSignup
+                ? "A sample, so you can see where you’re headed. Scroll it and tap around."
+                : "A sample card. Yours opens the same way on every tap."
           }</span>
         </div>
         ${phoneFrameHtml("auth-demo-screen", renderCardInner(demo, { isDemo: true }), {
@@ -4779,11 +4797,23 @@
         }
         const passHash = await sha256(password);
         const acc = blankAccount(username, state.signupType);
+        if (state.tryDraft) {
+          const d = state.tryDraft;
+          Object.assign(acc, {
+            displayName: d.displayName || "",
+            title: d.title || "",
+            phone: d.phone || "",
+            theme: d.theme || acc.theme,
+            cardStyle: d.cardStyle || acc.cardStyle,
+            links: (d.links || []).map((/** @type {any} */ l) => ({ ...l })),
+          });
+        }
         acc.passHash = passHash;
         await insertAccount(acc);
         sessionSet(username);
         state.username = username;
         state.account = acc;
+        state.tryDraft = null;
         state.route = "dashboard";
         state.dashTab = "profile";
         state.authUsername = "";
@@ -5110,6 +5140,25 @@
     }
   }
 
+  // Background dimming: one continuous layer on the fixed video that fades in
+  // over the first ~70% of the hero's scroll, so sections never show seams.
+  {
+    const root = document.documentElement;
+    let dimFrame = 0;
+    const syncBgDim = () => {
+      dimFrame = 0;
+      const span = Math.max(1, window.innerHeight * 0.7);
+      const v = Math.min(1, Math.max(0, window.scrollY / span));
+      root.style.setProperty("--bg-dim", v.toFixed(3));
+    };
+    const queueBgDim = () => {
+      if (!dimFrame) dimFrame = window.requestAnimationFrame(syncBgDim);
+    };
+    window.addEventListener("scroll", queueBgDim, { passive: true });
+    window.addEventListener("resize", queueBgDim);
+    syncBgDim();
+  }
+
   // Active nav sync on click & scroll
   /** @param {string} key */
   function setActiveNav(key) {
@@ -5215,6 +5264,12 @@
           card.classList.add("is-visible");
         }
       });
+      // Hide whichever block (in-stock grid or restocking list) the filter empties.
+      const grid = $("#products-grid");
+      const restock = $("#restock");
+      const anyIn = (el) => !!el && $$(".product-card", el).some((c) => !/** @type {HTMLElement} */ (c).hidden);
+      if (grid) /** @type {HTMLElement} */ (grid).hidden = !anyIn(grid);
+      if (restock) /** @type {HTMLElement} */ (restock).hidden = !anyIn(restock);
     });
   });
 
@@ -5387,6 +5442,164 @@
   const orderProfileTypeEl = $("#o-profile-type");
   if (orderProfileTypeEl) {
     orderProfileTypeEl.addEventListener("change", syncOrderCardPreview);
+  }
+
+  /* ===================== Design it before you buy (home-page editor) ===================== */
+  const tryForm = /** @type {HTMLFormElement | null} */ ($("#try-form"));
+  const tryMount = $("#try-phone");
+  if (tryForm && tryMount) {
+    const TRY_ACCENTS = ["mono", "copper", "gold", "emerald", "sky", "violet", "rose", "crimson"];
+    const tryState = { accountType: "personal", theme: "mono", cardStyle: "obsidian" };
+
+    /** @param {string} n */
+    const tryVal = (n) => {
+      const el = /** @type {HTMLInputElement | null} */ (tryForm.elements.namedItem(n));
+      return el ? el.value.trim() : "";
+    };
+    /** A username-style handle made from the typed name, for the phone's URL bar. */
+    const tryHandle = () =>
+      cleanUsername(tryVal("displayName").replace(/\s+/g, "")).slice(0, 24) ||
+      (tryState.accountType === "business" ? "yourbusiness" : "yourname");
+
+    function tryAccount() {
+      const isBiz = tryState.accountType === "business";
+      const waRaw = tryVal("whatsapp");
+      const waDigits = waRaw.replace(/[^\d]/g, "");
+      const ig = tryVal("instagram").replace(/^@+/, "").replace(/[^\w.]/g, "").slice(0, 30);
+      const links = [];
+      if (waDigits.length >= 6) links.push({ id: "t1", type: "whatsapp", label: `WhatsApp · ${waRaw}`, url: waDigits });
+      if (ig) links.push({ id: "t2", type: "instagram", label: `Instagram · @${ig}`, url: `https://instagram.com/${ig}` });
+      return {
+        ...blankAccount(tryHandle(), tryState.accountType),
+        isSample: true,
+        displayName: tryVal("displayName") || (isBiz ? "Your Business" : "Your Name"),
+        title: tryVal("title") || (isBiz ? "What your business does" : "Your role or tagline"),
+        phone: waDigits.length >= 6 ? waRaw : "",
+        theme: tryState.theme,
+        cardStyle: tryState.cardStyle,
+        avatarShape: isBiz ? "squircle" : "circle",
+        links,
+      };
+    }
+
+    tryMount.innerHTML = phoneFrameHtml("try-screen", "", { url: displayUrlFor(tryHandle()), cls: "showcase-phone try-phone" });
+    const tryScreen = /** @type {HTMLElement | null} */ ($("#try-screen"));
+    const tryUrl = $("[data-phone-url]", tryMount);
+
+    let tryFrame = 0;
+    function renderTry() {
+      tryFrame = 0;
+      if (!tryScreen) return;
+      const top = tryScreen.scrollTop;
+      tryScreen.innerHTML = renderCardInner(tryAccount(), { isDemo: true });
+      tryScreen.scrollTop = top;
+      if (tryUrl) tryUrl.textContent = displayUrlFor(tryHandle());
+      syncCardScrollState();
+    }
+    const queueTry = () => {
+      if (!tryFrame) tryFrame = window.requestAnimationFrame(renderTry);
+    };
+
+    // The preview is look-only: its links and buttons would act on the sample pages.
+    tryMount.addEventListener(
+      "click",
+      (e) => {
+        if (/** @type {HTMLElement} */ (e.target).closest(".phone-screen")) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      },
+      true
+    );
+
+    const accentWrap = $("#try-accents");
+    if (accentWrap) {
+      accentWrap.innerHTML = TRY_ACCENTS.map((id) => {
+        const t = THEMES.find((x) => x.id === id) || THEMES[0];
+        const on = id === tryState.theme;
+        return `<button type="button" class="try-swatch ${on ? "is-on" : ""}" style="--sw:${t.hex}" data-try-accent="${id}" role="radio" aria-checked="${on}" aria-label="${id}" title="${id}"></button>`;
+      }).join("");
+    }
+    const styleWrap = $("#try-styles");
+    if (styleWrap) {
+      styleWrap.innerHTML = CARD_THEMES.map((c) => {
+        const on = c.id === tryState.cardStyle;
+        return `<button type="button" class="try-chip ${on ? "is-on" : ""}" style="--chip-bg:${c.bg}" data-try-style="${c.id}" role="radio" aria-checked="${on}"><i></i>${esc(c.label)}</button>`;
+      }).join("");
+    }
+
+    /** @param {string} sel @param {Element} picked */
+    const markPicked = (sel, picked) =>
+      $$(sel, tryForm).forEach((b) => {
+        b.classList.toggle("is-on", b === picked);
+        b.classList.toggle("is-active", b === picked);
+        b.setAttribute("aria-checked", String(b === picked));
+      });
+
+    const tryOrderBtn = /** @type {HTMLElement | null} */ ($("[data-try-order]", tryForm));
+    function syncTryType() {
+      const isBiz = tryState.accountType === "business";
+      const nameLabel = $("[data-try-label-name]", tryForm);
+      const titleLabel = $("[data-try-label-title]", tryForm);
+      const nameInput = /** @type {HTMLInputElement | null} */ ($("#try-name"));
+      const titleInput = /** @type {HTMLInputElement | null} */ ($("#try-title"));
+      if (nameLabel) nameLabel.textContent = isBiz ? "Business name" : "Your name";
+      if (titleLabel) titleLabel.textContent = isBiz ? "What you do" : "Role or tagline";
+      if (nameInput) nameInput.placeholder = isBiz ? "Saffron & Steam" : "Amaya Perera";
+      if (titleInput) titleInput.placeholder = isBiz ? "Specialty café · Colombo 07" : "Brand Designer · Studio North";
+      // Cards are restocking, so personal pages get a restock alert instead of an order.
+      if (tryOrderBtn) tryOrderBtn.textContent = isBiz ? "Order a stand with this name" : "Get a card when they're back";
+    }
+    syncTryType();
+
+    tryForm.addEventListener("input", queueTry);
+    tryForm.addEventListener("submit", (e) => e.preventDefault());
+    tryForm.addEventListener("click", (e) => {
+      const t = /** @type {HTMLElement} */ (e.target);
+      const typeBtn = t.closest("[data-try-type]");
+      const accentBtn = t.closest("[data-try-accent]");
+      const styleBtn = t.closest("[data-try-style]");
+      if (typeBtn) {
+        tryState.accountType = typeBtn.getAttribute("data-try-type") || "personal";
+        markPicked("[data-try-type]", typeBtn);
+        syncTryType();
+        queueTry();
+      } else if (accentBtn) {
+        tryState.theme = accentBtn.getAttribute("data-try-accent") || "mono";
+        markPicked("[data-try-accent]", accentBtn);
+        queueTry();
+      } else if (styleBtn) {
+        tryState.cardStyle = styleBtn.getAttribute("data-try-style") || "obsidian";
+        markPicked("[data-try-style]", styleBtn);
+        queueTry();
+      } else if (t.closest("[data-try-claim]")) {
+        const acc = tryAccount();
+        // Placeholder copy stays behind; only what the visitor typed is carried over.
+        state.tryDraft = {
+          ...acc,
+          displayName: tryVal("displayName"),
+          title: tryVal("title"),
+        };
+        state.signupType = tryState.accountType;
+        if (!state.authUsername && tryVal("displayName")) state.authUsername = tryHandle();
+        goSignup();
+      } else if (t.closest("[data-try-order]")) {
+        const name = tryVal("displayName");
+        if (tryState.accountType === "business") {
+          openOrderModal("Custom Branded NFC Board (Matte Black)", 7499);
+          const engrave = /** @type {HTMLInputElement | null} */ ($("#o-engrave"));
+          const type = /** @type {HTMLSelectElement | null} */ ($("#o-profile-type"));
+          if (engrave) engrave.value = name;
+          if (type) type.value = "Business Page";
+          syncOrderCardPreview();
+        } else {
+          const msg = `Hi Lunex NFC, please let me know when NFC cards are back in stock${name ? ` — I'd like one for "${name}"` : ""}.`;
+          window.open("https://wa.me/94729999245?text=" + encodeURIComponent(msg), "_blank", "noopener");
+        }
+      }
+    });
+
+    renderTry();
   }
 
   // FAQ Accordion

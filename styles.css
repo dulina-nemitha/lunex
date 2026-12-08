@@ -140,6 +140,16 @@ body.light-mode .bg {
   z-index: 0;
 }
 
+.bg-dim {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.44);
+  /* 0 on the hero, 1 once you've scrolled past it (set by main.js). */
+  opacity: var(--bg-dim, 0);
+  pointer-events: none;
+  z-index: 2;
+}
+
 .bg-video {
   position: absolute;
   inset: 0;
@@ -183,6 +193,23 @@ body.light-mode .bg {
 .header-spacer {
   height: clamp(44px, 5.2vw, 48px);
   flex-shrink: 0;
+}
+
+/* Dark fade behind the floating header so scrolled content never shows
+   between the pills. Sits just under the header (z 40). */
+#landing-root::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: clamp(92px, 12vh, 120px);
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.94) 0%,
+    rgba(0, 0, 0, 0.78) 50%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  pointer-events: none;
+  z-index: 39;
 }
 
 /* Floating Header */
@@ -334,8 +361,7 @@ body.light-mode .bg {
   width: auto;
   max-width: min(360px, 78vw);
   object-fit: contain;
-  filter: drop-shadow(0 0 28px rgba(255, 255, 255, 0.28))
-    drop-shadow(0 6px 24px rgba(0, 0, 0, 0.65));
+  filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.65));
   transition:
     transform 0.35s var(--ease),
     filter 0.35s ease;
@@ -343,8 +369,7 @@ body.light-mode .bg {
 
 .hero-brand:hover .hero-brand-logo {
   transform: scale(1.03);
-  filter: drop-shadow(0 0 36px rgba(255, 255, 255, 0.42))
-    drop-shadow(0 8px 28px rgba(0, 0, 0, 0.75));
+  filter: drop-shadow(0 8px 28px rgba(0, 0, 0, 0.75));
 }
 
 .trust-row {
@@ -496,21 +521,14 @@ body.light-mode .bg {
   padding: clamp(11px, 1.6vh, 13px) clamp(22px, 3vw, 28px);
   border-radius: 999px;
   white-space: nowrap;
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.15),
-    0 0 22px rgba(255, 255, 255, 0.32),
-    0 0 44px rgba(255, 255, 255, 0.12);
   transition:
     transform 0.25s var(--ease),
-    box-shadow 0.25s ease;
+    background-color 0.2s ease;
 }
 
 .cta:hover {
-  transform: translateY(-2px) scale(1.02);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.25),
-    0 0 30px rgba(255, 255, 255, 0.48),
-    0 0 60px rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
+  background: #e9e9ec;
 }
 
 /* Stats Footer */
@@ -567,18 +585,13 @@ body.light-mode .bg {
 
 .landing-section {
   position: relative;
-  background: linear-gradient(
-    to bottom,
-    rgba(0, 0, 0, 0.26) 0%,
-    rgba(0, 0, 0, 0.44) 24%,
-    rgba(0, 0, 0, 0.44) 100%
-  );
+  /* No per-section tint: the dimming lives on the fixed background (.bg-dim),
+     so sections flow into each other without visible seams. */
+  background: transparent;
   padding: clamp(72px, 10vh, 112px) clamp(16px, 4vw, 36px);
 }
 
-.section-bordered {
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-}
+/* Sections are separated by spacing only; no divider lines. */
 
 .section-wrap {
   max-width: 1120px;
@@ -730,6 +743,15 @@ body.light-mode .bg {
   gap: 20px;
 }
 
+.products-grid[hidden] {
+  display: none;
+}
+
+/* With the main grid filtered away, the restocking list sits right under the filter bar. */
+.products-grid[hidden] + .restock {
+  margin-top: 0;
+}
+
 .product-card {
   background: rgba(13, 13, 15, 0.72);
   backdrop-filter: blur(16px);
@@ -759,7 +781,6 @@ body.light-mode .bg {
     rgba(30, 30, 34, 0.82) 0%,
     rgba(11, 11, 13, 0.82) 100%
   );
-  box-shadow: 0 0 40px rgba(255, 255, 255, 0.06);
 }
 
 .product-visual {
@@ -1135,7 +1156,7 @@ body.light-mode .bg {
   margin-bottom: 18px;
 }
 
-/* Secondary buttons match hero .sign-in dark pill; primary matches hero .cta glowing white pill */
+/* Secondary buttons match hero .sign-in dark pill; primary matches the white .cta pill */
 .product-btn {
   width: 100%;
   height: 44px;
@@ -1167,20 +1188,12 @@ body.light-mode .bg {
   color: #000000;
   border-color: transparent;
   font-weight: 600;
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.15),
-    0 0 22px rgba(255, 255, 255, 0.28),
-    0 0 44px rgba(255, 255, 255, 0.1);
 }
 
 .product-btn.is-primary:hover {
-  background: #ffffff;
+  background: #e9e9ec;
   color: #000000;
-  transform: translateY(-2px) scale(1.015);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.25),
-    0 0 30px rgba(255, 255, 255, 0.45),
-    0 0 60px rgba(255, 255, 255, 0.18);
+  transform: translateY(-1px);
 }
 
 .product-card.is-soldout {
@@ -1196,6 +1209,203 @@ body.light-mode .bg {
 
 .product-card.is-soldout .product-visual {
   filter: grayscale(0.45) brightness(0.8);
+}
+
+/* ---------- Restocking soon: sold-out items as a compact list ---------- */
+.restock {
+  margin-top: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  background: rgba(13, 13, 15, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: 20px;
+}
+
+.restock[hidden] {
+  display: none;
+}
+
+.restock-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px 18px;
+  flex-wrap: wrap;
+  padding: 2px 4px 16px;
+}
+
+.restock-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.restock-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f0b429;
+  animation: restockBlink 1.6s steps(2, jump-none) infinite;
+}
+
+@keyframes restockBlink {
+  50% { opacity: 0.25; }
+}
+
+.restock-desc {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--muted);
+  flex: 1;
+  min-width: 240px;
+}
+
+.restock-desc b {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.restock-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.restock-list .product-card {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr) auto;
+  grid-template-areas:
+    "vis meta btn"
+    "vis name btn"
+    "vis price btn";
+  align-items: center;
+  column-gap: 16px;
+  padding: 12px 14px 12px 12px;
+  border-radius: 18px;
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.025);
+  border-color: rgba(255, 255, 255, 0.08);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.restock-list .product-card[hidden] {
+  display: none;
+}
+
+.restock-list .product-card:hover {
+  transform: none;
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.restock-list .product-visual {
+  grid-area: vis;
+  width: 104px;
+  height: 72px;
+  margin: 0;
+  border-radius: 12px;
+}
+
+.restock-list .product-visual > :not(.soldout-badge) {
+  scale: 0.5;
+  flex-shrink: 0;
+}
+
+.restock-list .soldout-badge,
+.restock-list .product-copy,
+.restock-list .product-specs {
+  display: none;
+}
+
+.restock-list .product-meta {
+  grid-area: meta;
+  margin: 0 0 2px;
+  font-size: 11.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.restock-list .product-name {
+  grid-area: name;
+  font-size: 15px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.restock-list .product-price {
+  grid-area: price;
+  margin: 4px 0 0;
+  gap: 4px 8px;
+}
+
+.restock-list .price-amount {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.restock-list .price-note {
+  font-size: 11px;
+}
+
+.product-btn.restock-btn {
+  grid-area: btn;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  height: 36px;
+  padding: 0 14px;
+  gap: 7px;
+  font-size: 13px;
+  text-decoration: none;
+  box-shadow: none;
+}
+
+.product-btn.restock-btn i {
+  font-size: 14px;
+}
+
+@media (max-width: 900px) {
+  .restock-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .restock {
+    padding: 14px;
+  }
+
+  .restock-list .product-card {
+    grid-template-columns: 76px minmax(0, 1fr);
+    grid-template-areas:
+      "vis meta"
+      "vis name"
+      "vis price"
+      "btn btn";
+    row-gap: 0;
+  }
+
+  .restock-list .product-visual {
+    width: 76px;
+    height: 60px;
+  }
+
+  .restock-list .product-visual > :not(.soldout-badge) {
+    scale: 0.4;
+  }
+
+  .product-btn.restock-btn {
+    width: 100%;
+    margin-top: 12px;
+  }
 }
 
 .soldout-badge {
@@ -1320,6 +1530,195 @@ body.light-mode .bg {
   transform: translateY(-1px);
 }
 
+/* Hero: primary CTA + "Design yours first" side by side */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-try-link {
+  height: auto;
+  padding: clamp(11px, 1.6vh, 13px) clamp(20px, 2.6vw, 24px);
+  font-size: clamp(13.5px, 1.5vw, 14.5px);
+  text-decoration: none;
+}
+
+/* ---------- Design it before you buy ---------- */
+.try-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.try-copy .section-title,
+.try-copy .section-desc {
+  text-align: left;
+}
+
+.try-panel {
+  margin-top: 26px;
+  padding: 22px;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(13, 13, 15, 0.74);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.try-type {
+  display: inline-flex;
+  margin: 0 0 18px;
+}
+
+.try-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 4px 0 14px;
+  min-width: 0;
+}
+
+.try-label {
+  flex: 0 0 76px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.try-swatches,
+.try-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.try-swatch {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  background: var(--sw);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+  cursor: pointer;
+  transition: transform 0.15s var(--ease);
+}
+
+.try-swatch:hover {
+  transform: scale(1.08);
+}
+
+.try-swatch.is-on {
+  box-shadow:
+    0 0 0 2px #0d0d0f,
+    0 0 0 3.5px #ffffff;
+}
+
+.try-chip {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 12.5px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.try-chip i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--chip-bg);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+}
+
+.try-chip:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+}
+
+.try-chip.is-on {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #000000;
+}
+
+.try-swatch:focus-visible,
+.try-chip:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.try-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.try-note {
+  margin: 12px 0 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.try-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+/* Tablets keep the phone beside the form (smaller) so the preview stays in view while typing. */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .try-grid {
+    gap: 28px;
+  }
+
+  .phone.try-phone {
+    --phone-zoom: 0.6;
+  }
+}
+
+@media (max-width: 760px) {
+  .try-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+}
+
+@media (max-width: 480px) {
+  .try-panel {
+    padding: 16px;
+  }
+
+  .try-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .try-label {
+    flex-basis: auto;
+  }
+
+  .try-actions > * {
+    flex: 1 1 100%;
+  }
+}
+
 .solutions-showcase {
   display: flex;
   flex-direction: column;
@@ -1361,8 +1760,6 @@ body.light-mode .bg {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 18px;
-  padding-top: 34px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .cap-item {
@@ -1502,6 +1899,77 @@ body.light-mode .bg {
   gap: 14px;
 }
 
+/* Landing form fields (contact form + order modal). Both sit on dark glass
+   panels, so the colours are fixed rather than theme tokens. */
+.field {
+  margin-bottom: 14px;
+  min-width: 0;
+}
+
+.field label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.56);
+  margin-bottom: 6px;
+}
+
+.field input,
+.field textarea,
+.field select {
+  display: block;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  color: #ffffff;
+  font: inherit;
+  font-size: 14.5px;
+  padding: 12px 14px;
+  outline: none;
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: rgba(255, 255, 255, 0.32);
+}
+
+.field select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23ffffff' stroke-opacity='.6' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  cursor: pointer;
+}
+
+.field select option {
+  background: #19191b;
+  color: #ffffff;
+}
+
+.field input:hover,
+.field textarea:hover,
+.field select:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+  border-color: rgba(255, 255, 255, 0.6);
+  background-color: rgba(255, 255, 255, 0.07);
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 96px;
+  line-height: 1.5;
+}
+
 .form-submit-btn {
   width: 100%;
   margin-top: 6px;
@@ -1520,11 +1988,10 @@ body.light-mode .bg {
 
 /* Site Footer */
 .site-footer {
-  background: rgba(0, 0, 0, 0.62);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  padding: 32px clamp(16px, 4vw, 36px);
+  /* Fades in from transparent so the footer has no hard top edge. */
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.6) 55%);
+  /* Extra bottom room so the fixed WhatsApp button never covers footer links. */
+  padding: 32px clamp(16px, 4vw, 36px) 96px;
 }
 
 .footer-inner {
@@ -1663,6 +2130,7 @@ body.light-mode .bg {
 .order-total-price {
   font-size: 24px;
   font-weight: 600;
+  white-space: nowrap;
   color: #ffffff;
   font-variant-numeric: tabular-nums;
 }
@@ -4796,6 +5264,11 @@ button:focus-visible {
     grid-template-columns: 1fr;
   }
 
+  /* Stacked fields already carry their own bottom margin. */
+  .form-row-2 {
+    row-gap: 0;
+  }
+
   .filter-bar {
     height: 44px;
     padding: 4px 6px;
@@ -5181,13 +5654,15 @@ button:focus-visible {
   gap: 9px;
   padding: 12px 18px;
   border-radius: 999px;
-  background: #25d366;
-  color: #0b1a10;
-  font-weight: 700;
+  background: rgba(20, 20, 22, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-weight: 600;
   font-size: 13.5px;
   text-decoration: none;
-  box-shadow: 0 12px 28px -6px rgba(37, 211, 102, 0.55);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .floating-wa i {
@@ -5195,8 +5670,9 @@ button:focus-visible {
 }
 
 .floating-wa:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 16px 32px -4px rgba(37, 211, 102, 0.7);
+  transform: translateY(-1px);
+  background: #232326;
+  border-color: rgba(255, 255, 255, 0.3);
 }
 
 @media (max-width: 600px) {
