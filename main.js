@@ -5388,17 +5388,6 @@
   if (orderProfileTypeEl) {
     orderProfileTypeEl.addEventListener("change", syncOrderCardPreview);
   }
-  $$(".finish-pill").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const finish = btn.getAttribute("data-finish") || "matte";
-      $$(".finish-pill").forEach((b) => b.classList.toggle("is-active", b === btn));
-      const card = $("#order-live-card");
-      if (card) {
-        card.classList.toggle("finish-matte", finish === "matte");
-        card.classList.toggle("finish-metal", finish === "metal");
-      }
-    });
-  });
 
   // FAQ Accordion
   $$(".faq-q").forEach((btn) => {
