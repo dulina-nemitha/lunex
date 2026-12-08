@@ -4498,13 +4498,10 @@ textarea.dx-input.is-code {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
   min-height: 100vh;
   min-height: 100dvh;
-  background: var(--p-bg);
-  color: var(--p-dim);
-  font-size: 14.5px;
-  font-weight: 500;
+  background: #0d0d0f;
+  color: #ffffff;
 }
 
 .dx-spinner {
@@ -5070,29 +5067,6 @@ button:focus-visible {
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@keyframes nfcSplashFade {
-  0%, 62% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1.04);
-    visibility: hidden;
-  }
-}
-
-@keyframes splashRingExpand {
-  0% {
-    transform: scale(0.45);
-    opacity: 0.9;
-  }
-  100% {
-    transform: scale(1.55);
-    opacity: 0;
   }
 }
 
@@ -7825,8 +7799,13 @@ a.cx-row:active,
 }
 
 /* ----- Entrance ----- */
+/* When the opening screen covers the card, start the entrance as it fades. */
+.card-shell.is-tap-entering {
+  --enter-base: 520ms;
+}
+
 .card-shell.is-entering .cx-hero-media {
-  animation: heroIn 1.1s var(--ease) both;
+  animation: heroIn 1.1s var(--ease) var(--enter-base, 0ms) both;
 }
 
 .card-shell.is-entering .cx-hero-text > *,
@@ -7835,23 +7814,23 @@ a.cx-row:active,
 .menu-list.is-fresh .dish,
 .menu-list.is-fresh .shelf-card {
   animation: riseIn 0.7s var(--ease) both;
-  animation-delay: calc(var(--i, 0) * 55ms + 80ms);
+  animation-delay: calc(var(--i, 0) * 55ms + 80ms + var(--enter-base, 0ms));
 }
 
 .card-shell.is-entering .cx-hero-text > :nth-child(2) {
-  animation-delay: 140ms;
+  animation-delay: calc(140ms + var(--enter-base, 0ms));
 }
 
 .card-shell.is-entering .cx-hero-text > :nth-child(3) {
-  animation-delay: 200ms;
+  animation-delay: calc(200ms + var(--enter-base, 0ms));
 }
 
 .card-shell.is-entering .cx-hero-text > :nth-child(n + 4) {
-  animation-delay: 260ms;
+  animation-delay: calc(260ms + var(--enter-base, 0ms));
 }
 
 .card-shell.is-entering .cx-body > * {
-  animation-delay: calc(var(--i, 0) * 60ms + 320ms);
+  animation-delay: calc(var(--i, 0) * 60ms + 320ms + var(--enter-base, 0ms));
 }
 
 .menu-list.is-fresh .menu-cat-heading,
@@ -7862,7 +7841,7 @@ a.cx-row:active,
 }
 
 .card-shell.is-entering .cx-dock {
-  animation: dockIn 0.9s var(--spring) 0.5s both;
+  animation: dockIn 0.9s var(--spring) calc(0.5s + var(--enter-base, 0ms)) both;
 }
 
 .card-shell.tap-flip.is-entering .cx-body > * {
@@ -7888,59 +7867,110 @@ a.cx-row:active,
   align-items: center;
   justify-content: center;
   gap: 20px;
-  background: color-mix(in srgb, var(--card-solid) 92%, transparent);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: var(--card-solid);
+  color: var(--text);
   pointer-events: none;
-  animation: nfcSplashFade 1.15s var(--ease) forwards;
+  animation: nfcSplashFade 1.05s ease forwards;
+}
+
+.nfc-tap-splash.from-loading {
+  animation-duration: 0.8s;
 }
 
 .phone-screen .nfc-tap-splash {
   height: min(100%, 852px);
 }
 
-.nfc-splash-rings {
-  position: relative;
-  width: 120px;
-  height: 120px;
-  display: grid;
-  place-items: center;
+/* Lunex opening screen (loading view + reveal over a freshly opened card) */
+.lx-splash {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
 }
 
-.splash-ring {
+.lx-splash-logo {
+  width: 128px;
+  height: auto;
+  display: block;
+  animation: lxLogoIn 0.5s var(--ease) both;
+}
+
+.lx-splash-bar {
+  position: relative;
+  width: 112px;
+  height: 2px;
+  border-radius: 2px;
+  overflow: hidden;
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+
+.lx-splash-bar i {
   position: absolute;
   inset: 0;
-  border-radius: 50%;
-  border: 1.5px solid var(--accent, #ffffff);
-  opacity: 0;
-  animation: splashRing 1.1s ease-out forwards;
+  border-radius: inherit;
+  background: currentColor;
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: lxBarFill 0.6s cubic-bezier(0.65, 0, 0.35, 1) 0.1s forwards;
 }
 
-.splash-ring.s2 {
-  animation-delay: 0.18s;
+.lx-splash-url {
+  font-family: ui-monospace, "SF Mono", "JetBrains Mono", monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+  opacity: 0.5;
+  animation: lxUrlIn 0.4s ease 0.2s both;
 }
 
-.nfc-splash-core {
-  width: 76px;
-  height: 76px;
-  border-radius: 24px;
-  display: grid;
-  place-items: center;
-  background: #ffffff;
-  animation: splashCore 0.7s var(--spring) both;
+/* Waiting for the card: the line slides across until the data arrives. */
+.lx-splash.is-waiting .lx-splash-bar i {
+  width: 40%;
+  transform: translateX(-100%);
+  animation: lxBarSlide 1.1s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 }
 
-.nfc-splash-core img {
-  width: 52px;
-  height: auto;
+/* Continuing from the loading view: the logo is already on screen, so only
+   the line moves (it fills), then the screen fades. */
+.from-loading .lx-splash-logo,
+.from-loading .lx-splash-url {
+  animation: none;
+}
+
+.from-loading .lx-splash-bar i {
+  animation-delay: 0s;
+  animation-duration: 0.42s;
+}
+
+/* Light cards: the dark loading screen eases into the card colour. */
+.lx-splash-mark {
+  position: relative;
   display: block;
 }
 
-.nfc-splash-tag {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: var(--text-dim);
+.lx-splash-logo.is-from {
+  position: absolute;
+  inset: 0;
+  animation: lxFromOut 0.35s ease forwards;
+}
+
+.card-shell.is-light .nfc-tap-splash.from-loading {
+  animation:
+    lxFromDark 0.35s ease both,
+    nfcSplashFade 0.8s ease forwards;
+}
+
+@keyframes lxFromDark {
+  from {
+    background-color: #0d0d0f;
+    color: #ffffff;
+  }
+}
+
+@keyframes lxFromOut {
+  to {
+    opacity: 0;
+  }
 }
 
 /* =========================================================
@@ -8518,7 +8548,7 @@ a.cx-row:active,
 
 @keyframes nfcSplashFade {
   0%,
-  62% {
+  70% {
     opacity: 1;
   }
   100% {
@@ -8527,21 +8557,28 @@ a.cx-row:active,
   }
 }
 
-@keyframes splashRing {
-  0% {
-    opacity: 0.8;
-    transform: scale(0.6);
-  }
-  100% {
+@keyframes lxLogoIn {
+  from {
     opacity: 0;
-    transform: scale(2.3);
+    transform: translateY(6px);
   }
 }
 
-@keyframes splashCore {
+@keyframes lxUrlIn {
   from {
     opacity: 0;
-    transform: scale(0.5);
+  }
+}
+
+@keyframes lxBarFill {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes lxBarSlide {
+  to {
+    transform: translateX(250%);
   }
 }
 

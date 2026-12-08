@@ -2198,6 +2198,24 @@
     };
   }
 
+  /**
+   * The Lunex opening screen: wordmark, a thin progress line and the page address.
+   * Shared by the loading view (line slides while waiting) and the reveal over a
+   * freshly opened card (line fills, then the whole screen fades away).
+   * @param {string} logo @param {string} caption @param {boolean} [waiting]
+   * @param {string} [fromLogo] logo already on screen, cross-faded out (dark loader → light card)
+   */
+  function splashStageHtml(logo, caption, waiting = false, fromLogo = "") {
+    const mark = fromLogo
+      ? `<span class="lx-splash-mark"><img class="lx-splash-logo" src="${logo}" alt="" width="818" height="292"><img class="lx-splash-logo is-from" src="${fromLogo}" alt="" width="818" height="292"></span>`
+      : `<img class="lx-splash-logo" src="${logo}" alt="" width="818" height="292">`;
+    return `<div class="lx-splash${waiting ? " is-waiting" : ""}">
+        ${mark}
+        <span class="lx-splash-bar"><i></i></span>
+        <span class="lx-splash-url">${esc(caption)}</span>
+      </div>`;
+  }
+
   /** Full-card placeholder used while the demo phone "loads" a tapped page. @param {Record<string, any>} a */
   function cardSkeletonHtml(a) {
     const isMenuOnly = a.accountType === "menu";
@@ -2226,7 +2244,7 @@
 
   /**
    * @param {Record<string, any>} a
-   * @param {{isDemo?: boolean, animateSplash?: boolean, showVcard?: boolean, entering?: boolean}} [opts]
+   * @param {{isDemo?: boolean, animateSplash?: boolean, splashFromLoading?: boolean, showVcard?: boolean, entering?: boolean}} [opts]
    */
   function renderCardInner(a, opts = {}) {
     const accent = accentOf(a);
@@ -2559,16 +2577,13 @@
       showVcard && isBiz && hasCta ? saveBtn("cx-save", "Save to contacts") : "";
 
     const splashOverlay = opts.animateSplash
-      ? `<div class="nfc-tap-splash" aria-hidden="true">
-          <div class="nfc-splash-rings">
-            <span class="splash-ring s1"></span>
-            <span class="splash-ring s2"></span>
-            <div class="nfc-splash-core">
-              <img src="assets/lunex-logo-dark.png" alt="Lunex NFC">
-            </div>
-          </div>
-          <div class="nfc-splash-tag">NFC TAP VERIFIED</div>
-        </div>`
+      ? `<div class="nfc-tap-splash${opts.splashFromLoading ? " from-loading" : ""}" aria-hidden="true">${splashStageHtml(
+          isLightCard(a) ? LOGO_DARK : LOGO_WHITE,
+          displayUrlFor(a.username),
+          false,
+          // The loading screen is dark; on a light card, fade from it instead of jumping.
+          opts.splashFromLoading && isLightCard(a) ? LOGO_WHITE : ""
+        )}</div>`
       : "";
 
     const body = isMenuOnly
@@ -4512,11 +4527,17 @@
     const a = state.publicData;
     return `<div class="card-page">${renderCardInner(a, {
       animateSplash: true,
+      splashFromLoading: true,
     })}</div>`;
   }
 
   function viewLoading() {
-    return `<div class="skeleton-loading"><span class="dx-spinner" aria-hidden="true"></span>Opening your Lunex card…</div>`;
+    const handle = location.pathname.replace(/^\/+|\/+$/g, "");
+    return `<div class="skeleton-loading" role="status" aria-label="Opening Lunex card">${splashStageHtml(
+      LOGO_WHITE,
+      displayUrlFor(handle),
+      true
+    )}</div>`;
   }
 
   /* ===================== Master View Switcher ===================== */
