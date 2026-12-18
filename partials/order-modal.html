@@ -1,0 +1,141 @@
+<!-- Order Inquiry Modal -->
+    <div id="order-modal" class="modal-overlay" hidden>
+      <div
+        class="order-modal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="order-modal-title"
+      >
+        <div class="order-modal-head">
+          <div>
+            <div class="trust-pill section-kicker-pill">
+              <span class="trust-text">Lunex NFC Order</span>
+            </div>
+            <h3 id="order-modal-title">Configure Your Card</h3>
+          </div>
+          <button
+            type="button"
+            class="modal-close-btn"
+            data-action="close-order"
+            aria-label="Close order dialog"
+          >
+            ✕
+          </button>
+        </div>
+
+        <form id="order-form">
+          <div class="order-summary-strip">
+            <div>
+              <div id="order-product-label" class="order-prod-name">Custom Branded NFC Board</div>
+              <div class="order-prod-sub">Includes free lifetime editable digital card</div>
+            </div>
+            <div id="order-total-display" class="order-total-price">LKR 7,499</div>
+          </div>
+
+          <div class="order-card-preview-wrap">
+            <div class="order-preview-top">
+              <span class="order-preview-label">LIVE ENGRAVING PREVIEW</span>
+            </div>
+            <div id="order-live-card" class="order-live-card finish-matte">
+              <div class="olc-top">
+                <img src="/assets/lunex-logo.png" alt="Lunex" class="olc-logo" />
+                <span class="olc-nfc" aria-hidden="true">((•))</span>
+              </div>
+              <div class="olc-mid">
+                <div class="olc-chip"></div>
+              </div>
+              <div class="olc-bottom">
+                <div id="olc-engrave-name" class="olc-name">Your Name / Business</div>
+                <div id="olc-engrave-type" class="olc-type">Personal Profile · Lunex NFC</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="o-profile-type">Profile Type</label>
+              <select id="o-profile-type" name="profileType">
+                <option value="Personal Profile">Personal Profile</option>
+                <option value="Business Page">Business Page</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Quantity</label>
+              <div class="qty-stepper">
+                <button type="button" class="qty-btn" data-qty="-1">−</button>
+                <span id="order-qty-val">1</span>
+                <button type="button" class="qty-btn" data-qty="1">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="o-engrave">Name or Business to Print / Engrave</label>
+            <input
+              id="o-engrave"
+              name="engrave"
+              type="text"
+              placeholder="e.g. Alex Rivera · Studio Co."
+              required
+            />
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="o-customer">Your Name</label>
+              <input
+                id="o-customer"
+                name="customer"
+                type="text"
+                placeholder="Your full name"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="o-contact">WhatsApp or Email</label>
+              <input
+                id="o-contact"
+                name="contact"
+                type="text"
+                placeholder="+94 72... or you@email.com"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="o-notes">Shipping City &amp; Custom Notes</label>
+            <textarea
+              id="o-notes"
+              name="notes"
+              placeholder="Shipping address, logo notes, or Lunex username to link..."
+            ></textarea>
+          </div>
+
+          <button type="submit" class="cta form-submit-btn">
+            Confirm Order Request
+          </button>
+        </form>
+
+        <div id="order-confirmation" class="order-confirmation" hidden>
+          <div class="confirm-badge">Order Request Ready</div>
+          <h4 id="order-ref-heading">Reference #LNX-0000</h4>
+          <p id="order-confirm-summary"></p>
+          <div class="confirm-actions">
+            <a
+              id="order-mailto-link"
+              href="https://wa.me/94729999245"
+              target="_blank"
+              rel="noopener"
+              class="cta"
+            >
+              Send Order via WhatsApp
+            </a>
+            <button type="button" class="btn-outline-light" id="order-copy-btn">
+              Copy Summary
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+

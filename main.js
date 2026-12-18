@@ -9,6 +9,21 @@
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* Which page of the marketing site this is (<body data-page>). Only the home
+     page (index.html) also serves customer cards at /username. */
+  const SITE_PAGE = (document.body && document.body.dataset.page) || "home";
+  const SITE_PATH = SITE_PAGE === "home" ? "/" : location.pathname;
+
+  /* Paths used by site pages (see netlify.toml) and words that would look like
+     ours. Nobody can sign up with these as a username. */
+  const RESERVED_HANDLES = new Set([
+    "products", "how-it-works", "business", "auto", "about", "faq", "contact",
+    "index", "home", "pricing", "shop", "store", "login", "signin", "signup",
+    "register", "dashboard", "admin", "account", "settings", "help", "support",
+    "privacy", "terms", "legal", "blog", "news", "careers", "api", "assets",
+    "fonts", "lunex", "lunexnfc", "lunex-auto", "solutions", "demo", "try",
+  ]);
+
   /* ===================== helpers ===================== */
   /**
    * @param {string} s
@@ -4736,8 +4751,8 @@
   }
 
   function goHome() {
-    if (location.search || location.pathname !== "/") {
-      history.replaceState(null, "", "/");
+    if (location.search || location.pathname !== SITE_PATH) {
+      history.replaceState(null, "", SITE_PATH);
     }
     state.route = "landing";
     renderPortal();
@@ -4788,6 +4803,12 @@
 
     if (!username) {
       state.authError = "Pick a username with letters or numbers.";
+      renderPortal();
+      return;
+    }
+
+    if (state.authMode === "signup" && RESERVED_HANDLES.has(username)) {
+      state.authError = "That username is reserved — try another.";
       renderPortal();
       return;
     }
@@ -5180,32 +5201,17 @@
     syncBgDim();
   }
 
-  // Active nav sync on click & scroll
+  // Active nav: each page marks its own link (<body data-page>).
   /** @param {string} key */
   function setActiveNav(key) {
     $$("[data-nav]").forEach((link) => {
-      link.classList.toggle("is-active", link.getAttribute("data-nav") === key);
+      const on = link.getAttribute("data-nav") === key;
+      link.classList.toggle("is-active", on);
+      if (on) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
     });
   }
-
-  const sectionIds = ["home", "products", "solutions", "contact"];
-  if ("IntersectionObserver" in window) {
-    const navObserver = new IntersectionObserver(
-      (entries) => {
-        if (state.route !== "landing") return;
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && entry.target.id) {
-            setActiveNav(entry.target.id);
-          }
-        });
-      },
-      { rootMargin: "-40% 0px -45% 0px" }
-    );
-    sectionIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) navObserver.observe(el);
-    });
-  }
+  setActiveNav(SITE_PAGE);
 
   // Scroll-reveal animation for cards, workflow steps, capabilities, and contact blocks
   const revealEls = $$(".reveal-on-scroll");
@@ -6748,14 +6754,16 @@
     const queryUser = params.get("u");
     const rawPath = location.pathname.replace(/^\/+|\/+$/g, "");
     const pathUser =
+      SITE_PAGE === "home" &&
       rawPath &&
+      !RESERVED_HANDLES.has(rawPath.toLowerCase()) &&
       !rawPath.includes("/") &&
       rawPath !== "index.html" &&
       !/\.[a-z0-9]+$/i.test(rawPath) &&
       /^[a-z0-9_.-]+$/i.test(rawPath)
         ? rawPath
         : "";
-    const publicUser = queryUser || pathUser;
+    const publicUser = (SITE_PAGE === "home" && queryUser) || pathUser;
     if (publicUser) {
       if (pathUser && location.pathname.endsWith("/")) {
         history.replaceState(null, "", "/" + encodeURIComponent(pathUser));

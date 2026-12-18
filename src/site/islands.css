@@ -1,0 +1,15 @@
+/*
+ * Tailwind for the ReactBits components only.
+ *
+ * No preflight (it would reset the portal and card styles), and class
+ * detection limited to ./reactbits so words like "hidden" or "grid" in the
+ * page markup or main.js never turn into utilities.
+ */
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./reactbits";
+
+/* Words the scanner picks out of code (aria-hidden, containerRef, 'visible')
+   that the components never use as classes. */
+@source not inline("hidden container visible");

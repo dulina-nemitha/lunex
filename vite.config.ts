@@ -2,41 +2,85 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
-import {defineConfig} from 'vite';
+import {defineConfig, type Plugin} from 'vite';
+
+const rootDir = import.meta.dirname;
+const partialsDir = path.resolve(rootDir, 'partials');
+
+/**
+ * Every top-level *.html file is a page of the marketing site. index.html also
+ * serves the customer cards (/username) and the portal.
+ */
+const pages = Object.fromEntries(
+  fs
+    .readdirSync(rootDir)
+    .filter((f) => f.endsWith('.html'))
+    .map((f) => [f.replace(/\.html$/, ''), path.resolve(rootDir, f)]),
+);
+
+/**
+ * Replaces `<!-- @include name -->` with partials/name.html so the header,
+ * footer and order dialog live in one place and are shared by all pages.
+ */
+function htmlPartials(): Plugin {
+  const include = (html: string, depth = 0): string =>
+    html.replace(/<!--\s*@include\s+([\w-]+)\s*-->/g, (_m, name: string) => {
+      const file = path.resolve(partialsDir, `${name}.html`);
+      if (depth > 4 || !fs.existsSync(file)) {
+        throw new Error(`Missing partial: partials/${name}.html`);
+      }
+      return include(fs.readFileSync(file, 'utf8'), depth + 1);
+    });
+  return {
+    name: 'html-partials',
+    transformIndexHtml: {order: 'pre', handler: (html) => include(html)},
+    configureServer(server) {
+      server.watcher.add(partialsDir);
+      server.watcher.on('change', (file) => {
+        if (file.startsWith(partialsDir)) server.ws.send({type: 'full-reload'});
+      });
+    },
+  };
+}
 
 export default defineConfig(() => {
   return {
+    build: {
+      rollupOptions: {input: pages},
+      // three.js is ~150 kB gzipped; it is lazy-loaded by the 3D viewer only.
+      chunkSizeWarningLimit: 700,
+    },
     plugins: [
+      htmlPartials(),
       react(),
       tailwindcss(),
-      // Copies static assets, fonts, and main.js into dist/ so plain static
-      // references resolve in production builds.
-      {
-        name: 'copy-static-assets',
-        apply: 'build',
-        closeBundle(error?: Error): void {
-          if (error) {
-            return;
-          }
-          const rootDir = import.meta.dirname;
-          const distDir = path.resolve(rootDir, 'dist');
-          if (!fs.existsSync(distDir)) {
-            return;
-          }
-          for (const dirName of ['assets', 'fonts']) {
-            const srcDir = path.resolve(rootDir, dirName);
-            const destDir = path.resolve(distDir, dirName);
-            if (fs.existsSync(srcDir)) {
-              fs.cpSync(srcDir, destDir, {recursive: true, force: true});
+      // Copies static assets, fonts, and main.js into the build output so
+      // plain static references resolve in production builds.
+      (() => {
+        let outDir = path.resolve(rootDir, 'dist');
+        return {
+          name: 'copy-static-assets',
+          apply: 'build',
+          configResolved(config) {
+            outDir = path.resolve(config.root, config.build.outDir);
+          },
+          closeBundle(error?: Error): void {
+            if (error || !fs.existsSync(outDir)) {
+              return;
             }
-          }
-          const mainJsSrc = path.resolve(rootDir, 'main.js');
-          const mainJsDest = path.resolve(distDir, 'main.js');
-          if (fs.existsSync(mainJsSrc)) {
-            fs.copyFileSync(mainJsSrc, mainJsDest);
-          }
-        },
-      },
+            for (const dirName of ['assets', 'fonts']) {
+              const srcDir = path.resolve(rootDir, dirName);
+              if (fs.existsSync(srcDir)) {
+                fs.cpSync(srcDir, path.resolve(outDir, dirName), {recursive: true, force: true});
+              }
+            }
+            const mainJsSrc = path.resolve(rootDir, 'main.js');
+            if (fs.existsSync(mainJsSrc)) {
+              fs.copyFileSync(mainJsSrc, path.resolve(outDir, 'main.js'));
+            }
+          },
+        } satisfies Plugin;
+      })(),
     ],
     resolve: {
       alias: {

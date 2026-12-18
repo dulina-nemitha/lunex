@@ -2,6 +2,44 @@
   command = "npm run build"
   publish = "dist"
 
+# Site pages. These come before the catch-all so /products is never read as a
+# customer card URL. Keep this list in step with RESERVED_HANDLES in main.js.
+[[redirects]]
+  from = "/products"
+  to = "/products.html"
+  status = 200
+
+[[redirects]]
+  from = "/how-it-works"
+  to = "/how-it-works.html"
+  status = 200
+
+[[redirects]]
+  from = "/business"
+  to = "/business.html"
+  status = 200
+
+[[redirects]]
+  from = "/auto"
+  to = "/auto.html"
+  status = 200
+
+[[redirects]]
+  from = "/about"
+  to = "/about.html"
+  status = 200
+
+[[redirects]]
+  from = "/faq"
+  to = "/faq.html"
+  status = 200
+
+[[redirects]]
+  from = "/contact"
+  to = "/contact.html"
+  status = 200
+
+# Customer cards (/username) and the portal are served by index.html.
 [[redirects]]
   from = "/*"
   to = "/index.html"
