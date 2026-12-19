@@ -4576,6 +4576,8 @@
     );
     // The editor is a flat page: no video behind it.
     document.body.classList.toggle("portal-flat", isEditor);
+    // The marketing site's light theme (site.css) never reaches cards or the portal.
+    document.documentElement.classList.toggle("site-off", !isLanding);
     document.body.classList.toggle("modal-open", state.route === "dashboard" && state.mobilePreviewOpen);
 
     // Re-rendering keeps the phone where the customer left it.

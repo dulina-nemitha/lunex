@@ -1,6 +1,13 @@
 <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#07080a" />
+    <meta name="theme-color" content="#08070b" />
+    <script>
+      // Saved site theme, before first paint. Cards and the portal share index.html and opt out.
+      (function (d, l) {
+        try { if (localStorage.getItem("lunex_site_theme") === "light") d.dataset.siteTheme = "light"; } catch (e) {}
+        if (!/^\/((index|products|how-it-works|business|auto|about|faq|contact)(\.html)?\/?)?$/.test(l.pathname) || /[?&]u=/.test(l.search)) d.classList.add("site-off");
+      })(document.documentElement, location);
+    </script>
     <meta property="og:site_name" content="Lunex NFC" />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />

@@ -40,147 +40,91 @@
       <!-- @include header -->
 
       <main id="main">
-      <!-- First Viewport: Full-Bleed Video Hero -->
+      <!-- Hero: the headline, then the counter board in 3D over the dot field -->
       <section id="home" class="hero-viewport">
-        <div class="hero-field" data-tap-field aria-hidden="true"></div>
+        <div class="hero-field" data-halftone aria-hidden="true"></div>
         <div class="page">
           <div class="hero">
+            <a class="announce anim" href="/auto">
+              <span class="announce-badge">New</span>
+              <span class="announce-text">Lunex Auto: loyalty for car service garages</span>
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+
             <h1 class="headline">
-              <span class="headline-line line-1">One Tap.</span>
-              <span class="headline-line line-2">Identity Live.</span>
+              <span class="headline-line line-1">One tap.</span>
+              <span class="headline-line line-2">Identity live.</span>
             </h1>
 
             <p class="subhead anim" style="--d: 0.18s">
-              Build the smart page your NFC card opens to, then edit personal or
-              business details anytime — links, menus, reviews, and zero monthly fees.
+              Build the smart page your NFC card or counter board opens to, then edit personal or
+              business details any time: links, menus, reviews, and zero monthly fees.
             </p>
 
-            <div class="hero-actions anim" style="--d: 0.28s">
-              <button type="button" class="cta" data-action="go-signup">
-                Create Your Page
+            <div class="hero-actions anim" style="--d: 0.26s">
+              <button type="button" class="cta is-lg" data-action="go-signup">
+                Create your page <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
               </button>
-              <a href="/how-it-works#try" class="btn-outline-light hero-try-link">Design yours first</a>
+              <a href="/how-it-works#try" class="btn-outline-light is-lg hero-try-link">Design yours first</a>
             </div>
-            <p class="hero-note anim" style="--d: 0.34s">Trusted by 2000+ Professionals &amp; Businesses</p>
-
-            <div class="hero-announce anim" style="--d: 0.44s" data-rb-announce>
-              <a class="announce" href="/auto">
-                <span class="announce-ic" aria-hidden="true"><i class="fa-solid fa-car"></i></span>
-                <span class="announce-text">
-                  <b>New · Lunex Auto</b>
-                  <span>Loyalty for car service garages &rarr;</span>
-                </span>
-              </a>
-            </div>
+            <ul class="hero-checks anim" style="--d: 0.32s">
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i> No app to tap</li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i> No monthly fees</li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i> Trusted by 2000+ professionals &amp; businesses</li>
+            </ul>
           </div>
 
-          <footer class="stats" aria-label="Platform metrics">
-            <div class="stat anim" style="--d: 0.55s">
-              <div class="stat-icon" aria-hidden="true">&lt;</div>
-              <div
-                class="stat-value"
-                data-target="150"
-                data-suffix="ms"
-                data-decimals="0"
-              >
-                0ms
-              </div>
-              <div class="stat-label">Tap Response</div>
-            </div>
-
-            <div class="stat anim" style="--d: 0.58s">
-              <div class="stat-icon" aria-hidden="true">%</div>
-              <div
-                class="stat-value"
-                data-target="99.99"
-                data-suffix="%"
-                data-decimals="2"
-              >
-                0.00%
-              </div>
-              <div class="stat-label">Profile Uptime</div>
-            </div>
-
-            <div class="stat anim" style="--d: 0.66s">
-              <div class="stat-icon" aria-hidden="true">*</div>
-              <div
-                class="stat-value"
-                data-target="24"
-                data-suffix="/7"
-                data-decimals="0"
-              >
-                0/7
-              </div>
-              <div class="stat-label">Live Card Edits</div>
-            </div>
-
-            <div class="stat anim" style="--d: 0.74s">
-              <div class="stat-icon" aria-hidden="true">#</div>
-              <div
-                class="stat-value"
-                data-target="2.4"
-                data-suffix="M"
-                data-decimals="1"
-              >
-                0.0M
-              </div>
-              <div class="stat-label">Card Taps</div>
-            </div>
-          </footer>
+          <div class="hero-demo anim" style="--d: 0.44s">
+            <!-- @include viewer -->
+          </div>
         </div>
       </section>
 
-      <!-- Three product lines -->
-      <section id="lines" class="landing-section">
+      <!-- Numbers -->
+      <section class="stats-strip" aria-label="Platform metrics">
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-value" data-target="150" data-suffix="ms" data-decimals="0">0ms</div>
+            <div class="stat-label">Tap response</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value" data-target="99.99" data-suffix="%" data-decimals="2">0.00%</div>
+            <div class="stat-label">Page uptime</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value" data-target="24" data-suffix="/7" data-decimals="0">0/7</div>
+            <div class="stat-label">Live page edits</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value" data-target="2.4" data-suffix="M" data-decimals="1">0.0M</div>
+            <div class="stat-label">Taps served</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- The whole range: boards in stock, then cards and packs on restock -->
+      <section id="products" class="landing-section">
         <div class="section-wrap">
           <div class="section-head section-head-center">
-            <div class="trust-pill section-kicker-pill"><span class="trust-text">What we make</span></div>
+            <div class="trust-pill section-kicker-pill"><span class="trust-text">Our products</span></div>
             <h2 class="section-title"><span>Tap. Open.</span><span>Done.</span></h2>
             <p class="section-desc">
               Hardware people can tap, and a live page behind it that you can change whenever you like.
             </p>
           </div>
 
-          <div class="lines">
-            <a class="tile reveal-on-scroll" href="/products#boards">
-              <div class="line-visual"><img src="/assets/google-review-board-black.jpg" alt="Lunex Google review NFC board on a counter" loading="lazy" /></div>
-              <div class="tile-meta">From LKR 4,999 · in stock</div>
-              <h3>Counter boards</h3>
-              <p>Angled stands for the counter or table. Customers tap to open your menu, your page or your Google review form.</p>
-              <span class="text-link">Shop boards <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-            </a>
-            <a class="tile reveal-on-scroll" href="/products#viewer-section">
-              <div class="line-visual"><div class="nfc-mini-card card-metal"><span class="mini-waves"><i class="fa-solid fa-wifi"></i></span><div class="mini-label">LUNEX · TITANIUM</div></div></div>
-              <div class="tile-meta">From LKR 5,700 · restocking</div>
-              <h3>NFC business cards</h3>
-              <p>Matte PVC, walnut or brushed titanium. One tap shares your contact, links and portfolio.</p>
-              <span class="text-link">Turn them in 3D <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-            </a>
-            <a class="tile reveal-on-scroll" href="/how-it-works">
-              <div class="line-visual"><img src="/assets/demo/cafe-interior.jpg" alt="Café using a Lunex business page and digital menu" loading="lazy" /></div>
-              <div class="tile-meta">Included with every product</div>
-              <h3>Live pages &amp; menus</h3>
-              <p>Personal profiles, business pages and digital menus you can edit from your phone, with no reprinting.</p>
-              <span class="text-link">See how it works <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-            </a>
+          <div class="range-head">
+            <h3>Counter boards</h3>
+            <p>In stock, ships in 1–2 days</p>
+            <a class="text-link" href="/products#compare">Compare all <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </div>
-        </div>
-      </section>
+          <!-- @include boards -->
 
-      <!-- 3D viewer -->
-      <section id="viewer-section" class="landing-section">
-        <div class="section-wrap">
-          <div class="section-head-row">
-            <div class="section-head">
-              <div class="trust-pill section-kicker-pill"><span class="trust-text">Interactive 3D</span></div>
-              <h2 class="section-title"><span>Get a Closer Look</span></h2>
-              <p class="section-desc">
-                Turn the card over, zoom into the engraving and try your name on it.
-              </p>
-            </div>
-            <a class="text-link" href="/products#cards">All card details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <div class="range-head">
+            <h3>Cards &amp; team packs</h3>
+            <p>Restocking soon. Tap <b>Notify me</b> and we'll message you on WhatsApp the day yours is back.</p>
           </div>
-          <!-- @include viewer -->
+          <!-- @include restock -->
         </div>
       </section>
 
@@ -265,7 +209,6 @@
                 <div class="showcase-glow" aria-hidden="true"></div>
                 <div id="landing-demo-phone"></div>
               </div>
-              <div class="dock-host" data-rb-dock></div>
               <div class="showcase-caption">
                 Interactive preview — scroll it, tap links and dishes, or save the contact.
                 <button type="button" class="showcase-replay" data-action="replay-demo-tap">
@@ -325,20 +268,15 @@
               <h2 class="section-title"><span>Loyalty for</span><span>Car Service Garages</span></h2>
               <p class="section-desc">
                 An NFC board on the service counter. Drivers tap to check in, the cashier approves in
-                one click, and every visit moves them a level closer to 50% off.
+                one click, and every visit earns a perk the garage picks, up to 50% off on the fifth.
               </p>
               <div class="page-hero-actions" style="justify-content: flex-start">
                 <a href="/auto" class="cta">Discover Lunex Auto</a>
                 <a href="https://lunex-auto.netlify.app/" class="btn-outline-light" target="_blank" rel="noopener">Try the live demo <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" style="margin-left:8px;font-size:11px"></i></a>
               </div>
             </div>
-            <div class="ladder" style="grid-template-columns: repeat(3, 1fr)">
-              <div class="rung"><span class="rung-level">01</span><b>First visit</b><span>Washer top-up &amp; air freshener</span></div>
-              <div class="rung"><span class="rung-level">02</span><b>Second visit</b><span>A perk the garage sets</span></div>
-              <div class="rung"><span class="rung-level">03</span><b>Third visit</b><span>A perk the garage sets</span></div>
-              <div class="rung"><span class="rung-level">04</span><b>Fourth visit</b><span>One visit from the reward</span></div>
-              <div class="rung is-reward"><span class="rung-level">05</span><b>50% off</b><span>Capped by the garage</span></div>
-              <div class="rung"><span class="rung-level">VIP</span><b>New cycle</b><span>The ladder starts again</span></div>
+            <div class="ladder is-compact">
+              <!-- @include ladder -->
             </div>
           </div>
         </div>

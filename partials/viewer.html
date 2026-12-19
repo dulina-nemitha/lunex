@@ -1,13 +1,17 @@
-<div class="viewer" id="viewer" data-card3d data-default-finish="titanium">
+<div class="viewer" id="viewer" data-board3d data-default-design="custom" data-default-colour="black">
+            <div class="viewer-bar-top" aria-hidden="true">
+              <span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
+              <span class="viewer-bar-title"><span data-board-label>Custom Branded NFC Board</span> · <span data-board-colour>Matte Black</span> · 3D</span>
+            </div>
             <div class="viewer-stage-wrap">
               <div class="viewer-stage" data-viewer-stage>
                 <div class="viewer-poster" aria-hidden="true">
-                  <div class="nfc-mini-card card-metal"><span class="mini-waves"><i class="fa-solid fa-wifi"></i></span><div class="mini-label">LUNEX · TITANIUM</div></div>
+                  <img src="/assets/custom-nfc-board-black-cutout.webp" alt="" loading="lazy" />
                 </div>
-                <span class="viewer-hint">Drag to turn · double-click to flip</span>
+                <span class="viewer-hint">Drag to turn · double-click to turn it round</span>
               </div>
               <div class="viewer-tools viewer-tools-float" role="toolbar" aria-label="3D view controls">
-                <button type="button" class="viewer-tool" data-viewer-action="flip" aria-label="Flip card" title="Flip card"><i class="fa-solid fa-rotate" aria-hidden="true"></i></button>
+                <button type="button" class="viewer-tool" data-viewer-action="flip" aria-label="Turn the board around" title="Turn around"><i class="fa-solid fa-rotate" aria-hidden="true"></i></button>
                 <button type="button" class="viewer-tool" data-viewer-action="zoom-in" aria-label="Zoom in" title="Zoom in"><i class="fa-solid fa-plus" aria-hidden="true"></i></button>
                 <button type="button" class="viewer-tool" data-viewer-action="zoom-out" aria-label="Zoom out" title="Zoom out"><i class="fa-solid fa-minus" aria-hidden="true"></i></button>
                 <button type="button" class="viewer-tool" data-viewer-action="reset" aria-label="Reset view" title="Reset view"><i class="fa-solid fa-arrows-to-circle" aria-hidden="true"></i></button>
@@ -17,40 +21,47 @@
 
             <div class="viewer-panel">
               <div class="viewer-group">
-                <span class="viewer-label" id="viewer-finish-label">Finish</span>
-                <div class="viewer-chips" role="radiogroup" aria-labelledby="viewer-finish-label">
-                  <button type="button" class="viewer-chip" role="radio" aria-checked="false" data-finish="pvc"><span class="viewer-swatch is-pvc" aria-hidden="true"></span>Matte Black PVC</button>
-                  <button type="button" class="viewer-chip" role="radio" aria-checked="false" data-finish="walnut"><span class="viewer-swatch is-walnut" aria-hidden="true"></span>Walnut &amp; Bamboo</button>
-                  <button type="button" class="viewer-chip" role="radio" aria-checked="false" data-finish="titanium"><span class="viewer-swatch is-titanium" aria-hidden="true"></span>Brushed Titanium</button>
+                <span class="viewer-label" id="viewer-design-label">Print</span>
+                <div class="viewer-chips" role="radiogroup" aria-labelledby="viewer-design-label">
+                  <button type="button" class="viewer-chip" role="radio" aria-checked="false" data-design="custom"><span class="viewer-swatch is-custom" aria-hidden="true"></span>Custom branded</button>
+                  <button type="button" class="viewer-chip" role="radio" aria-checked="false" data-design="review"><span class="viewer-swatch is-review" aria-hidden="true"></span>Google review</button>
+                </div>
+              </div>
+
+              <div class="viewer-group">
+                <span class="viewer-label" id="viewer-colour-label">Colour</span>
+                <div class="viewer-chips" role="radiogroup" aria-labelledby="viewer-colour-label">
+                  <button type="button" class="viewer-chip" role="radio" aria-checked="false" data-colour="black"><span class="viewer-swatch is-black" aria-hidden="true"></span>Matte Black</button>
+                  <button type="button" class="viewer-chip" role="radio" aria-checked="false" data-colour="white"><span class="viewer-swatch is-white" aria-hidden="true"></span>Crisp White</button>
                 </div>
               </div>
 
               <div class="viewer-detail">
                 <div class="viewer-detail-row">
-                  <span data-finish-label>Brushed Titanium</span>
-                  <span class="viewer-price" data-finish-price>LKR 14,700</span>
+                  <span><span data-board-label>Custom Branded NFC Board</span><small data-board-colour>Matte Black</small></span>
+                  <span class="viewer-price" data-board-price>LKR 7,499</span>
                 </div>
-                <p data-finish-note></p>
+                <p data-board-note></p>
               </div>
 
               <div class="viewer-group">
-                <span class="viewer-label">Try your name on it</span>
+                <span class="viewer-label">Put your name on it</span>
                 <div class="form-row-2">
                   <div class="field">
-                    <label for="viewer-name-input">Name</label>
-                    <input id="viewer-name-input" data-viewer-name maxlength="28" placeholder="Your Name" autocomplete="off" />
+                    <label for="viewer-name-input">Business name</label>
+                    <input id="viewer-name-input" data-viewer-name maxlength="28" placeholder="Your Brand" autocomplete="off" />
                   </div>
-                  <div class="field">
+                  <div class="field" data-title-field>
                     <label for="viewer-title-input">Second line</label>
-                    <input id="viewer-title-input" data-viewer-title maxlength="40" placeholder="Personal Profile" autocomplete="off" />
+                    <input id="viewer-title-input" data-viewer-title maxlength="32" placeholder="Custom NFC Board" autocomplete="off" />
                   </div>
                 </div>
               </div>
 
               <div class="viewer-actions">
-                <a class="cta" data-finish-notify target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>&nbsp; Notify me when it's back</a>
-                <a class="btn-outline-light" href="/products#boards">Shop counter boards</a>
+                <button type="button" class="cta" data-board-order>Order this board <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+                <a class="btn-outline-light" href="/products#boards">All boards</a>
               </div>
-              <p class="viewer-footnote">Cards are restocking. This is a live render: the real grain, brushing and print will vary slightly from card to card.</p>
+              <p class="viewer-footnote">In stock, ships in 1–2 days. A live render: your board is printed with your own logo and QR code.</p>
             </div>
           </div>
