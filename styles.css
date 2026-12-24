@@ -6054,3 +6054,324 @@ a.cx-row:active,
     transform: none;
   }
 }
+
+/* ==================== Hotel / Venue Multi-Photo Gallery & Event Estimator ==================== */
+.shelf-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(12, 13, 16, 0.72);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.dish-photo .shelf-badge {
+  top: 6px;
+  right: 6px;
+  padding: 2px 7px;
+  font-size: 10px;
+}
+
+.shelf-cap {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.94);
+  font-size: 11px;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.dish-cap {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-top: 2px;
+}
+
+.dish-sheet-cap {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.dish-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dish-gallery-stage {
+  position: relative;
+  border-radius: 26px;
+  overflow: hidden;
+  background: var(--tile);
+}
+
+.dish-gallery-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.dish-gallery-track::-webkit-scrollbar {
+  display: none;
+}
+
+.dish-gallery-slide {
+  flex: 0 0 100%;
+  aspect-ratio: 4 / 3;
+  scroll-snap-align: center;
+  cursor: zoom-in;
+  position: relative;
+  overflow: hidden;
+}
+
+.dish-gallery-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.dish-gallery-slide img.is-loaded {
+  opacity: 1;
+}
+
+.dish-gallery-count {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(12, 13, 16, 0.72);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 600;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  pointer-events: none;
+}
+
+.dish-gallery-thumbs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 2px 2px 4px;
+}
+
+.dish-gallery-thumbs::-webkit-scrollbar {
+  display: none;
+}
+
+.dish-gallery-thumb {
+  flex: none;
+  width: 58px;
+  height: 44px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--tile);
+  cursor: pointer;
+  opacity: 0.62;
+  transition: opacity 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.dish-gallery-thumb.is-on {
+  opacity: 1;
+  border-color: var(--accent);
+  transform: scale(1.03);
+}
+
+.dish-gallery-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.dish-highlights {
+  list-style: none;
+  margin: 14px 0 2px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.dish-highlights li {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  background: var(--tile);
+  font-size: 12.5px;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.dish-hl-check {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  color: var(--accent);
+  margin-top: 1px;
+}
+
+.dish-hl-check svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+
+/* Hotel Event Estimator CTA Card */
+.cx-event-card {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 18px;
+  border-radius: 26px;
+  border: 1px solid color-mix(in srgb, var(--accent) 34%, var(--border, rgba(255, 255, 255, 0.1)));
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent) 16%, var(--tile)),
+    var(--tile)
+  );
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+  transition: transform 0.25s var(--spring), border-color 0.2s ease;
+}
+
+.cx-event-card:active {
+  transform: scale(0.98);
+}
+
+.ev-card-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.ev-card-copy b {
+  font-family: var(--card-font);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.ev-card-copy > span:last-child {
+  font-size: 13px;
+  line-height: 1.38;
+  color: var(--text-dim);
+}
+
+.ev-card-go {
+  flex: none;
+  padding: 9px 15px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Event Estimator Form inside Bottom Sheet */
+.ev-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.ev-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.ev-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.ev-chip {
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--text) 14%, transparent);
+  background: var(--tile);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.ev-chip.is-on {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+}
+
+.ev-input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--text) 14%, transparent);
+  background: var(--tile);
+  color: var(--text);
+  font: inherit;
+  font-size: 14.5px;
+  outline: none;
+}
+
+.ev-input:focus {
+  border-color: var(--accent);
+}
+
+.ev-estimate {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--accent) 14%, var(--tile));
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+}
+
+.ev-estimate b {
+  font-family: var(--card-font);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}

@@ -899,11 +899,11 @@
       phPrice: "12",
     },
     hotel: {
-      section: "Rooms & Guest Services",
-      item: "Room / Service",
+      section: "Halls, Menus & Rooms",
+      item: "Hall / Package",
       price: "Rate",
-      ph: "Deluxe Mountain View Suite",
-      phPrice: "LKR 24,500",
+      ph: "Grand Banquet Hall",
+      phPrice: "LKR 5,800 / plate",
     },
     carwash: {
       section: "Wash & Detailing Packages",
@@ -1975,15 +1975,34 @@
         m.name
       )}" loading="lazy" decoding="async" onload="this.classList.add('is-loaded')" onerror="this.parentNode.classList.add('is-broken')">`;
 
+    /** Deduplicated gallery photos for an item (supports `photo` + optional `photos[]`). */
+    /** @param {any} m */
+    const galleryFor = (m) => {
+      const list = [];
+      if (m && m.photo) list.push(m.photo);
+      if (m && Array.isArray(m.photos)) {
+        for (const p of m.photos) {
+          if (p && !list.includes(p)) list.push(p);
+        }
+      }
+      return list;
+    };
+
     /** One dish: photo, name, a line of description, price. */
     /** @param {{m:any, idx:number}} e @param {number} n */
     const dishRow = ({ m, idx }, n) => {
       const on = picks.has(dishKey(m, idx));
+      const gLen = galleryFor(m).length;
       return `
           <div class="dish ${m.soldOut ? "is-sold-out" : ""} ${m.photo ? "has-photo" : ""}" role="button" tabindex="0" data-action="open-dish" data-dish="${idx}" style="--i:${n}">
-            ${m.photo ? `<div class="dish-photo">${imgTag(m)}</div>` : ""}
+            ${
+              m.photo
+                ? `<div class="dish-photo">${imgTag(m)}${gLen > 1 ? `<span class="shelf-badge">${gLen} photos</span>` : ""}</div>`
+                : ""
+            }
             <div class="dish-main">
               <div class="dish-name">${esc(m.name)}</div>
+              ${m.capacity ? `<div class="dish-cap">${esc(m.capacity)}</div>` : ""}
               ${m.desc ? `<div class="dish-desc">${esc(m.desc)}</div>` : ""}
               ${
                 m.soldOut || m.price
@@ -2003,14 +2022,19 @@
 
     /** A tall photo card for the short menu on business pages. */
     /** @param {{m:any, idx:number}} e @param {number} n */
-    const shelfCard = ({ m, idx }, n) => `
+    const shelfCard = ({ m, idx }, n) => {
+      const gLen = galleryFor(m).length;
+      return `
           <div class="shelf-card ${m.soldOut ? "is-sold-out" : ""} ${m.photo ? "" : "is-plain"}" role="button" tabindex="0" data-action="open-dish" data-dish="${idx}" style="--i:${n}">
             ${m.photo ? `<div class="shelf-photo">${imgTag(m)}</div>` : ""}
+            ${gLen > 1 ? `<span class="shelf-badge">${gLen} photos</span>` : ""}
             <div class="shelf-text">
+              ${m.capacity ? `<span class="shelf-cap">${esc(m.capacity)}</span>` : ""}
               <b>${esc(m.name)}</b>
               ${m.soldOut ? soldTag : m.price ? priceHtml(m.price) : ""}
             </div>
           </div>`;
+    };
 
     if (!isMenuOnly && rawItems.some(/** @param {any} m */ (m) => m.photo)) {
       return `<div class="menu-shelf">${entries.map(shelfCard).join("")}</div>`;
@@ -2601,10 +2625,22 @@
         )}</div>`
       : "";
 
+    const showEventPlanner = isBiz && a.businessCategory === "hotel";
+    const eventPlannerBlock = showEventPlanner
+      ? `<button type="button" class="cx-event-card" data-action="open-event-inquiry" ${block()}>
+          <span class="ev-card-copy">
+            <span class="cx-kicker">Weddings, Parties &amp; Banquets</span>
+            <b>Check Date &amp; Estimate Budget</b>
+            <span>Pick a hall, food menu &amp; guest count — send your inquiry on WhatsApp in 1 tap.</span>
+          </span>
+          <span class="ev-card-go">Plan</span>
+        </button>`
+      : "";
+
     const body = isMenuOnly
       ? menuBlock
       : isBiz
-        ? `${reviewBlock}${menuBlock}${aboutBlock}${mapBlock}${hoursBlock}${linksBlock}${passBlock}${bizSave}`
+        ? `${reviewBlock}${menuBlock}${eventPlannerBlock}${aboutBlock}${mapBlock}${hoursBlock}${linksBlock}${passBlock}${bizSave}`
         : `${aboutBlock}${spotBlock}${linksBlock}${passBlock}`;
 
     return `
@@ -2941,30 +2977,81 @@
     if (!m) return;
     const canPick = a.accountType === "menu";
     const picked = canPick && loadPicks(a).has(dishKey(m, idx));
+    const isHotel = a.accountType === "business" && a.businessCategory === "hotel";
+
+    const gallery = [];
+    if (m.photo) gallery.push(m.photo);
+    if (Array.isArray(m.photos)) {
+      for (const p of m.photos) {
+        if (p && !gallery.includes(p)) gallery.push(p);
+      }
+    }
+
+    const mediaHtml =
+      gallery.length > 1
+        ? `<div class="dish-gallery">
+            <div class="dish-gallery-stage">
+              <div class="dish-gallery-track" data-gallery-track>
+                ${gallery
+                  .map(
+                    (url, gi) => `
+                  <div class="dish-gallery-slide" data-action="open-menu-lightbox" data-img="${esc(url)}" title="Tap to zoom">
+                    <img src="${esc(url)}" alt="${esc(m.name)} photo ${gi + 1}" onload="this.classList.add('is-loaded')">
+                  </div>`
+                  )
+                  .join("")}
+              </div>
+              <span class="dish-gallery-count" data-gallery-count>1 / ${gallery.length} · Swipe</span>
+            </div>
+            <div class="dish-gallery-thumbs" role="tablist" aria-label="Venue photos">
+              ${gallery
+                .map(
+                  (url, gi) => `
+                <button type="button" class="dish-gallery-thumb ${gi === 0 ? "is-on" : ""}" data-action="gallery-goto" data-gi="${gi}" aria-label="View photo ${gi + 1}">
+                  <img src="${esc(url)}" alt="">
+                </button>`
+                )
+                .join("")}
+            </div>
+          </div>`
+        : gallery.length === 1
+          ? `<div class="dish-sheet-photo" data-action="open-menu-lightbox" data-img="${esc(gallery[0])}" title="Tap to zoom"><img src="${esc(
+              gallery[0]
+            )}" alt="${esc(m.name)}" onload="this.classList.add('is-loaded')"></div>`
+          : "";
+
+    const highlights = Array.isArray(m.highlights) ? m.highlights.filter(Boolean) : [];
+    const highlightsHtml = highlights.length
+      ? `<ul class="dish-highlights">${highlights
+          .map((h) => `<li><span class="dish-hl-check" aria-hidden="true">${GLYPH.check}</span><span>${esc(h)}</span></li>`)
+          .join("")}</ul>`
+      : "";
+
     openSheet({
       title: (m.category || "").trim() || menuLabels(a.businessCategory).item,
       kind: "dish",
       origin,
       body: `
-        ${
-          m.photo
-            ? `<div class="dish-sheet-photo" data-action="open-menu-lightbox" data-img="${esc(m.photo)}" title="Tap to zoom"><img src="${esc(
-                m.photo
-              )}" alt="${esc(m.name)}" onload="this.classList.add('is-loaded')"></div>`
-            : ""
-        }
+        ${mediaHtml}
         <div class="dish-sheet-info">
           <h3 class="dish-sheet-name">${esc(m.name)}</h3>
           <div class="dish-sheet-meta">
             ${m.price ? priceHtml(m.price) : ""}
+            ${m.capacity ? `<span class="dish-sheet-cap">${esc(m.capacity)}</span>` : ""}
             ${
               m.soldOut
                 ? `<span class="menu-soldout-tag">Sold out</span>`
-                : `<span class="dish-sheet-avail"><span class="status-dot"></span>Available today</span>`
+                : `<span class="dish-sheet-avail"><span class="status-dot"></span>Available</span>`
             }
           </div>
           ${m.desc ? `<p class="dish-sheet-desc">${esc(m.desc)}</p>` : ""}
+          ${highlightsHtml}
         </div>
+        ${
+          isHotel
+            ? `<button type="button" class="sheet-btn" data-action="open-event-inquiry" data-dish="${idx}"><span>Check Date &amp; Estimate Price</span>${GLYPH.arrow}</button>`
+            : ""
+        }
         ${
           canPick
             ? `<button type="button" class="sheet-btn dish-pick-btn ${
@@ -2975,6 +3062,149 @@
             : ""
         }`,
     });
+
+    const track = $("#lunex-sheet [data-gallery-track]");
+    if (track && gallery.length > 1) {
+      let raf = 0;
+      track.addEventListener(
+        "scroll",
+        () => {
+          if (raf) return;
+          raf = window.requestAnimationFrame(() => {
+            raf = 0;
+            const w = track.clientWidth || 1;
+            const cur = Math.max(0, Math.min(gallery.length - 1, Math.round(track.scrollLeft / w)));
+            const counter = $("#lunex-sheet [data-gallery-count]");
+            if (counter) counter.textContent = `${cur + 1} / ${gallery.length} · Tap to zoom`;
+            $$("#lunex-sheet .dish-gallery-thumb").forEach((btn, i) => btn.classList.toggle("is-on", i === cur));
+          });
+        },
+        { passive: true }
+      );
+    }
+  }
+
+  /**
+   * Interactive Wedding, Banquet & Event Date + Budget Estimator Sheet for Hotels.
+   * @param {number} [preselectIdx]
+   * @param {Element | null} [origin]
+   */
+  function openEventInquirySheet(preselectIdx = -1, origin = null) {
+    const a = currentCardAccount();
+    if (!a) return;
+    const items = Array.isArray(a.menuItems) ? a.menuItems : [];
+    const venues = items.filter((m) => /hall|venue|restaurant|cafe|café|terrace|lawn|garden/i.test(`${m.category || ""} ${m.name || ""}`));
+    const packages = items.filter((m) => /menu|package|buffet|plate|wedding/i.test(`${m.category || ""} ${m.name || ""} ${m.price || ""}`));
+    const preItem = preselectIdx >= 0 ? items[preselectIdx] : null;
+    const preVenue = preItem && venues.includes(preItem) ? preItem.name : (venues[0] && venues[0].name) || "Golden Crown Banquet Hall";
+    const prePkg = preItem && packages.includes(preItem) ? preItem.name : (packages[0] && packages[0].name) || "";
+
+    const eventTypes = ["Wedding", "Homecoming", "Birthday / Party", "Corporate"];
+    const guestPresets = [50, 100, 150, 200, 250, 350];
+    const defaultGuests = preItem && /50\b/.test(preItem.capacity || "") ? 50 : 200;
+
+    openSheet({
+      title: "Plan Your Event",
+      kind: "event",
+      origin,
+      body: `
+        <p class="sheet-lede">Select your venue, menu package and guest count to preview an estimated budget and check date availability with ${esc(a.displayName || "the hotel")}.</p>
+        <div class="ev-form">
+          <div class="ev-field">
+            <label class="cx-kicker">Event Type</label>
+            <div class="ev-chips" data-ev-type-group>
+              ${eventTypes
+                .map(
+                  (t, i) => `<button type="button" class="ev-chip ${i === 0 ? "is-on" : ""}" data-action="ev-set-type" data-val="${esc(t)}">${esc(t)}</button>`
+                )
+                .join("")}
+            </div>
+          </div>
+
+          <div class="ev-field">
+            <label class="cx-kicker" for="ev-venue">Preferred Hall / Venue</label>
+            <select id="ev-venue" class="ev-input">
+              ${(venues.length ? venues : [{ name: "Main Banquet Hall", capacity: "" }])
+                .map(
+                  (v) => `<option value="${esc(v.name)}" ${v.name === preVenue ? "selected" : ""}>${esc(v.name)}${v.capacity ? ` (${esc(v.capacity)})` : ""}</option>`
+                )
+                .join("")}
+              <option value="Not sure yet — recommend best hall">Not sure yet — recommend best hall</option>
+            </select>
+          </div>
+
+          <div class="ev-field">
+            <label class="cx-kicker" for="ev-pkg">Food &amp; Menu Package</label>
+            <select id="ev-pkg" class="ev-input">
+              ${packages
+                .map(
+                  (p) => `<option value="${esc(p.name)}" data-price="${esc(p.price || "")}" ${p.name === prePkg ? "selected" : ""}>${esc(p.name)}${p.price ? ` · ${esc(p.price)}` : ""}</option>`
+                )
+                .join("")}
+              <option value="Custom Menu / Hall Only" data-price="">Custom Menu / Hall Only</option>
+            </select>
+          </div>
+
+          <div class="ev-field">
+            <label class="cx-kicker" for="ev-guests">Estimated Guests</label>
+            <div class="ev-chips">
+              ${guestPresets
+                .map(
+                  (g) => `<button type="button" class="ev-chip ${g === defaultGuests ? "is-on" : ""}" data-action="ev-set-guests" data-val="${g}">${g}</button>`
+                )
+                .join("")}
+            </div>
+            <input id="ev-guests" class="ev-input" type="number" min="10" max="1000" step="10" value="${defaultGuests}" inputmode="numeric" aria-label="Exact number of guests">
+          </div>
+
+          <div class="ev-field">
+            <label class="cx-kicker" for="ev-date">Preferred Event Date (optional)</label>
+            <input id="ev-date" class="ev-input" type="date">
+          </div>
+
+          <div class="ev-estimate" id="ev-estimate-box">
+            <span class="cx-kicker" id="ev-est-note">Estimated package total</span>
+            <b id="ev-est-total">—</b>
+          </div>
+        </div>
+        <button type="button" class="sheet-btn" data-action="send-event-wa"><span>Check Availability on WhatsApp</span>${GLYPH.arrow}</button>
+      `,
+    });
+
+    const parsePriceAmount = (/** @type {string} */ raw) => {
+      const m = String(raw || "").trim().match(/^([^\d]*?)\s*(\d[\d.,]*)/);
+      if (!m) return null;
+      const amount = parseFloat(m[2].replace(/,/g, ""));
+      if (!Number.isFinite(amount) || amount <= 0) return null;
+      return { currency: m[1].trim() || "LKR", amount };
+    };
+
+    const recalc = () => {
+      const pkgSel = /** @type {HTMLSelectElement | null} */ ($("#ev-pkg"));
+      const guestsInp = /** @type {HTMLInputElement | null} */ ($("#ev-guests"));
+      const outTotal = $("#ev-est-total");
+      const outNote = $("#ev-est-note");
+      if (!pkgSel || !guestsInp || !outTotal || !outNote) return;
+      const opt = pkgSel.options[pkgSel.selectedIndex];
+      const rawPrice = (opt && opt.getAttribute("data-price")) || "";
+      const guests = Math.max(1, parseInt(guestsInp.value || "0", 10) || 0);
+      const parsed = parsePriceAmount(rawPrice);
+      if (parsed && parsed.amount > 0) {
+        const total = Math.round(parsed.amount * guests);
+        outNote.textContent = `${guests} guests × ${rawPrice}`;
+        outTotal.textContent = `Est. ${parsed.currency || "LKR"} ${total.toLocaleString("en-US")}`;
+      } else {
+        outNote.textContent = `${guests} guests · Custom menu`;
+        outTotal.textContent = "Custom Quote on WhatsApp";
+      }
+    };
+
+    const sheet = $("#lunex-sheet");
+    if (sheet) {
+      sheet.addEventListener("input", recalc);
+      sheet.addEventListener("change", recalc);
+    }
+    recalc();
   }
 
   /** @param {Record<string, any>} a */
@@ -6104,6 +6334,64 @@
     if (action === "close-sheet") return closeSheet();
     if (action === "open-dish") {
       openDishSheet(parseInt(el.getAttribute("data-dish") || "-1", 10), el);
+      return;
+    }
+    if (action === "gallery-goto") {
+      const gi = parseInt(el.getAttribute("data-gi") || "0", 10);
+      const track = $("#lunex-sheet [data-gallery-track]");
+      if (track) {
+        track.scrollTo({ left: gi * track.clientWidth, behavior: reducedMotion ? "auto" : "smooth" });
+      }
+      return;
+    }
+    if (action === "open-event-inquiry") {
+      const idx = parseInt(el.getAttribute("data-dish") || "-1", 10);
+      openEventInquirySheet(idx, el);
+      return;
+    }
+    if (action === "ev-set-type") {
+      $$("#lunex-sheet [data-action='ev-set-type']").forEach((b) => b.classList.toggle("is-on", b === el));
+      return;
+    }
+    if (action === "ev-set-guests") {
+      const val = el.getAttribute("data-val") || "150";
+      $$("#lunex-sheet [data-action='ev-set-guests']").forEach((b) => b.classList.toggle("is-on", b === el));
+      const inp = /** @type {HTMLInputElement | null} */ ($("#ev-guests"));
+      if (inp) {
+        inp.value = val;
+        inp.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+      return;
+    }
+    if (action === "send-event-wa") {
+      const acc = currentCardAccount();
+      if (!acc) return;
+      const waLink = (Array.isArray(acc.links) ? acc.links : []).find((/** @type {any} */ l) => l && l.type === "whatsapp");
+      const rawPhone = (waLink && waLink.url) || acc.phone || "";
+      const digits = rawPhone.replace(/[^\d]/g, "");
+      if (!digits) {
+        toast("Add a WhatsApp or phone number in the dashboard first.");
+        return;
+      }
+      const evType = ($("#lunex-sheet [data-action='ev-set-type'].is-on")?.getAttribute("data-val")) || "Event";
+      const venue = /** @type {HTMLSelectElement | null} */ ($("#ev-venue"))?.value || "";
+      const pkg = /** @type {HTMLSelectElement | null} */ ($("#ev-pkg"))?.value || "";
+      const guests = /** @type {HTMLInputElement | null} */ ($("#ev-guests"))?.value || "";
+      const evDate = /** @type {HTMLInputElement | null} */ ($("#ev-date"))?.value || "Flexible";
+      const est = $("#ev-est-total")?.textContent || "";
+      const msg = [
+        `Hi ${acc.displayName || "Team"}! I viewed your digital hall & menu showcase and would like to check availability:`,
+        `• Event: ${evType}`,
+        venue ? `• Venue / Hall: ${venue}` : "",
+        pkg ? `• Menu Package: ${pkg}` : "",
+        guests ? `• Estimated Guests: ${guests} pax` : "",
+        `• Preferred Date: ${evDate}`,
+        est && !/custom/i.test(est) ? `• Online Estimate: ${est}` : "",
+      ]
+        .filter(Boolean)
+        .join("\n");
+      window.open(`https://wa.me/${digits}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+      closeSheet();
       return;
     }
     if (action === "toggle-pick") {
