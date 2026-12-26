@@ -2291,7 +2291,7 @@
     const nameHtml = stackName ? nameWords.map(esc).join("<br>") : esc(displayName);
 
     const verifiedHtml = a.verifiedBadge
-      ? `<span class="verified-seal" title="Verified Lunex NFC Profile" aria-label="Verified"><svg viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10" fill="#0A84FF"/><path d="M7.9 12.4l2.7 2.7 5.5-5.7" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`
+      ? `<span class="verified-seal" title="Verified Lunex NFC Profile" role="img" aria-label="Verified"><svg viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10" fill="#0A84FF"/><path d="M7.9 12.4l2.7 2.7 5.5-5.7" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`
       : "";
 
     const statusChip = a.statusText
