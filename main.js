@@ -1340,8 +1340,15 @@
     mode: "dark",
     authMode: "signup",
     authUsername: "",
+    authEmail: "",
     authPassword: "",
     authConfirmPassword: "",
+    resetStep: "request", // request | verify
+    resetUsername: "",
+    resetEmail: "",
+    resetMaskedEmail: "",
+    resetInfo: "",
+    resetCooldownUntil: 0,
     publicError: false,
     signupType: "personal",
     /** Page designed in the home-page "Design yours" editor, carried into sign-up. */
@@ -3522,10 +3529,66 @@
 
   function viewAuth() {
     const s = state;
+    const isForgot = s.authMode === "forgot";
     const isSignup = s.authMode === "signup";
     const demo = authPreviewAccount();
-    const handle = cleanUsername(s.authUsername);
+    const handle = cleanUsername(isForgot ? s.resetUsername || s.authUsername : s.authUsername);
     const urlHost = displayUrlFor("");
+
+    const forgotBody =
+      s.resetStep === "verify"
+        ? `
+          <div class="auth-info-box" role="status">
+            We sent a 6-digit reset PIN to <b>${esc(s.resetMaskedEmail || "your email")}</b>. Check your Gmail inbox (and Spam folder).
+          </div>
+          <form data-form="reset-verify" class="auth-form">
+            <div class="dx-tile">
+              <label class="dx-row dx-field">
+                <span class="dx-key">6-Digit PIN</span>
+                <input class="dx-input auth-pin-input" id="reset-pin" name="pin" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" placeholder="000000" required>
+              </label>
+              <div class="dx-row dx-field">
+                <label class="dx-key" for="reset-password">New password</label>
+                <input class="dx-input" id="reset-password" name="newPassword" type="password" placeholder="At least 4 characters" autocomplete="new-password" required minlength="4">
+                <button type="button" class="pw-toggle-btn" data-action="toggle-password" data-target="reset-password" aria-label="Show password" aria-pressed="false" title="Show password">
+                  ${eyeIconSvg(false)}
+                </button>
+              </div>
+              <div class="dx-row dx-field">
+                <label class="dx-key" for="reset-confirm">Confirm</label>
+                <input class="dx-input" id="reset-confirm" name="confirmPassword" type="password" placeholder="Type it again" autocomplete="new-password" required minlength="4">
+                <button type="button" class="pw-toggle-btn" data-action="toggle-password" data-target="reset-confirm" aria-label="Show confirm password" aria-pressed="false" title="Show confirm password">
+                  ${eyeIconSvg(false)}
+                </button>
+              </div>
+            </div>
+            ${s.authError ? `<div class="err-msg" role="alert">${esc(s.authError)}</div>` : ""}
+            <button class="btn btn-primary btn-lg btn-block" type="submit">Verify PIN &amp; Reset Password</button>
+          </form>
+          <div class="auth-reset-links">
+            <button type="button" class="auth-link-btn" data-action="resend-reset-pin">Resend PIN</button>
+            <button type="button" class="auth-link-btn" data-action="reset-change-user">Change username</button>
+            <button type="button" class="auth-link-btn" data-action="set-auth-mode" data-mode="login">Back to log in</button>
+          </div>`
+        : `
+          <form data-form="reset-request" class="auth-form">
+            <div class="dx-tile">
+              <label class="dx-row dx-field">
+                <span class="dx-key">Username</span>
+                <span class="dx-affix">${esc(urlHost)}</span>
+                <input class="dx-input" id="reset-username" name="username" value="${esc(
+                  s.resetUsername || s.authUsername || ""
+                )}" placeholder="yourname" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+              </label>
+            </div>
+            ${s.authError ? `<div class="err-msg" role="alert">${esc(s.authError)}</div>` : ""}
+            ${s.resetErrorHtml ? `<div class="err-msg" role="alert">${s.resetErrorHtml}</div>` : ""}
+            <button class="btn btn-primary btn-lg btn-block" type="submit">Send 6-digit PIN to Email</button>
+          </form>
+          <div class="auth-reset-links">
+            <button type="button" class="auth-link-btn" data-action="set-auth-mode" data-mode="login">Remembered it? Back to log in</button>
+          </div>`;
+
     return `
     <div class="auth">
       <div class="auth-pane">
@@ -3534,17 +3597,28 @@
           ${modeToggleBtn()}
         </div>
         <div class="auth-box">
-          <h1 class="auth-heading">${isSignup ? "Create your page" : "Welcome back"}</h1>
+          <h1 class="auth-heading">${isForgot ? "Reset your password" : isSignup ? "Create your page" : "Welcome back"}</h1>
           <p class="auth-sub">${
-            isSignup
-              ? "Pick a page type and a username. You can change everything else later."
-              : "Log in to edit your card. Changes go live the moment you save."
+            isForgot
+              ? s.resetStep === "verify"
+                ? "Enter the 6-digit PIN sent to your Gmail and pick a new password."
+                : "Enter your username and we’ll send a 6-digit reset PIN to the email saved on your account."
+              : isSignup
+                ? "Pick a page type and a username. You can change everything else later."
+                : "Log in to edit your card. Changes go live the moment you save."
           }</p>
-          <div class="dx-seg auth-seg">
+          ${
+            !isForgot
+              ? `<div class="dx-seg auth-seg">
             <button type="button" class="dx-seg-opt ${isSignup ? "is-on" : ""}" data-action="set-auth-mode" data-mode="signup" aria-pressed="${isSignup}">Sign up</button>
             <button type="button" class="dx-seg-opt ${!isSignup ? "is-on" : ""}" data-action="set-auth-mode" data-mode="login" aria-pressed="${!isSignup}">Log in</button>
-          </div>
-          <form data-form="auth" class="auth-form">
+          </div>`
+              : ""
+          }
+          ${
+            isForgot
+              ? forgotBody
+              : `<form data-form="auth" class="auth-form">
             ${
               isSignup
                 ? `
@@ -3572,6 +3646,17 @@
                   s.authUsername || ""
                 )}" placeholder="yourname" autocomplete="username" autocapitalize="none" spellcheck="false" required>
               </label>
+              ${
+                isSignup
+                  ? `
+              <label class="dx-row dx-field">
+                <span class="dx-key">Email</span>
+                <input class="dx-input" id="auth-email" name="email" type="email" value="${esc(
+                  s.authEmail || ""
+                )}" placeholder="you@gmail.com (for password reset)" autocomplete="email" inputmode="email">
+              </label>`
+                  : ""
+              }
               <div class="dx-row dx-field">
                 <label class="dx-key" for="auth-password">Password</label>
                 <input class="dx-input" id="auth-password" name="password" type="password" value="${esc(
@@ -3603,7 +3688,13 @@
             <button class="btn btn-primary btn-lg btn-block" type="submit">${
               isSignup ? "Create my page" : "Log in"
             }</button>
-          </form>
+            ${
+              !isSignup
+                ? `<div class="auth-reset-links"><button type="button" class="auth-link-btn" data-action="set-auth-mode" data-mode="forgot">Forgot password? Get a Gmail PIN</button></div>`
+                : ""
+            }
+          </form>`
+          }
           <button type="button" class="auth-back" data-action="go-home">${DASH_ICON.left}<span>Back to the Lunex NFC website</span></button>
         </div>
       </div>
@@ -5019,6 +5110,9 @@
     const passwordInput = /** @type {HTMLInputElement} */ (
       form.elements.namedItem("password")
     );
+    const emailInput = /** @type {HTMLInputElement | null} */ (
+      form.elements.namedItem("email")
+    );
     const confirmInput = /** @type {HTMLInputElement | null} */ (
       form.elements.namedItem("confirmPassword")
     );
@@ -5026,10 +5120,12 @@
       .trim()
       .toLowerCase()
       .replace(/[^a-z0-9_.-]/g, "");
+    const email = emailInput ? emailInput.value.trim() : "";
     const password = passwordInput.value;
     const confirmPassword = confirmInput ? confirmInput.value : "";
 
     state.authUsername = username;
+    state.authEmail = email;
     state.authPassword = password;
     state.authConfirmPassword = confirmPassword;
 
@@ -5083,6 +5179,7 @@
           });
         }
         acc.passHash = passHash;
+        if (email) acc.email = email;
         await insertAccount(acc);
         sessionSet(username);
         state.username = username;
@@ -5091,6 +5188,7 @@
         state.route = "dashboard";
         state.dashTab = "profile";
         state.authUsername = "";
+        state.authEmail = "";
         state.authPassword = "";
         state.authConfirmPassword = "";
         renderPortal();
@@ -5121,6 +5219,178 @@
     } catch (e) {
       console.error(e);
       state.authError = e && e.message ? e.message : String(e);
+      renderPortal();
+    }
+  }
+
+  /** @param {string} email */
+  function maskEmail(email) {
+    const parts = String(email || "").trim().split("@");
+    if (parts.length !== 2) return email;
+    const [local, domain] = parts;
+    const vis = local.length <= 2 ? local[0] || "*" : local.slice(0, 2);
+    return `${vis}${"*".repeat(Math.max(2, Math.min(5, local.length - vis.length)))}@${domain}`;
+  }
+
+  /** Sends a 6-digit Email OTP PIN via Supabase Auth GoTrue. @param {string} email */
+  async function sendSupabaseEmailPin(email) {
+    const res = await fetch(`${SUPABASE_URL}/auth/v1/otp`, {
+      method: "POST",
+      headers: {
+        apikey: SUPABASE_KEY,
+        Authorization: "Bearer " + SUPABASE_KEY,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        email: email.trim().toLowerCase(),
+        create_user: true,
+      }),
+    });
+    if (!res.ok) {
+      let msg = "Could not send reset PIN.";
+      try {
+        const j = await res.json();
+        msg = j.msg || j.error_description || j.message || msg;
+      } catch (_e) {}
+      if (/rate limit|too many|seconds/i.test(msg)) {
+        throw new Error("Please wait a moment before requesting another PIN.");
+      }
+      throw new Error(msg);
+    }
+    return true;
+  }
+
+  /** Verifies a 6-digit Email OTP PIN via Supabase Auth GoTrue. @param {string} email @param {string} token */
+  async function verifySupabaseEmailPin(email, token) {
+    const cleanEmail = email.trim().toLowerCase();
+    const cleanToken = token.trim();
+    const types = ["email", "magiclink", "signup"];
+    let lastMsg = "Invalid or expired PIN. Please check your Gmail and try again.";
+    for (const type of types) {
+      const res = await fetch(`${SUPABASE_URL}/auth/v1/verify`, {
+        method: "POST",
+        headers: {
+          apikey: SUPABASE_KEY,
+          Authorization: "Bearer " + SUPABASE_KEY,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ email: cleanEmail, token: cleanToken, type }),
+      });
+      if (res.ok) return true;
+      try {
+        const j = await res.json();
+        lastMsg = j.msg || j.error_description || j.message || lastMsg;
+      } catch (_e) {}
+    }
+    throw new Error(lastMsg);
+  }
+
+  /** Step 1: Look up username's saved email and trigger 6-digit Gmail PIN. @param {HTMLFormElement} form */
+  async function handleResetRequest(form) {
+    const userInp = /** @type {HTMLInputElement} */ (form.elements.namedItem("username"));
+    const username = cleanUsername(userInp ? userInp.value : "");
+    state.resetUsername = username;
+    state.authError = "";
+    state.resetErrorHtml = "";
+    if (!username) {
+      state.authError = "Enter your Lunex username.";
+      renderPortal();
+      return;
+    }
+    const btn = /** @type {HTMLButtonElement | null} */ (form.querySelector('button[type="submit"]'));
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = "Sending PIN…";
+    }
+    try {
+      const acc = await getAccountStrict(username);
+      if (!acc) {
+        state.authError = `No account found with username “${username}”.`;
+        renderPortal();
+        return;
+      }
+      const email = (acc.email || "").trim();
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        const waMsg = encodeURIComponent(`Hi Lunex NFC, I forgot my password for @${username} and don't have a recovery email saved yet.`);
+        state.resetErrorHtml = `No recovery email is saved on <b>@${esc(username)}</b>. <a href="https://wa.me/94729999245?text=${waMsg}" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Message Lunex Support on WhatsApp</a> to reset it.`;
+        renderPortal();
+        return;
+      }
+      await sendSupabaseEmailPin(email);
+      state.resetEmail = email;
+      state.resetMaskedEmail = maskEmail(email);
+      state.resetStep = "verify";
+      state.resetCooldownUntil = Date.now() + 60000;
+      state.authError = "";
+      state.resetErrorHtml = "";
+      renderPortal();
+      toast(`6-digit PIN sent to ${state.resetMaskedEmail}.`);
+    } catch (e) {
+      console.error(e);
+      state.authError = e && e.message ? e.message : String(e);
+      renderPortal();
+    }
+  }
+
+  /** Step 2: Verify 6-digit PIN with Supabase Auth and save new password hash. @param {HTMLFormElement} form */
+  async function handleResetVerify(form) {
+    const pin = (/** @type {HTMLInputElement} */ (form.elements.namedItem("pin"))?.value || "").replace(/\D/g, "");
+    const newPassword = (/** @type {HTMLInputElement} */ (form.elements.namedItem("newPassword"))?.value || "");
+    const confirmPassword = (/** @type {HTMLInputElement} */ (form.elements.namedItem("confirmPassword"))?.value || "");
+    state.authError = "";
+
+    if (pin.length !== 6) {
+      state.authError = "Enter the 6-digit PIN from your Gmail.";
+      renderPortal();
+      return;
+    }
+    if (newPassword.length < 4) {
+      state.authError = "New password must be at least 4 characters.";
+      renderPortal();
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      state.authError = "Passwords do not match. Please check and try again.";
+      renderPortal();
+      return;
+    }
+
+    const btn = /** @type {HTMLButtonElement | null} */ (form.querySelector('button[type="submit"]'));
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = "Verifying PIN…";
+    }
+
+    try {
+      await verifySupabaseEmailPin(state.resetEmail, pin);
+      const newHash = await sha256(newPassword);
+      const res = await sbFetch(`accounts?username=eq.${encodeURIComponent(state.resetUsername)}`, {
+        method: "PATCH",
+        headers: { Prefer: "return=representation" },
+        body: JSON.stringify({ pass_hash: newHash }),
+      });
+      if (!res.ok) throw new Error(`Could not save new password (${res.status}).`);
+      const rows = await res.json();
+      const updatedAcc = rows.length ? rowToAccount(rows[0]) : await getAccountStrict(state.resetUsername);
+      sessionSet(state.resetUsername);
+      state.username = state.resetUsername;
+      state.account = updatedAcc;
+      state.route = "dashboard";
+      state.dashTab = "profile";
+      state.authMode = "login";
+      state.resetStep = "request";
+      state.resetUsername = "";
+      state.resetEmail = "";
+      state.resetMaskedEmail = "";
+      state.authUsername = "";
+      state.authPassword = "";
+      state.authConfirmPassword = "";
+      state.authError = "";
+      renderPortal();
+      toast("Password updated! Welcome back.");
+    } catch (e) {
+      console.error(e);
+      state.authError = e && e.message ? e.message : "Invalid or expired PIN.";
       renderPortal();
     }
   }
@@ -6154,9 +6424,36 @@
     if (action === "set-auth-mode") {
       state.authMode = el.getAttribute("data-mode") || "signup";
       state.authError = "";
+      state.resetErrorHtml = "";
       state.authPassword = "";
       state.authConfirmPassword = "";
+      if (state.authMode === "forgot") {
+        state.resetStep = "request";
+        state.resetUsername = state.authUsername || state.resetUsername || "";
+      }
       return renderPortal();
+    }
+    if (action === "reset-change-user") {
+      state.resetStep = "request";
+      state.authError = "";
+      state.resetErrorHtml = "";
+      return renderPortal();
+    }
+    if (action === "resend-reset-pin") {
+      if (!state.resetEmail) return;
+      const waitMs = (state.resetCooldownUntil || 0) - Date.now();
+      if (waitMs > 0) {
+        toast(`Please wait ${Math.ceil(waitMs / 1000)}s before resending.`);
+        return;
+      }
+      try {
+        await sendSupabaseEmailPin(state.resetEmail);
+        state.resetCooldownUntil = Date.now() + 60000;
+        toast(`New 6-digit PIN sent to ${state.resetMaskedEmail}.`);
+      } catch (e) {
+        toast(e && e.message ? e.message : "Could not resend PIN.");
+      }
+      return;
     }
     if (action === "toggle-password") {
       const targetId = el.getAttribute("data-target");
@@ -6730,6 +7027,12 @@
     if (form.dataset.form === "auth") {
       e.preventDefault();
       await handleAuthSubmit(form);
+    } else if (form.dataset.form === "reset-request") {
+      e.preventDefault();
+      await handleResetRequest(form);
+    } else if (form.dataset.form === "reset-verify") {
+      e.preventDefault();
+      await handleResetVerify(form);
     } else if (form.dataset.form === "add-link") {
       e.preventDefault();
       await handleAddLink(form);

@@ -6375,3 +6375,47 @@ a.cx-row:active,
   color: var(--text);
   letter-spacing: -0.02em;
 }
+
+/* ==================== Forgot Password / Gmail 6-Digit PIN Reset ==================== */
+.auth-reset-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.auth-link-btn {
+  background: none;
+  border: none;
+  padding: 4px 2px;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--dx-dim, #98a2b3);
+  cursor: pointer;
+  transition: color 0.18s ease;
+}
+
+.auth-link-btn:hover {
+  color: var(--dx-ink, #ffffff);
+  text-decoration: underline;
+}
+
+.auth-info-box {
+  padding: 12px 14px;
+  border-radius: 14px;
+  margin-bottom: 14px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  background: rgba(52, 211, 153, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.3);
+  color: var(--dx-ink, #f4f4f6);
+}
+
+.auth-pin-input {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace !important;
+  font-size: 19px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.28em !important;
+}
