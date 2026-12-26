@@ -2,6 +2,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#08070b" />
     <script>
+      window.LUNEX_ENV = { supabaseUrl: "%VITE_SUPABASE_URL%", supabaseKey: "%VITE_SUPABASE_PUBLISHABLE_KEY%" };
+    </script>
+    <script>
       // Saved site theme, before first paint. Cards and the portal share index.html and opt out.
       (function (d, l) {
         try { if (localStorage.getItem("lunex_site_theme") === "light") d.dataset.siteTheme = "light"; } catch (e) {}
@@ -10,6 +13,10 @@
     </script>
     <meta property="og:site_name" content="Lunex NFC" />
     <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://lunexnfc.com/assets/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Lunex NFC counter boards in black and white" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.ico" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

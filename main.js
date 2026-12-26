@@ -4,8 +4,10 @@
   const LOGO_WHITE = "assets/lunex-logo.png";
   const LOGO_DARK = "assets/lunex-logo-dark.png";
 
-  const SUPABASE_URL = "https://omrfsaxitdflzzlfdgux.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_pJ-2e8hVcmpfNJjzLiIkwA_yBEbEmQG";
+  /* Set in partials/head.html from the VITE_SUPABASE_* build variables. */
+  const ENV = /** @type {any} */ (window).LUNEX_ENV || {};
+  const SUPABASE_URL = ENV.supabaseUrl;
+  const SUPABASE_KEY = ENV.supabaseKey;
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -14,7 +16,7 @@
   const SITE_PAGE = (document.body && document.body.dataset.page) || "home";
   const SITE_PATH = SITE_PAGE === "home" ? "/" : location.pathname;
 
-  /* Paths used by site pages (see netlify.toml) and words that would look like
+  /* Paths used by site pages (each one is a *.html file) and words that would look like
      ours. Nobody can sign up with these as a username. */
   const RESERVED_HANDLES = new Set([
     "products", "how-it-works", "business", "auto", "about", "faq", "contact",
@@ -2320,7 +2322,7 @@
     const nameHtml = stackName ? nameWords.map(esc).join("<br>") : esc(displayName);
 
     const verifiedHtml = a.verifiedBadge
-      ? `<span class="verified-seal" title="Verified Lunex NFC Profile" aria-label="Verified"><svg viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10" fill="#0A84FF"/><path d="M7.9 12.4l2.7 2.7 5.5-5.7" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`
+      ? `<span class="verified-seal" title="Verified Lunex NFC Profile" role="img" aria-label="Verified"><svg viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10" fill="#0A84FF"/><path d="M7.9 12.4l2.7 2.7 5.5-5.7" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`
       : "";
 
     const statusChip = a.statusText

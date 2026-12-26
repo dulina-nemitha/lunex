@@ -2,7 +2,8 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
-import {defineConfig, type Plugin} from 'vite';
+import {defineConfig, loadEnv, type Plugin} from 'vite';
+import {seo} from './seo.ts';
 
 const rootDir = import.meta.dirname;
 const partialsDir = path.resolve(rootDir, 'partials');
@@ -22,15 +23,16 @@ const pages = Object.fromEntries(
  * Replaces `<!-- @include name -->` with partials/name.html so the header,
  * footer and order dialog live in one place and are shared by all pages.
  */
+const include = (html: string, depth = 0): string =>
+  html.replace(/<!--\s*@include\s+([\w-]+)\s*-->/g, (_m, name: string) => {
+    const file = path.resolve(partialsDir, `${name}.html`);
+    if (depth > 4 || !fs.existsSync(file)) {
+      throw new Error(`Missing partial: partials/${name}.html`);
+    }
+    return include(fs.readFileSync(file, 'utf8'), depth + 1);
+  });
+
 function htmlPartials(): Plugin {
-  const include = (html: string, depth = 0): string =>
-    html.replace(/<!--\s*@include\s+([\w-]+)\s*-->/g, (_m, name: string) => {
-      const file = path.resolve(partialsDir, `${name}.html`);
-      if (depth > 4 || !fs.existsSync(file)) {
-        throw new Error(`Missing partial: partials/${name}.html`);
-      }
-      return include(fs.readFileSync(file, 'utf8'), depth + 1);
-    });
   return {
     name: 'html-partials',
     transformIndexHtml: {order: 'pre', handler: (html) => include(html)},
@@ -43,7 +45,15 @@ function htmlPartials(): Plugin {
   };
 }
 
-export default defineConfig(() => {
+// Written into every page by partials/head.html; the site cannot work without them.
+const requiredEnv = ['VITE_SUPABASE_URL', 'VITE_SUPABASE_PUBLISHABLE_KEY'];
+
+export default defineConfig(({mode}) => {
+  const env = loadEnv(mode, rootDir, 'VITE_');
+  const missing = requiredEnv.filter((key) => !env[key]);
+  if (missing.length) {
+    throw new Error(`Missing ${missing.join(', ')}. Copy .env.example to .env and fill it in.`);
+  }
   return {
     build: {
       rollupOptions: {input: pages},
@@ -52,6 +62,7 @@ export default defineConfig(() => {
     },
     plugins: [
       htmlPartials(),
+      seo(rootDir, include),
       react(),
       tailwindcss(),
       // Copies static assets, fonts, and main.js into the build output so

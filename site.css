@@ -29,7 +29,7 @@
 
   --x-ink: #f5f3fa;
   --x-dim: rgba(245, 243, 250, 0.62);
-  --x-faint: rgba(245, 243, 250, 0.4);
+  --x-faint: rgba(245, 243, 250, 0.5);
 
   --x-solid: #f4f2f8;
   --x-on-solid: #0e0b14;
@@ -83,7 +83,7 @@ html[data-site-theme="light"]:not(.site-off) {
 
   --x-ink: #120d1d;
   --x-dim: rgba(18, 13, 29, 0.7);
-  --x-faint: rgba(18, 13, 29, 0.56);
+  --x-faint: rgba(18, 13, 29, 0.62);
 
   --x-solid: #14101f;
   --x-solid-hi: #2c2342;
