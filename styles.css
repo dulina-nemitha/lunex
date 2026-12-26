@@ -1340,6 +1340,109 @@ textarea.dx-input.is-code {
   cursor: pointer;
 }
 
+/* ----- Offers tab ----- */
+.offer-status b {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dx-input[type="date"] {
+  min-height: 58px;
+  color-scheme: dark;
+}
+
+body.light-mode .dx-input[type="date"] {
+  color-scheme: light;
+}
+
+.offer-art {
+  align-self: stretch;
+  height: 104px;
+  margin-bottom: 8px;
+  padding: 10px;
+  border-radius: 13px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+  overflow: hidden;
+  background: var(--p-fill);
+  color: var(--p-text);
+}
+
+/* The tick sits on the drawing, so it carries a ring to stand clear of it. */
+.dx-opt:has(.offer-art) .dx-check {
+  box-shadow: 0 0 0 3px var(--p-tile);
+}
+
+.offer-art i {
+  flex: none;
+  display: block;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--p-fill-hi);
+}
+
+.offer-art b {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.offer-art .is-short {
+  width: 60%;
+}
+
+.offer-art .oa-fill {
+  flex: 1;
+  margin: -10px -10px 2px;
+  border-radius: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 7px 10px;
+  background: var(--p-solid);
+  color: var(--p-on-solid);
+}
+
+.offer-art .oa-fill.is-photo {
+  align-items: center;
+  justify-content: center;
+  background: var(--p-fill-hi);
+  color: var(--p-dim);
+}
+
+.offer-art .oa-btn {
+  height: 13px;
+  border-radius: 7px;
+  background: var(--p-solid);
+}
+
+.offer-art .is-tag {
+  width: 30%;
+  background: var(--p-solid);
+}
+
+.offer-art .is-head {
+  height: 9px;
+}
+
+.offer-art .oa-cut {
+  height: 0;
+  margin: 3px -10px;
+  border-radius: 0;
+  border-top: 1.5px dashed var(--p-dim);
+  background: none;
+}
+
+.offer-art .oa-code {
+  height: 17px;
+  border: 1.5px dashed var(--p-dim);
+  border-radius: 6px;
+  background: none;
+}
+
 /* ----- Photos in rows ----- */
 .dx-media {
   padding-top: 13px;
@@ -6039,9 +6142,309 @@ a.cx-row:active,
   }
 }
 
+/* =========================================================
+   OFFER POPUP — one flat card over the page, four layouts
+   ========================================================= */
+.offer-pop {
+  --card-solid: #0d0d0f;
+  --sheet-bg: color-mix(in srgb, #ffffff 8%, var(--card-solid));
+  align-items: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.62);
+}
+
+.offer-pop.theme-titanium {
+  --card-solid: #16171c;
+}
+
+.offer-pop.theme-aurora {
+  --card-solid: #0a0c14;
+}
+
+.offer-pop.theme-matrix {
+  --card-solid: #08080b;
+}
+
+.offer-pop.is-light {
+  --sheet-bg: #ffffff;
+  --tile: #f4f3ef;
+  background: rgba(0, 0, 0, 0.46);
+}
+
+.offer-pop.is-fixed {
+  z-index: 1050;
+  padding-bottom: max(20px, env(safe-area-inset-bottom, 0px));
+}
+
+.offer-pop.is-still,
+.offer-pop.is-still .offer-card {
+  animation: none;
+}
+
+.offer-card {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  max-height: 84%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  outline: 0;
+  border: 1px solid var(--line);
+  border-radius: 32px;
+  background: var(--sheet-bg);
+  animation: offerIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
+}
+
+.offer-pop.is-closing .offer-card {
+  animation: offerOut 0.22s ease-in both;
+}
+
+.offer-card a {
+  text-decoration: none;
+}
+
+.offer-card :focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.offer-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--fill);
+  color: var(--text);
+  cursor: pointer;
+}
+
+/* Over a photo or the accent block the button needs its own solid ground. */
+.offer-card.has-media .offer-close {
+  background: #141416;
+  color: #ffffff;
+}
+
+.offer-scroll {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.offer-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.offer-figure {
+  display: flex;
+  align-items: flex-end;
+  min-height: 188px;
+  padding: 56px 24px 20px;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.offer-figure span,
+.offer-ticket-deal {
+  font-family: var(--card-font);
+  font-size: var(--deal-size);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.offer-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.offer-photo.is-blank {
+  aspect-ratio: 4 / 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--fill);
+  color: var(--text-dim);
+  font-size: 14px;
+}
+
+.offer-words {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 22px 24px 6px;
+}
+
+.offer-card:not(.has-media) .offer-words {
+  padding-top: 26px;
+}
+
+.offer-card:not(.has-media) .offer-words > :first-child {
+  max-width: calc(100% - 40px);
+}
+
+.offer-words:empty {
+  display: none;
+}
+
+.offer-chip {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+.offer-title {
+  margin: 0;
+  font-family: var(--card-font);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -0.028em;
+  color: var(--text);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.offer-text {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.45;
+  letter-spacing: -0.008em;
+  color: var(--text-dim);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.offer-ends {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.offer-ends svg {
+  width: 15px;
+  height: 15px;
+}
+
+.offer-foot {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 16px 16px;
+}
+
+.offer-cta {
+  height: 54px;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.offer-code {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 54px;
+  padding: 0 18px;
+  border: 1.5px dashed color-mix(in srgb, var(--text) 32%, transparent);
+  border-radius: 18px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.offer-code b {
+  min-width: 0;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+.offer-code span {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--text-dim);
+}
+
+/* Coupon: a tear line with a notch bitten out of each side. */
+.offer-card.is-ticket .offer-foot {
+  position: relative;
+  margin-top: 16px;
+  padding-top: 20px;
+  border-top: 1.5px dashed color-mix(in srgb, var(--text) 22%, transparent);
+}
+
+.offer-card.is-ticket .offer-foot::before,
+.offer-card.is-ticket .offer-foot::after {
+  content: "";
+  position: absolute;
+  top: -12px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--card-solid);
+}
+
+.offer-card.is-ticket .offer-foot::before {
+  left: -12px;
+}
+
+.offer-card.is-ticket .offer-foot::after {
+  right: -12px;
+}
+
+.offer-pop.is-light .offer-card.is-ticket .offer-foot::before,
+.offer-pop.is-light .offer-card.is-ticket .offer-foot::after {
+  background: #85847f;
+}
+
+@keyframes offerIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+}
+
+@keyframes offerOut {
+  to {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .card-shell,
   .card-shell *,
+  .offer-card,
   .card-shell *::after,
   .ios-sheet,
   .ios-sheet-backdrop,

@@ -8,7 +8,7 @@
       // Saved site theme, before first paint. Cards and the portal share index.html and opt out.
       (function (d, l) {
         try { if (localStorage.getItem("lunex_site_theme") === "light") d.dataset.siteTheme = "light"; } catch (e) {}
-        if (!/^\/((index|products|how-it-works|business|auto|about|faq|contact)(\.html)?\/?)?$/.test(l.pathname) || /[?&]u=/.test(l.search)) d.classList.add("site-off");
+        if (!/^\/((index|products|how-it-works|business|auto|about|faq|contact)(\.html)?\/?)?$/.test(l.pathname) || /[?&](u|admin)=/.test(l.search)) d.classList.add("site-off");
       })(document.documentElement, location);
     </script>
     <meta property="og:site_name" content="Lunex NFC" />
