@@ -8,8 +8,12 @@
 // way the sign-up form does it.
 import { createHash } from "node:crypto";
 
-const SUPABASE_URL = "https://omrfsaxitdflzzlfdgux.supabase.co";
-const SUPABASE_KEY = "sb_publishable_pJ-2e8hVcmpfNJjzLiIkwA_yBEbEmQG";
+const SUPABASE_URL = process.env.VITE_SUPABASE_URL;
+const SUPABASE_KEY = process.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+if (!SUPABASE_URL || !SUPABASE_KEY) {
+  console.error("Set VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY in .env (see .env.example).");
+  process.exit(1);
+}
 const USERNAME = "lunexdemo";
 
 const password = process.env.LUNEX_DEMO_PASSWORD;

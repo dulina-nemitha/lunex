@@ -2,7 +2,7 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
-import {defineConfig, type Plugin} from 'vite';
+import {defineConfig, loadEnv, type Plugin} from 'vite';
 
 const rootDir = import.meta.dirname;
 const partialsDir = path.resolve(rootDir, 'partials');
@@ -43,7 +43,15 @@ function htmlPartials(): Plugin {
   };
 }
 
-export default defineConfig(() => {
+// Written into every page by partials/head.html; the site cannot work without them.
+const requiredEnv = ['VITE_SUPABASE_URL', 'VITE_SUPABASE_PUBLISHABLE_KEY'];
+
+export default defineConfig(({mode}) => {
+  const env = loadEnv(mode, rootDir, 'VITE_');
+  const missing = requiredEnv.filter((key) => !env[key]);
+  if (missing.length) {
+    throw new Error(`Missing ${missing.join(', ')}. Copy .env.example to .env and fill it in.`);
+  }
   return {
     build: {
       rollupOptions: {input: pages},

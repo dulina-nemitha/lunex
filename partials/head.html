@@ -2,6 +2,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#08070b" />
     <script>
+      window.LUNEX_ENV = { supabaseUrl: "%VITE_SUPABASE_URL%", supabaseKey: "%VITE_SUPABASE_PUBLISHABLE_KEY%" };
+    </script>
+    <script>
       // Saved site theme, before first paint. Cards and the portal share index.html and opt out.
       (function (d, l) {
         try { if (localStorage.getItem("lunex_site_theme") === "light") d.dataset.siteTheme = "light"; } catch (e) {}

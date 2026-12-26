@@ -4,8 +4,10 @@
   const LOGO_WHITE = "assets/lunex-logo.png";
   const LOGO_DARK = "assets/lunex-logo-dark.png";
 
-  const SUPABASE_URL = "https://omrfsaxitdflzzlfdgux.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_pJ-2e8hVcmpfNJjzLiIkwA_yBEbEmQG";
+  /* Set in partials/head.html from the VITE_SUPABASE_* build variables. */
+  const ENV = /** @type {any} */ (window).LUNEX_ENV || {};
+  const SUPABASE_URL = ENV.supabaseUrl;
+  const SUPABASE_KEY = ENV.supabaseKey;
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -14,7 +16,7 @@
   const SITE_PAGE = (document.body && document.body.dataset.page) || "home";
   const SITE_PATH = SITE_PAGE === "home" ? "/" : location.pathname;
 
-  /* Paths used by site pages (see netlify.toml) and words that would look like
+  /* Paths used by site pages (each one is a *.html file) and words that would look like
      ours. Nobody can sign up with these as a username. */
   const RESERVED_HANDLES = new Set([
     "products", "how-it-works", "business", "auto", "about", "faq", "contact",

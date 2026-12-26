@@ -2,6 +2,11 @@
   command = "npm run build"
   publish = "dist"
 
+# Public browser values, not secrets. On Cloudflare they are build variables.
+[build.environment]
+  VITE_SUPABASE_URL = "https://omrfsaxitdflzzlfdgux.supabase.co"
+  VITE_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_pJ-2e8hVcmpfNJjzLiIkwA_yBEbEmQG"
+
 # Site pages. These come before the catch-all so /products is never read as a
 # customer card URL. Keep this list in step with RESERVED_HANDLES in main.js.
 [[redirects]]
