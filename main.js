@@ -154,6 +154,7 @@
           : { actions: {}, links: {} },
       leads: Array.isArray(meta.leads) ? meta.leads : [],
       menuPages: Array.isArray(meta.menuPages) ? meta.menuPages : [],
+      offer: meta.offer && typeof meta.offer === "object" ? meta.offer : null,
     };
   }
 
@@ -180,6 +181,7 @@
           analytics: a.analytics || { actions: {}, links: {} },
           leads: Array.isArray(a.leads) ? a.leads : [],
           menuPages: Array.isArray(a.menuPages) ? a.menuPages : [],
+          ...(a.offer ? { offer: a.offer } : {}),
         },
       },
     ];
@@ -295,6 +297,39 @@
       console.error(e);
       return { ok: false, error: String(e) };
     }
+  }
+
+  /** Visitor saves run one after another. @type {Promise<any>} */
+  let visitorSaves = Promise.resolve();
+
+  /**
+   * Saves something a visitor did (a view, a tap, a shared contact) on top of the
+   * account as it is now. A card can stay open for hours, so writing back the copy
+   * it loaded would undo whatever the owner has changed since.
+   * @param {string} username
+   * @param {(fresh: Record<string, any>) => void} change
+   * @param {"views" | "links"} column "links" also holds analytics and leads
+   * @returns {Promise<{ok: boolean}>}
+   */
+  function saveVisitorChange(username, change, column) {
+    const run = visitorSaves.then(async () => {
+      try {
+        const fresh = await getAccountStrict(username);
+        if (!fresh) return { ok: false };
+        change(fresh);
+        const res = await sbFetch(`accounts?username=eq.${encodeURIComponent(username)}`, {
+          method: "PATCH",
+          headers: { Prefer: "return=minimal" },
+          body: JSON.stringify({ [column]: /** @type {any} */ (accountToRow(fresh))[column] }),
+        });
+        return { ok: res.ok };
+      } catch (e) {
+        console.error(e);
+        return { ok: false };
+      }
+    });
+    visitorSaves = run;
+    return run;
   }
 
   /**
@@ -1420,16 +1455,14 @@
    */
   function trackCardClick(kind, key) {
     if (state.route !== "public" || !state.publicData || !key) return;
-    const acc = state.publicData;
-    acc.analytics = acc.analytics || { actions: {}, links: {} };
-    if (kind === "link") {
-      acc.analytics.links = acc.analytics.links || {};
-      acc.analytics.links[key] = (acc.analytics.links[key] || 0) + 1;
-    } else {
-      acc.analytics.actions = acc.analytics.actions || {};
-      acc.analytics.actions[key] = (acc.analytics.actions[key] || 0) + 1;
-    }
-    updateAccount(acc);
+    const group = kind === "link" ? "links" : "actions";
+    saveVisitorChange(
+      state.publicData.username,
+      (fresh) => {
+        fresh.analytics[group][key] = (fresh.analytics[group][key] || 0) + 1;
+      },
+      "links"
+    );
   }
 
   /** @param {string} raw */
@@ -2659,6 +2692,320 @@
     syncMenuIndicators();
   }
 
+  /* ===================== Offer popup ===================== */
+  /** Popup layouts the owner picks from. `art` is the little drawing in the picker. */
+  const OFFER_TEMPLATES = [
+    { id: "deal", label: "Big deal", desc: "The discount, extra large" },
+    { id: "photo", label: "Photo", desc: "Your poster or a photo" },
+    { id: "ticket", label: "Coupon", desc: "A code to show or copy" },
+    { id: "note", label: "Simple", desc: "News in a few words" },
+  ];
+
+  const OFFER_REPEAT = [
+    ["always", "Every time the card opens"],
+    ["day", "Once a day per person"],
+    ["once", "Only once per person"],
+  ];
+
+  /**
+   * Ready-made wording, by kind of business. Loading one never publishes it.
+   * @type {Record<string, Array<Record<string, string>>>}
+   */
+  const OFFER_EXAMPLES = {
+    billiards: [
+      { name: "Happy hour", template: "deal", deal: "20% OFF", title: "Happy hour on every table", text: "Weekdays, 2pm to 5pm. Walk in, or message us to book your table." },
+      { name: "Student discount", template: "ticket", deal: "15% OFF", title: "Student discount", text: "Show this and your student ID at the counter.", code: "STUDENT15" },
+      { name: "Tournament", template: "photo", deal: "This Saturday", title: "8-ball tournament", text: "Starts at 6pm. Places are limited, so sign up early." },
+    ],
+    food: [
+      { name: "Happy hour", template: "deal", deal: "1 + 1", title: "Buy one, get one free", text: "On selected drinks, every day from 4pm to 6pm." },
+      { name: "First visit", template: "ticket", deal: "10% OFF", title: "Off your first visit", text: "Show this to your server before you order.", code: "WELCOME10" },
+      { name: "New on the menu", template: "photo", deal: "New", title: "Try our new special", text: "Here for a short time only." },
+    ],
+    other: [
+      { name: "Discount", template: "deal", deal: "20% OFF", title: "Weekend offer", text: "This Saturday and Sunday only." },
+      { name: "Coupon", template: "ticket", deal: "10% OFF", title: "Off your first visit", text: "Show this at the counter.", code: "WELCOME10" },
+      { name: "News", template: "note", deal: "New", title: "We have something new", text: "Ask us about it on your next visit." },
+    ],
+  };
+
+  /** @param {Record<string, any>} a */
+  function offerExamplesFor(a) {
+    const cat = a.businessCategory || "";
+    if (a.accountType === "menu" || ["restaurant", "cafe", "bar_club"].includes(cat)) return OFFER_EXAMPLES.food;
+    return OFFER_EXAMPLES[cat] || OFFER_EXAMPLES.other;
+  }
+
+  /** The account's offer with every field present. @param {Record<string, any>} a */
+  function offerOf(a) {
+    const o = (a && a.offer) || {};
+    const text = (/** @type {string} */ key) => (typeof o[key] === "string" ? o[key] : "");
+    return {
+      on: o.on === true,
+      template: OFFER_TEMPLATES.some((t) => t.id === o.template) ? o.template : "deal",
+      deal: text("deal"),
+      title: text("title"),
+      text: text("text"),
+      code: text("code"),
+      photo: text("photo"),
+      ctaLabel: text("ctaLabel"),
+      ctaUrl: text("ctaUrl"),
+      start: text("start"),
+      end: text("end"),
+      repeat: OFFER_REPEAT.some(([id]) => id === o.repeat) ? o.repeat : "always",
+    };
+  }
+
+  /** Something worth showing: a headline, or a poster in the Photo layout. @param {ReturnType<typeof offerOf>} o */
+  function offerReady(o) {
+    return Boolean(o.title.trim() || (o.template === "photo" && o.photo));
+  }
+
+  /** Today as YYYY-MM-DD on this device, to compare with the date fields. */
+  function localDay(offset = 0) {
+    const d = new Date();
+    d.setDate(d.getDate() + offset);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+
+  /** "Sat, 3 Jan" @param {string} day */
+  function shortDay(day) {
+    const d = new Date(day + "T00:00:00");
+    if (isNaN(d.getTime())) return day;
+    return d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+  }
+
+  /**
+   * @param {ReturnType<typeof offerOf>} o
+   * @returns {"off" | "empty" | "ended" | "scheduled" | "live"}
+   */
+  function offerStatus(o) {
+    if (!o.on) return "off";
+    if (!offerReady(o)) return "empty";
+    if (o.end && o.end < localDay()) return "ended";
+    if (o.start && o.start > localDay()) return "scheduled";
+    return "live";
+  }
+
+  /** @param {ReturnType<typeof offerOf>} o */
+  function offerEndsText(o) {
+    if (!o.end) return "";
+    if (o.end === localDay()) return "Ends today";
+    if (o.end === localDay(1)) return "Ends tomorrow";
+    return "Until " + shortDay(o.end);
+  }
+
+  /**
+   * The button's address. WhatsApp chats open with the offer's name already typed.
+   * @param {ReturnType<typeof offerOf>} o
+   */
+  function offerHref(o) {
+    const url = normalizeExternalUrl(o.ctaUrl);
+    if (/^https:\/\/wa\.me\/\d+\/?$/.test(url)) {
+      const name = [o.deal, o.title].map((s) => s.trim()).filter(Boolean).join(" · ");
+      return `${url}?text=${encodeURIComponent(`Hi! I'd like to know more about this offer: ${name || "your current offer"}`)}`;
+    }
+    return url;
+  }
+
+  /**
+   * The popup card itself.
+   * @param {Record<string, any>} a
+   * @param {{preview?: boolean}} [opts]
+   */
+  function offerCardHtml(a, opts = {}) {
+    const o = offerOf(a);
+    const deal = o.deal.trim();
+    const ends = offerEndsText(o);
+    // Long wording steps the big figure down so it stays on one or two lines.
+    const longest = Math.max(1, ...deal.split(/\s+/).map((w) => w.length));
+    const dealSize = Math.max(26, Math.min(76, Math.floor(250 / (Math.max(longest, deal.length / 2) * 0.6))));
+
+    const chip = deal && o.template !== "deal" && o.template !== "ticket" ? `<span class="offer-chip">${esc(deal)}</span>` : "";
+    const media =
+      o.template === "deal" && deal
+        ? `<div class="offer-figure" style="--deal-size:${dealSize}px"><span>${esc(deal)}</span></div>`
+        : o.template === "photo" && o.photo
+          ? `<img class="offer-photo" src="${esc(o.photo)}" alt="${esc(o.title || "Current offer")}">`
+          : o.template === "photo" && opts.preview
+            ? `<div class="offer-photo is-blank">${UI_ICON.photo}<span>Your photo goes here</span></div>`
+            : "";
+
+    const words = `
+      <div class="offer-words">
+        ${chip}
+        ${o.template === "ticket" && deal ? `<span class="offer-ticket-deal" style="--deal-size:${Math.min(54, dealSize)}px">${esc(deal)}</span>` : ""}
+        ${o.title.trim() ? `<h2 class="offer-title">${esc(o.title)}</h2>` : ""}
+        ${o.text.trim() ? `<p class="offer-text">${esc(o.text)}</p>` : ""}
+        ${ends ? `<span class="offer-ends">${UI_ICON.clock}${esc(ends)}</span>` : ""}
+      </div>`;
+
+    const code =
+      o.template === "ticket" && o.code.trim()
+        ? `<button type="button" class="offer-code" data-action="copy-value" data-value="${esc(o.code.trim())}" data-copy-label="code" data-track-kind="action" data-track-key="offer_code" aria-label="Copy code ${esc(o.code.trim())}">
+            <b>${esc(o.code.trim())}</b><span>${UI_ICON.copy}Copy</span>
+          </button>`
+        : "";
+
+    const hasLink = Boolean(o.ctaUrl.trim());
+    const button = hasLink
+      ? `<a class="sheet-btn offer-cta" href="${esc(offerHref(o))}" ${
+          /^(tel:|mailto:|#)/.test(offerHref(o)) ? "" : 'target="_blank" rel="noopener"'
+        } data-track-kind="action" data-track-key="offer">${esc(o.ctaLabel.trim() || "Get this offer")}</a>`
+      : `<button type="button" class="sheet-btn offer-cta" data-action="close-offer">${esc(o.ctaLabel.trim() || "Got it")}</button>`;
+
+    return `
+      <div class="offer-card is-${o.template}${media ? " has-media" : ""}" role="dialog" aria-modal="true" aria-label="${esc(
+        o.title || o.deal || "Current offer"
+      )}" tabindex="-1">
+        <button type="button" class="offer-close" data-action="close-offer" aria-label="Close offer">${UI_ICON.close}</button>
+        <div class="offer-scroll">${media}${words}</div>
+        <div class="offer-foot">${code}${button}</div>
+      </div>`;
+  }
+
+  /**
+   * Puts the popup over a card: the live page, or the phone in the dashboard.
+   * @param {Record<string, any>} a
+   * @param {Element} host
+   * @param {{preview?: boolean, animate?: boolean}} [opts]
+   */
+  function mountOffer(a, host, opts = {}) {
+    const old = $(":scope > .offer-pop", host);
+    if (old) old.remove();
+    const accent = accentOf(a);
+    const overlay = document.createElement("div");
+    overlay.className = `ios-sheet-backdrop offer-pop theme-${a.cardStyle || "obsidian"} ${
+      host === document.body ? "is-fixed" : "is-in-phone"
+    }${isLightCard(a) ? " is-light" : ""}${opts.animate ? "" : " is-still"}`;
+    overlay.style.setProperty("--accent", accent);
+    overlay.style.setProperty("--on-accent", onAccentFor(accent));
+    overlay.style.setProperty("--card-font", fontStackOf(a));
+    if (a.cardBg) overlay.style.setProperty("--card-solid", a.cardBg);
+    overlay.innerHTML = offerCardHtml(a, opts);
+    host.appendChild(overlay);
+    return overlay;
+  }
+
+  /** @param {Element} [origin] */
+  function closeOffer(origin) {
+    const el = /** @type {HTMLElement | null} */ ((origin && origin.closest(".offer-pop")) || $("body > .offer-pop"));
+    if (!el || el.classList.contains("is-closing")) return;
+    if (reducedMotion) {
+      el.remove();
+      return;
+    }
+    el.classList.remove("is-still");
+    el.classList.add("is-closing");
+    window.setTimeout(() => el.remove(), 240);
+  }
+
+  /** Has this visitor already seen this offer, by the owner's "show it" rule? @param {Record<string, any>} a */
+  function offerSeen(a) {
+    const o = offerOf(a);
+    if (o.repeat === "always") return false;
+    const key = "lunex_offer_" + a.username;
+    // Rewriting the offer makes it new again.
+    const mark = [o.template, o.deal, o.title, o.text, o.code, o.photo, o.start, o.end].join("|");
+    try {
+      const seen = JSON.parse(localStorage.getItem(key) || "null");
+      if (seen && seen.mark === mark && (o.repeat === "once" || seen.day === localDay())) return true;
+      localStorage.setItem(key, JSON.stringify({ mark, day: localDay() }));
+    } catch (_e) {}
+    return false;
+  }
+
+  /** On a live card: shows the running offer once the opening screen has cleared. */
+  function showPublicOffer() {
+    const a = state.publicData;
+    if (!a || offerStatus(offerOf(a)) !== "live") return;
+    const tryShow = () => {
+      if (state.route !== "public" || state.publicData !== a) return;
+      // Never on top of something the visitor just opened.
+      if ($("#lunex-sheet") || $("#lunex-menu-lightbox")) {
+        window.setTimeout(tryShow, 1200);
+        return;
+      }
+      if (offerSeen(a)) return;
+      const overlay = mountOffer(a, document.body, { animate: true });
+      const card = /** @type {HTMLElement | null} */ ($(".offer-card", overlay));
+      if (card) card.focus({ preventScroll: true });
+    };
+    window.setTimeout(tryShow, reducedMotion ? 300 : 1300);
+  }
+
+  /** In the dashboard's Offers tab the popup stays open in the preview phones. @param {boolean} [animate] */
+  function syncOfferPreview(animate) {
+    if (state.route !== "dashboard" || state.dashTab !== "offers") return;
+    ["#preview-screen", "#mobile-preview-screen"].forEach((sel) => {
+      const phone = $(sel) && /** @type {Element} */ ($(sel)).closest(".phone");
+      const host = phone && $(".phone-overlays", phone);
+      if (!host) return;
+      const o = offerOf(state.account);
+      const old = $(".offer-scroll", host);
+      const top = old ? old.scrollTop : 0;
+      if (offerReady(o) || o.deal || o.text || o.template === "photo") {
+        const overlay = mountOffer(state.account, host, { preview: true, animate });
+        const scroll = $(".offer-scroll", overlay);
+        if (scroll) scroll.scrollTop = top;
+      } else {
+        host.innerHTML = "";
+      }
+    });
+  }
+
+  /** One line for the dashboard: is the popup showing right now? @param {ReturnType<typeof offerOf>} o */
+  function offerStatusHtml(o) {
+    /** @type {Record<string, [string, string, string]>} */
+    const lines = {
+      off: ["", "Popup is off", offerReady(o) ? "Turn it on when you’re ready." : "Write your offer, then turn it on."],
+      empty: ["is-off", "Not showing yet", "Add a headline so there is something to show."],
+      ended: ["is-off", "This offer has ended", `It stopped after ${shortDay(o.end)}. Change the end date to run it again.`],
+      scheduled: ["", "Scheduled", `It starts on ${shortDay(o.start)}.`],
+      live: ["is-ok", "Live on your card", offerEndsText(o) || "It runs until you turn it off."],
+    };
+    const [dot, head, detail] = lines[offerStatus(o)];
+    return `<b><i class="dx-dot ${dot}"></i>${head}</b><span>${esc(detail)}</span>`;
+  }
+
+  /** Changes the offer in memory and in the preview. @param {Record<string, any>} patch */
+  function patchOffer(patch) {
+    state.account.offer = { ...offerOf(state.account), ...patch };
+    const line = $("[data-offer-status]");
+    if (line) line.innerHTML = offerStatusHtml(offerOf(state.account));
+    syncOfferPreview();
+  }
+
+  /**
+   * Posters are kept whole (no cropping), just made small enough to open fast on a phone.
+   * @param {File} file
+   * @returns {Promise<Blob>}
+   */
+  function shrinkImage(file, max = 1200) {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        URL.revokeObjectURL(url);
+        const k = Math.min(1, max / Math.max(img.width, img.height));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.round(img.width * k));
+        canvas.height = Math.max(1, Math.round(img.height * k));
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return reject(new Error("No canvas"));
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("No image"))), "image/jpeg", 0.88);
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(url);
+        reject(new Error("Unreadable image"));
+      };
+      img.src = url;
+    });
+  }
+
   /* ---------- Realistic phone frame ---------- */
   const STATUS_ICONS = `<svg class="sb-signal" viewBox="0 0 18 12" width="18" height="12"><rect x="0" y="8" width="3" height="4" rx="0.8"/><rect x="5" y="5.500" width="3" height="6.500" rx="0.8"/><rect x="10" y="3" width="3" height="9" rx="0.8"/><rect x="15" y="0" width="3" height="12" rx="0.8"/></svg><svg class="sb-wifi" viewBox="0 0 17 12" width="17" height="12"><path d="M8.500 2.400c2.300 0 4.400.900 6 2.400l1.100-1.200A10.300 10.300 0 0 0 8.500.700 10.300 10.300 0 0 0 1.400 3.600l1.100 1.200a8.600 8.600 0 0 1 6-2.400Zm0 3.500c1.400 0 2.700.500 3.700 1.400l1.100-1.200a7 7 0 0 0-9.600 0l1.100 1.200c1-.900 2.300-1.400 3.700-1.400Zm0 3.400c-.700 0-1.300.300-1.800.700l1.800 1.900 1.800-1.900c-.500-.400-1.100-.700-1.800-.700Z"/></svg><svg class="sb-battery" viewBox="0 0 28 13" width="28" height="13"><rect x="0.500" y="0.500" width="24" height="12" rx="3.800" fill="none" stroke="currentColor" stroke-opacity="0.4"/><rect x="2" y="2" width="21" height="9" rx="2.500"/><path d="M26 4.500v4c.800-.300 1.500-1.100 1.500-2s-.700-1.700-1.500-2Z" fill-opacity="0.45"/></svg>`;
 
@@ -3110,7 +3457,18 @@
     chat: GLYPH.chat,
     pin: GLYPH.pin,
     lock: UI_ICON.lock,
+    tag: glyph(
+      `<path d="M3.400 9.200V4.800a1.400 1.400 0 0 1 1.400-1.400h4.400a2 2 0 0 1 1.400.600l5.600 5.600a1.800 1.800 0 0 1 0 2.500l-4 4a1.800 1.800 0 0 1-2.500 0L4 10.600a2 2 0 0 1-.600-1.400Z"/><circle cx="7.200" cy="7.200" r=".9" fill="currentColor"/>`
+    ),
     bolt: glyph(`<path d="M10.800 2.800 4.600 11h4.600l-.8 6.200 6.200-8.200h-4.600l.8-6.200Z"/>`),
+  };
+
+  /** Small drawings of each popup layout for the template picker. @type {Record<string, string>} */
+  const OFFER_ART = {
+    deal: `<i class="oa-fill"><b>%</b></i><i class="oa-line"></i><i class="oa-line is-short"></i><i class="oa-btn"></i>`,
+    photo: `<i class="oa-fill is-photo">${UI_ICON.photo}</i><i class="oa-line"></i><i class="oa-btn"></i>`,
+    ticket: `<b>15%</b><i class="oa-line is-short"></i><i class="oa-cut"></i><i class="oa-code"></i>`,
+    note: `<i class="oa-line is-tag"></i><i class="oa-line is-head"></i><i class="oa-line"></i><i class="oa-line is-short"></i><i class="oa-btn"></i>`,
   };
 
   const PAGE_TYPES = [
@@ -3263,6 +3621,12 @@
           }
         : null,
       isMenuOnly ? null : { id: "links", label: "Links", icon: DASH_ICON.links, value: String((a.links || []).length || "") },
+      {
+        id: "offers",
+        label: "Offers",
+        icon: DASH_ICON.tag,
+        value: { live: "Live", scheduled: "Scheduled", ended: "Ended", empty: "", off: "" }[offerStatus(offerOf(a))],
+      },
       { id: "design", label: "Design", icon: DASH_ICON.design, value: "" },
       {
         id: "analytics",
@@ -4219,6 +4583,120 @@
           </div>`,
           { hint: "Cards ordered from Lunex arrive already written with this link." }
         )}`;
+    } else if (tab === "offers") {
+      /* ============================ Offers ============================ */
+      const o = offerOf(a);
+      const blank = !o.deal && !o.title && !o.text && !o.code && !o.photo;
+      title = "Offers";
+      sub = "A popup that greets people when they open your card.";
+
+      /** @param {string} key @param {string} name @param {string} ph @param {{type?: string, attrs?: string}} [f] */
+      const offerRow = (key, name, ph, f = {}) => `
+        <label class="dx-row dx-field">
+          <span class="dx-key">${key}</span>
+          <input class="dx-input" ${f.type ? `type="${f.type}"` : ""} data-offerfield="${name}" value="${esc(
+            /** @type {any} */ (o)[name]
+          )}" placeholder="${esc(ph)}" ${f.attrs || ""}>
+        </label>`;
+
+      const waLink = (a.links || []).find((/** @type {any} */ l) => l.type === "whatsapp" && l.url);
+      const ctaPresets = [
+        waLink ? ["Message us", hrefFor(waLink), "WhatsApp"] : null,
+        a.phone ? ["Call us", hrefFor({ type: "phone", url: a.phone }), "Call"] : null,
+        a.address ? ["Get directions", hrefFor({ type: "location", url: a.address }), "Directions"] : null,
+        a.ctaLabel && a.ctaUrl ? [a.ctaLabel, a.ctaUrl, a.ctaLabel] : null,
+      ].filter(Boolean);
+
+      main = `
+        ${sec(
+          "",
+          `<div class="dx-tile">
+            <label class="dx-row dx-switch-row">
+              <span class="dx-row-text offer-status" data-offer-status role="status">${offerStatusHtml(o)}</span>
+              <input type="checkbox" class="dx-switch" data-action="toggle-offer" aria-label="Show the offer popup" ${o.on ? "checked" : ""}>
+            </label>
+          </div>`
+        )}
+        ${sec(
+          "Template",
+          `<div class="dx-opts dx-opts-4">
+            ${OFFER_TEMPLATES.map(
+              (t) => `
+            <button type="button" class="dx-opt ${o.template === t.id ? "is-on" : ""}" data-action="set-offer-template" data-template="${t.id}" aria-pressed="${o.template === t.id}">
+              <span class="offer-art is-${t.id}" aria-hidden="true">${OFFER_ART[t.id]}</span>
+              <b>${t.label}</b>
+              <span>${t.desc}</span>
+              ${check}
+            </button>`
+            ).join("")}
+          </div>`
+        )}
+        ${sec(
+          "Your offer",
+          `<div class="dx-tile">
+            ${
+              blank
+                ? `<div class="dx-row dx-chiprow"><span class="dx-chiprow-label">Start from</span>${offerExamplesFor(a)
+                    .map((ex, i) => `<button type="button" class="dx-chip" data-action="load-offer-example" data-i="${i}">${DASH_ICON.plus}${esc(ex.name)}</button>`)
+                    .join("")}</div>`
+                : ""
+            }
+            ${
+              o.template === "photo"
+                ? `<div class="dx-row dx-media">
+                    <div class="dx-media-thumb is-cover">${o.photo ? `<img src="${esc(o.photo)}" alt="">` : DASH_ICON.photo}</div>
+                    <span class="dx-row-text"><b>Poster or photo</b><span>Shown whole, never cropped. If the poster says it all, leave the rest empty.</span><span class="dx-status" id="offer-photo-status"></span></span>
+                    <span class="dx-row-btns">
+                      <label class="btn btn-ghost btn-sm">${o.photo ? "Replace" : "Upload"}<input type="file" accept="image/*" data-action="offer-photo-file" hidden></label>
+                      ${o.photo ? `<button type="button" class="btn btn-quiet btn-sm" data-action="clear-offer-photo">Remove</button>` : ""}
+                    </span>
+                  </div>`
+                : ""
+            }
+            ${offerRow(o.template === "deal" || o.template === "ticket" ? "Discount" : "Tag", "deal", o.template === "deal" || o.template === "ticket" ? "20% OFF" : "This weekend", { attrs: 'maxlength="24"' })}
+            ${offerRow("Headline", "title", "Happy hour on every table", { attrs: 'maxlength="70"' })}
+            <label class="dx-row dx-field is-stack">
+              <span class="dx-key">Details</span>
+              <textarea class="dx-input" rows="3" maxlength="240" data-offerfield="text" placeholder="When it runs, who it’s for and how to get it">${esc(o.text)}</textarea>
+            </label>
+            ${o.template === "ticket" ? offerRow("Code", "code", "STUDENT15", { attrs: 'maxlength="20" autocapitalize="characters" autocomplete="off"' }) : ""}
+          </div>`,
+          { aside: blank ? "" : `<button type="button" class="dx-aside-btn" data-action="clear-offer">Start over</button>` }
+        )}
+        ${sec(
+          "Button",
+          `<div class="dx-tile">
+            ${
+              ctaPresets.length
+                ? `<div class="dx-row dx-chiprow">${ctaPresets
+                    .map(
+                      (p) =>
+                        `<button type="button" class="dx-chip ${o.ctaUrl === /** @type {string[]} */ (p)[1] ? "is-on" : ""}" data-action="set-offer-cta" data-label="${esc(
+                          /** @type {string[]} */ (p)[0]
+                        )}" data-url="${esc(/** @type {string[]} */ (p)[1])}">${esc(/** @type {string[]} */ (p)[2])}</button>`
+                    )
+                    .join("")}${o.ctaUrl ? `<button type="button" class="dx-chip is-quiet" data-action="set-offer-cta" data-label="" data-url="">No link</button>` : ""}</div>`
+                : ""
+            }
+            ${offerRow("Label", "ctaLabel", o.ctaUrl ? "Get this offer" : "Got it", { attrs: 'maxlength="28"' })}
+            ${offerRow("Opens", "ctaUrl", "A web address (optional)", { attrs: 'inputmode="url" autocapitalize="off"' })}
+          </div>`,
+          { hint: "Without a link, the button just closes the popup. WhatsApp opens with the offer’s name already typed." }
+        )}
+        ${sec(
+          "When to show it",
+          `<div class="dx-tile">
+            ${offerRow("Starts", "start", "", { type: "date" })}
+            ${offerRow("Ends", "end", "", { type: "date" })}
+            <label class="dx-row dx-field">
+              <span class="dx-key">Show it</span>
+              <select class="dx-input" data-offerfield="repeat">
+                ${OFFER_REPEAT.map(([id, label]) => `<option value="${id}" ${o.repeat === id ? "selected" : ""}>${label}</option>`).join("")}
+              </select>
+            </label>
+          </div>`,
+          { hint: "Dates are optional. The offer runs through the whole end date, then stops by itself." }
+        )}`;
     } else if (tab === "analytics") {
       /* ============================ Analytics ============================ */
       title = "Analytics";
@@ -4234,6 +4712,8 @@
       const actionDefs = [
         ["review", "Google review prompt", DASH_ICON.star],
         ["spotlight", a.ctaLabel ? `Featured · ${a.ctaLabel}` : "Featured button", DASH_ICON.bolt],
+        ["offer", "Offer popup button", DASH_ICON.tag],
+        ["offer_code", "Offer code copied", DASH_ICON.copy],
         ["vcard", "Save contact", DASH_ICON.profile],
         ["directions", "Directions", DASH_ICON.pin],
         ["quick_phone", "Call shortcut", DASH_ICON.phone],
@@ -4583,6 +5063,7 @@
     document.body.classList.toggle("modal-open", state.route === "dashboard" && state.mobilePreviewOpen);
 
     // Re-rendering keeps the phone where the customer left it.
+    const splashing = state.route === "dashboard" && state.pendingSplash;
     const keepScroll =
       state.route === "dashboard" && !state.pendingSplash
         ? ["#preview-screen", "#mobile-preview-screen"].map((sel) => {
@@ -4633,6 +5114,9 @@
       });
     }
     fitPhones();
+
+    if (splashing) window.setTimeout(() => syncOfferPreview(true), reducedMotion ? 0 : 1300);
+    else syncOfferPreview();
 
     if (state.route === "dashboard" && state.dashTab === "share") {
       const holder = $("#qr-holder");
@@ -5107,7 +5591,13 @@
         state.publicData = data;
         state.publicMissing = false;
         data.views = (data.views || 0) + 1;
-        updateAccount(data);
+        saveVisitorChange(
+          data.username,
+          (fresh) => {
+            fresh.views = (fresh.views || 0) + 1;
+          },
+          "views"
+        );
       }
     } catch (e) {
       console.error(e);
@@ -5116,6 +5606,7 @@
     }
     state.route = "public";
     renderPortal();
+    showPublicOffer();
   }
 
   /* ===================== Landing Page Interactions ===================== */
@@ -5776,6 +6267,10 @@
         closeSheet();
         return;
       }
+      if ($("body > .offer-pop")) {
+        closeOffer();
+        return;
+      }
       if (state.mobilePreviewOpen) {
         state.mobilePreviewOpen = false;
         renderPortal();
@@ -5841,6 +6336,12 @@
       );
       const key = trackEl.getAttribute("data-track-key") || "";
       trackCardClick(kind, key);
+    }
+
+    // The popup has done its job once its button is used; a tap outside dismisses it.
+    if (target.closest("a.offer-cta") || target.classList.contains("offer-pop")) {
+      closeOffer(target);
+      return;
     }
 
     // Open Auto-Join Wi-Fi QR modal on card tap
@@ -6104,6 +6605,43 @@
       return;
     }
     if (action === "close-sheet") return closeSheet();
+    if (action === "close-offer") return closeOffer(el);
+    if (action === "set-offer-template") {
+      patchOffer({ template: el.getAttribute("data-template") || "deal" });
+      renderPortal();
+      await persist();
+      return;
+    }
+    if (action === "load-offer-example") {
+      const ex = offerExamplesFor(state.account)[parseInt(el.getAttribute("data-i") || "0", 10)];
+      if (!ex) return;
+      const { name: _name, ...words } = ex;
+      // Sample wording is never published until the owner turns it on.
+      patchOffer({ ...words, on: false });
+      renderPortal();
+      await persist();
+      toast("Example added. Change it to match your offer, then turn it on.");
+      return;
+    }
+    if (action === "clear-offer") {
+      state.account.offer = { ...offerOf({}), template: offerOf(state.account).template };
+      renderPortal();
+      await persist();
+      toast("Offer cleared.");
+      return;
+    }
+    if (action === "clear-offer-photo") {
+      patchOffer({ photo: "" });
+      renderPortal();
+      await persist();
+      return;
+    }
+    if (action === "set-offer-cta") {
+      patchOffer({ ctaLabel: el.getAttribute("data-label") || "", ctaUrl: el.getAttribute("data-url") || "" });
+      renderPortal();
+      await persist();
+      return;
+    }
     if (action === "open-dish") {
       openDishSheet(parseInt(el.getAttribute("data-dish") || "-1", 10), el);
       return;
@@ -6481,18 +7019,14 @@
       }
 
       if (state.route === "public" && state.publicData) {
-        state.publicData.leads = Array.isArray(state.publicData.leads)
-          ? state.publicData.leads
-          : [];
-        state.publicData.leads.push({
-          id: uid(),
-          name,
-          phone,
-          email,
-          note,
-          createdAt: new Date().toISOString(),
-        });
-        const res = await updateAccount(state.publicData);
+        const lead = { id: uid(), name, phone, email, note, createdAt: new Date().toISOString() };
+        const res = await saveVisitorChange(
+          state.publicData.username,
+          (fresh) => {
+            fresh.leads.push(lead);
+          },
+          "links"
+        );
         if (!res.ok) {
           if (submitBtn) {
             submitBtn.disabled = false;
@@ -6567,6 +7101,11 @@
       }
       return;
     }
+    if (target.dataset.offerfield) {
+      patchOffer({ [target.dataset.offerfield]: target.value });
+      setSaveState("dirty");
+      return;
+    }
     const f = target.dataset.field;
     if (f) {
       setField(f, target.value);
@@ -6593,6 +7132,39 @@
       state.account.verifiedBadge = target.checked;
       setField("verifiedBadge", state.account.verifiedBadge);
       await persist();
+      return;
+    }
+    if (target.dataset.action === "toggle-offer") {
+      if (target.checked && !offerReady(offerOf(state.account))) {
+        target.checked = false;
+        toast("Add a headline first.");
+        const field = /** @type {HTMLElement | null} */ ($('[data-offerfield="title"]'));
+        if (field) field.focus();
+        return;
+      }
+      patchOffer({ on: target.checked });
+      renderPortal();
+      await persist();
+      return;
+    }
+    if (target.dataset.offerfield) {
+      patchOffer({ [target.dataset.offerfield]: target.value });
+      await persist();
+      return;
+    }
+    if (target.dataset.action === "offer-photo-file") {
+      const file = target.files && target.files[0];
+      target.value = "";
+      if (!file) return;
+      const status = $("#offer-photo-status");
+      if (status) status.textContent = "Uploading…";
+      try {
+        const small = await shrinkImage(file);
+        await uploadImageFile(small, (url) => patchOffer({ photo: url }), "offer", "#offer-photo-status", "jpg");
+      } catch (_e) {
+        if (status) status.textContent = "";
+        toast("Couldn't read that image. Try a JPG or PNG.");
+      }
       return;
     }
     if (target.dataset.menufield) {
@@ -6776,6 +7348,17 @@
       return;
     }
 
+    // lunexnfc.com/username/admin opens that page's editor (or its log-in form).
+    const adminMatch = rawPath.match(/^([a-z0-9_.-]+)\/admin$/i);
+    const adminUser =
+      SITE_PAGE === "home" ? cleanUsername(adminMatch ? adminMatch[1] : params.get("admin") || "") : "";
+    if (adminUser) {
+      state.route = "loading";
+      renderPortal();
+      // Kept at the root so the page's relative image paths still resolve.
+      history.replaceState(null, "", "/?admin=" + encodeURIComponent(adminUser));
+    }
+
     const session = await sessionGet();
     if (session) {
       const acc = await getAccount(session);
@@ -6784,6 +7367,15 @@
         state.account = acc;
         syncLandingHeaderAuthState();
       }
+    }
+
+    if (adminUser) {
+      const signedIn = state.account && state.username === adminUser;
+      state.route = signedIn ? "dashboard" : "auth";
+      state.authMode = "login";
+      state.authUsername = adminUser;
+      renderPortal();
+      return;
     }
 
     state.route = "landing";
